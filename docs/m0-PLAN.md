@@ -16,13 +16,13 @@ Pengunjung bisa mengenali Fajar, memahami tiga bidang karyanya (Design, Video, C
 | Bagian | Isi dan tindakan |
 | --- | --- |
 | Navbar | Nama Fajar menuju Hero, tautan Tentang, Karya, Pengalaman, dan tombol Kontak. Menempel di atas dengan latar hitam solid dan garis bawah tipis. |
-| Hero | Eyebrow "Design, Video, Code", nama Fajar Adillah, peran, satu pengantar, tombol Lihat karya dan Hubungi. Di kanan tiga kartu bertumpuk yang sedikit miring. Di bawah ada strip indeks bidang: Design, Video, Code. |
+| Hero | Nama Fajar Adillah, judul dua tone dengan bidang dan pengantar, tombol Lihat karya dan Hubungi. Di kanan tiga kartu bertumpuk yang sedikit miring. Di bawah ada indeks bidang dalam tiga baris: Design, Video, Code. |
 | Tentang | Eyebrow "01 / Tentang", judul di kiri, pengantar di kanan, lalu daftar software atau tools. Data yang belum ada memakai `[ISI: ...]`. |
 | Karya pilihan | Eyebrow "02 / Karya". Design sebagai panel utama, Video dan Code di sampingnya pada desktop. Setiap kartu berisi preview, judul, peran, tools, dan tautan ke detail. |
 | Pengalaman | Eyebrow "03 / Pengalaman". Timeline dengan tanggal di kiri dan peran serta perusahaan di kanan. Accordion "Project & kontribusi" bila ada. Semua isi memakai `[ISI: ...]` sampai materi diberikan. |
 | Aktivitas | Eyebrow "04 / Aktivitas". Grid kartu tipis untuk komunitas, mentoring, atau kegiatan lain. Placeholder sampai materi diberikan. |
 | Teknologi | Eyebrow "05 / Teknologi". Judul di kiri, grid chip tools di kanan. |
-| Kontak | Eyebrow "06 / Kontak". Blok kuning di dalam kontainer. Judul besar, pengantar untuk proyek dan kolaborasi, email besar bila alamat tersedia, dan tautan sosial kecil di bawahnya. |
+| Kontak | Eyebrow "06 / Kontak". Latar gelap dengan judul dua tone dan titik kuning. Email besar bila alamat tersedia, disusul tautan sosial. |
 | Footer | Nama Fajar, keterangan kecil, dan tautan kembali ke atas. |
 
 ## Karya dan aset

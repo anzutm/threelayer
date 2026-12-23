@@ -4,7 +4,8 @@ interface Work {
   slug: string;
   title: string;
   aspectRatio: string;
-  mediaPlaceholder: string;
+  mediaLabel: string;
+  mediaStatus: string;
   year: string;
   role: string;
   tools: string;
@@ -15,7 +16,8 @@ export const works = {
     slug: 'contoh-design',
     title: '[ISI: Judul karya design]',
     aspectRatio: '2 / 3',
-    mediaPlaceholder: '[ISI: Gambar poster]',
+    mediaLabel: 'Poster',
+    mediaStatus: 'Menunggu aset',
     year: '[ISI: Tahun]',
     role: '[ISI: Peran]',
     tools: '[ISI: Tools]',
@@ -24,7 +26,8 @@ export const works = {
     slug: 'contoh-video',
     title: '[ISI: Judul karya video]',
     aspectRatio: '16 / 9',
-    mediaPlaceholder: '[ISI: Cuplikan video]',
+    mediaLabel: 'Video',
+    mediaStatus: 'Menunggu cuplikan',
     year: '[ISI: Tahun]',
     role: '[ISI: Peran]',
     tools: '[ISI: Tools]',
@@ -33,7 +36,8 @@ export const works = {
     slug: 'contoh-code',
     title: '[ISI: Judul karya code]',
     aspectRatio: '16 / 10',
-    mediaPlaceholder: '[ISI: Tangkapan layar antarmuka]',
+    mediaLabel: 'Tangkapan layar',
+    mediaStatus: 'Menunggu aset',
     year: '[ISI: Tahun]',
     role: '[ISI: Peran]',
     tools: '[ISI: Tools]',

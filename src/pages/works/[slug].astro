@@ -1,6 +1,7 @@
 ---
 import { works } from '../../data/works';
 import Layout from '../../layouts/Layout.astro';
+import MediaPlaceholder from '../../components/MediaPlaceholder.astro';
 
 export function getStaticPaths() {
   return Object.values(works).map((work) => ({
@@ -19,9 +20,7 @@ const { work } = Astro.props;
     </a>
     <h1 class="text-headline">{work.title}</h1>
     <div class="detail-layout">
-      <div class="detail-media text-label" style={{ aspectRatio: work.aspectRatio }}>
-        {work.mediaPlaceholder}
-      </div>
+      <MediaPlaceholder work={work} />
       <dl class="detail-meta">
         <div>
           <dt class="text-label">Tahun</dt>
@@ -51,19 +50,6 @@ const { work } = Astro.props;
     align-items: start;
     gap: 1.5rem;
     margin-top: 2rem;
-  }
-
-  .detail-media {
-    display: grid;
-    width: 100%;
-    max-width: 36rem;
-    place-items: center;
-    padding: 1rem;
-    border: 1px solid var(--portfolio-line);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    color: var(--color-muted);
-    text-align: center;
   }
 
   .detail-meta div {

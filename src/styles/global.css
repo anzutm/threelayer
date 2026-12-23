@@ -91,7 +91,7 @@
   }
 
   a:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-neutral);
     outline-offset: 4px;
   }
 
@@ -103,6 +103,18 @@
 }
 
 @layer components {
+  .two-tone-title {
+    @apply text-headline;
+    color: var(--color-neutral);
+    font-weight: var(--font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .title-muted {
+    display: block;
+    color: var(--color-muted);
+  }
+
   .section-eyebrow {
     @apply font-space text-eyebrow uppercase;
     color: var(--color-muted);

@@ -1,14 +1,26 @@
+---
+interface Props {
+  email?: string;
+}
+
+const { email } = Astro.props;
+---
+
 <section id="contact" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="contact-title">
   <div class="contact-panel">
     <div>
-      <p class="section-eyebrow contact-eyebrow">06 / Kontak</p>
-      <h2 id="contact-title" class="text-headline">Mari ngobrol.</h2>
-      <p class="contact-description text-body">[ISI: Pengantar untuk proyek atau kolaborasi]</p>
+      <p class="section-eyebrow">06 / Kontak</p>
+      <h2 id="contact-title" class="two-tone-title">
+        Mari ngobrol<span class="contact-dot">.</span>
+        <span class="title-muted">[ISI: Pengantar untuk proyek atau kolaborasi]</span>
+      </h2>
     </div>
     <dl>
       <div>
         <dt class="text-label">Email</dt>
-        <dd class="text-title">[ISI: Alamat email]</dd>
+        <dd class="text-title">
+          {email ? <a class="contact-email" href={`mailto:${email}`}>{email}</a> : '[ISI: Alamat email]'}
+        </dd>
       </div>
       <div>
         <dt class="text-label">Kanal lain</dt>
@@ -22,19 +34,17 @@
   .contact-panel {
     display: grid;
     gap: 2rem;
-    padding: clamp(1.5rem, 6vw, 4.5rem);
-    border-radius: var(--radius-md);
-    background: var(--color-primary);
-    color: var(--color-background);
+    background: var(--color-background);
   }
 
-  .contact-eyebrow {
-    color: var(--color-background);
+  .contact-dot {
+    color: var(--color-primary);
   }
 
-  .contact-description {
-    max-width: 40ch;
-    margin-top: 1rem;
+  .contact-email:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-underline-offset: 0.2em;
   }
 
   dl {
@@ -42,7 +52,7 @@
     align-content: end;
     gap: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid color-mix(in srgb, var(--color-background) 35%, transparent);
+    border-top: 1px solid var(--portfolio-line);
     overflow-wrap: anywhere;
   }
 
@@ -60,7 +70,7 @@
       padding-inline-start: 1.5rem;
       padding-top: 0;
       border-top: 0;
-      border-inline-start: 1px solid color-mix(in srgb, var(--color-background) 35%, transparent);
+      border-inline-start: 1px solid var(--portfolio-line);
     }
   }
 </style>

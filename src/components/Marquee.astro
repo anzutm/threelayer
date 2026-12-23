@@ -1,35 +1,88 @@
-<nav id="marquee" class="portfolio-container category-index text-label" aria-label="Indeks bidang">
-  <a href="#design">Design <span aria-hidden="true">↓</span></a>
-  <a href="#video">Video <span aria-hidden="true">↓</span></a>
-  <a href="#code">Code <span aria-hidden="true">↓</span></a>
+---
+import { works } from '../data/works';
+import MediaPlaceholder from './MediaPlaceholder.astro';
+
+const categories = [
+  { id: 'design', name: 'Design', number: '01' },
+  { id: 'video', name: 'Video', number: '02' },
+  { id: 'code', name: 'Code', number: '03' },
+] as const;
+---
+
+<nav id="marquee" class="portfolio-container category-index" aria-label="Indeks bidang">
+  <ul class="category-list" role="list">
+    {categories.map(({ id, name, number }) => (
+      <li class="category">
+        <a href={`#${id}`}>
+          {name}
+          <span class="category-number font-space text-eyebrow" aria-hidden="true">{number}</span>
+        </a>
+        <div class:list={['category-preview', id === 'design' && 'category-preview-poster']} aria-hidden="true">
+          <MediaPlaceholder work={works[id]} />
+        </div>
+      </li>
+    ))}
+  </ul>
 </nav>
 
 <style>
-  .category-index {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .category-list {
+    position: relative;
     border-block: 1px solid var(--portfolio-line);
+  }
+
+  .category + .category {
+    border-top: 1px solid var(--portfolio-line);
   }
 
   a {
     display: flex;
-    min-height: 2.75rem;
-    align-items: center;
+    min-height: 4.5rem;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 0.375rem;
-    padding: 0.5rem clamp(0.5rem, 2vw, 1.5rem);
+    gap: 1rem;
+    padding: 0.625rem 0.25rem;
+    color: var(--color-muted);
+    font-size: clamp(2.25rem, 6vw, calc(var(--text-display) / 2));
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    letter-spacing: var(--text-headline--letter-spacing);
   }
 
-  a + a {
-    border-inline-start: 1px solid var(--portfolio-line);
-  }
-
-  a:hover {
-    background: var(--color-surface);
+  a:is(:hover, :focus-visible) {
     color: var(--color-neutral);
   }
 
-  a span {
+  .category-number {
     color: var(--color-muted);
+  }
+
+  .category-preview {
+    display: none;
+  }
+
+  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+    a {
+      min-height: 5.25rem;
+    }
+
+    .category-preview {
+      --media-padding: 0.5rem;
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: clamp(3rem, 9vw, 8rem);
+      width: min(32%, 15rem);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .category-preview-poster {
+      width: min(26%, 10rem);
+    }
+
+    a:hover + .category-preview,
+    .category-list:not(:has(a:hover)) a:focus-visible + .category-preview {
+      display: block;
+    }
   }
 </style>

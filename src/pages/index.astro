@@ -18,7 +18,10 @@ import Layout from '../layouts/Layout.astro';
     <About />
     <section id="karya" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="works-title">
       <p class="section-eyebrow">02 / Karya</p>
-      <h2 id="works-title" class="text-headline">Karya pilihan</h2>
+      <h2 id="works-title" class="two-tone-title">
+        Karya pilihan.
+        <span class="title-muted">[ISI: Satu kalimat tentang karya]</span>
+      </h2>
       <div class="works-layout">
         <Design />
         <Video />
@@ -59,7 +62,8 @@ import Layout from '../layouts/Layout.astro';
   }
 
   .page-footer a:hover {
-    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   @media (min-width: 48rem) {

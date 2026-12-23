@@ -1,0 +1,26 @@
+---
+interface Props {
+  work: { aspectRatio: string; mediaLabel: string; mediaStatus: string };
+}
+
+const { work } = Astro.props;
+const ratio = work.aspectRatio.replace(/\s*\/\s*/, ':');
+---
+
+<div class="media-placeholder font-space text-eyebrow" style={{ aspectRatio: work.aspectRatio }}>
+  <p>{work.mediaLabel} {ratio}, {work.mediaStatus.toLowerCase()}</p>
+</div>
+
+<style>
+  .media-placeholder {
+    display: grid;
+    width: min(100%, var(--media-width, 100%));
+    place-items: center;
+    padding: var(--media-padding, 0.75rem);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    text-align: center;
+    text-transform: uppercase;
+  }
+</style>

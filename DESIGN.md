@@ -3,7 +3,7 @@ version: alpha-4
 name: Fajar Adillah Portfolio
 description: Portofolio editorial gelap untuk Design, Video, dan Code, dengan arah visual mengikuti referensi zul-redesign.
 colors:
-  primary: "#EEF25A"        # aksen: CTA utama dan blok Kontak saja
+  primary: "#EEF25A"        # aksen: CTA utama dan tanda baca pada judul Kontak
   neutral: "#F2F0EA"        # teks utama
   muted: "#8A8A8F"          # teks pendukung, eyebrow, metadata
   background: "#080808"
@@ -73,7 +73,7 @@ Setiap section memakai pola yang sama: eyebrow bernomor dengan Space Grotesk (`0
 ## Warna
 
 - Basis halaman monokrom: `#080808` untuk latar, `#F2F0EA` untuk teks utama, `#8A8A8F` untuk teks pendukung.
-- Kuning lemon hanya dipakai untuk tombol utama, status aktif, dan blok Kontak. Teks di atas kuning memakai warna latar.
+- Kuning lemon menandai tombol utama dan titik pada judul Kontak. Garis bawah tautan email juga memakai kuning saat disorot atau difokuskan. Teks pada tombol kuning memakai warna latar.
 - Merah hanya muncul sebagai penanda kecil di ilustrasi Hero.
 
 ## Tipografi
@@ -83,12 +83,12 @@ Neue Montreal Regular (400) dan Medium (500) adalah font dasar untuk teks isi, j
 ## Layout dan komponen
 
 - Kontainer maksimal 1200 px. Satu kolom di HP, grid dua belas kolom di desktop.
-- Navbar menempel di atas dengan latar hitam solid dan garis bawah tipis. Tautan tetap terbaca di lebar 360 px dan saat melewati blok Kontak.
-- Hero: eyebrow, nama, peran, satu pengantar, dan dua tombol di kiri. Di kanan tiga kartu bertumpuk yang sedikit miring. Di bawahnya ada strip indeks bidang (Design, Video, Code) dalam tiga tautan.
+- Navbar menempel di atas dengan latar hitam solid dan garis bawah tipis. Tautan tetap terbaca di lebar 360 px.
+- Hero: nama Fajar, judul dua tone, dan dua tombol di kiri. Di kanan tiga kartu bertumpuk yang sedikit miring. Di bawahnya ada indeks bidang dalam tiga baris tipografi besar dengan pratinjau di sisi kanan pada desktop.
 - Karya pilihan: Design sebagai panel utama, Video dan Code di sampingnya pada layar lebar. Setiap kartu berisi preview, judul, deskripsi singkat, chip tools, dan tautan detail. Rasio tetap: 2:3 untuk poster, 16:9 untuk video, 16:10 untuk tangkapan layar.
 - Pengalaman: timeline dengan tanggal di kiri dan detail di kanan, dengan accordion "Project & kontribusi" bila ada. Isi memakai `[ISI: ...]` sampai materi tersedia.
 - Aktivitas dan Teknologi: grid kartu tipis dan grid chip. Isi memakai placeholder bila belum ada.
-- Kontak: blok kuning di dalam kontainer dengan judul besar dan email. Tautan sosial kecil di bawahnya. Email dipasang saat alamat asli tersedia.
+- Kontak: latar gelap dan garis pemisah di atas, judul dua tone dengan satu titik kuning, dan email. Tautan sosial kecil di bawahnya. Email dipasang saat alamat asli tersedia.
 - Footer: nama dan tautan kembali ke atas.
 
 ## Interaksi dan konten
