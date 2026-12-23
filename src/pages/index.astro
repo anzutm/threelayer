@@ -15,10 +15,65 @@ import Layout from '../layouts/Layout.astro';
   <main>
     <Hero />
     <Marquee />
-    <Design />
-    <Video />
-    <Code />
     <About />
+    <section id="karya" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="works-title">
+      <p class="section-eyebrow">02 / Karya</p>
+      <h2 id="works-title" class="text-headline">Karya pilihan</h2>
+      <div class="works-layout">
+        <Design />
+        <Video />
+        <Code />
+      </div>
+    </section>
+    <div id="pengalaman" tabindex="-1"></div>
     <Contact />
   </main>
+  <footer class="portfolio-container portfolio-divider page-footer text-label">
+    <span class="text-muted">Fajar Adillah</span>
+    <a href="#hero">Kembali ke atas <span aria-hidden="true">↑</span></a>
+  </footer>
 </Layout>
+
+<style>
+  .works-layout {
+    display: grid;
+    align-items: start;
+    gap: 2rem 1.5rem;
+    margin-top: clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .page-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block: 0.5rem 1rem;
+  }
+
+  .page-footer a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .page-footer a:hover {
+    color: var(--color-primary);
+  }
+
+  @media (min-width: 48rem) {
+    .works-layout {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .works-layout > :global(#design) {
+      grid-column: 1 / 7;
+      grid-row: span 2;
+    }
+
+    .works-layout > :global(:is(#video, #code)) {
+      grid-column: 7 / -1;
+    }
+  }
+</style>

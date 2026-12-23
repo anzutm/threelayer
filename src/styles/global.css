@@ -1,48 +1,156 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #6045F4;
-  --color-secondary: #53E6D4;
-  --color-neutral: #EBEBED;
-  --color-background: #0F1417;
-  --color-surface: #171E22;
+@font-face {
+  font-family: "Neue Montreal";
+  src: url("../assets/fonts/neue-montreal/NeueMontreal-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
-  --font-sans: "Inter Tight", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+@font-face {
+  font-family: "Neue Montreal";
+  src: url("../assets/fonts/neue-montreal/NeueMontreal-Medium.otf") format("opentype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
 
-  --text-display: 7rem;
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/space-grotesk/SpaceGrotesk-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/space-grotesk/space-grotesk-600-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@theme static {
+  --color-primary: #EEF25A;
+  --color-secondary: #D5373C;
+  --color-neutral: #F2F0EA;
+  --color-muted: #8A8A8F;
+  --color-background: #080808;
+  --color-surface: #141416;
+  --color-border: #26262A;
+
+  --font-sans: "Neue Montreal", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-space: "Space Grotesk", var(--font-sans);
+
+  --text-display: clamp(3.25rem, 8.5vw, 6.5rem);
   --text-display--line-height: 0.92;
-  --text-display--letter-spacing: -0.04em;
-  --text-display--font-weight: 700;
-  --text-display-mobile: 3.5rem;
-  --text-display-mobile--line-height: 0.92;
-  --text-display-mobile--letter-spacing: -0.04em;
-  --text-display-mobile--font-weight: 700;
+  --text-display--letter-spacing: -0.05em;
+  --text-display--font-weight: 600;
 
-  --text-headline: 3.5rem;
+  --text-headline: clamp(2.25rem, 4.5vw, 3.5rem);
   --text-headline--line-height: 1;
-  --text-headline--letter-spacing: -0.03em;
-  --text-headline--font-weight: 700;
-  --text-headline-mobile: 2.25rem;
-  --text-headline-mobile--line-height: 1;
-  --text-headline-mobile--letter-spacing: -0.03em;
-  --text-headline-mobile--font-weight: 700;
+  --text-headline--letter-spacing: -0.035em;
+  --text-headline--font-weight: 600;
 
-  --text-title: 1.5rem;
+  --text-title: 1.375rem;
   --text-title--line-height: 1.2;
-  --text-title--font-weight: 600;
+  --text-title--font-weight: 500;
   --text-body: 1rem;
   --text-body--line-height: 1.6;
   --text-body--font-weight: 400;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.2;
   --text-label--font-weight: 500;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--font-weight: 400;
+  --text-eyebrow--letter-spacing: 0.08em;
   --text-code: 0.875rem;
   --text-code--line-height: 1.7;
   --text-code--font-weight: 400;
 
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
   --radius-full: 999px;
+
+  --spacing-gutter-mobile: 16px;
+  --spacing-gutter-desktop: 32px;
+  --spacing-section-mobile: 72px;
+  --spacing-section-desktop: 112px;
+  --spacing-content-max: 1200px;
+}
+
+@layer base {
+  :root {
+    --page-gutter: clamp(var(--spacing-gutter-mobile), 3vw, var(--spacing-gutter-desktop));
+    --section-space: clamp(var(--spacing-section-mobile), 9vw, var(--spacing-section-desktop));
+    --portfolio-line: var(--color-border);
+    scroll-padding-top: 5rem;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  @media (width < 26rem) {
+    :root {
+      scroll-padding-top: 7rem;
+    }
+  }
+}
+
+@layer components {
+  .section-eyebrow {
+    @apply font-space text-eyebrow uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .portfolio-code {
+    @apply font-space text-code;
+  }
+
+  .portfolio-container {
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--spacing-content-max));
+    margin-inline: auto;
+  }
+
+  .portfolio-section {
+    padding-block: var(--section-space);
+  }
+
+  .portfolio-divider {
+    border-top: 1px solid var(--portfolio-line);
+  }
+
+  .portfolio-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--portfolio-line);
+    border-radius: var(--radius-sm);
+  }
+
+  .portfolio-button:hover {
+    border-color: var(--color-neutral);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .portfolio-button-primary {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-background);
+  }
+
+  .portfolio-button-primary:hover {
+    border-color: var(--color-neutral);
+    background: var(--color-neutral);
+  }
 }

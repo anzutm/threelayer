@@ -1,12 +1,103 @@
-<section id="navbar">
-  <h2 id="navbar-title" class="sr-only">Navigasi</h2>
-  <nav aria-labelledby="navbar-title" class="flex flex-wrap gap-4 underline">
-    <a href="#hero">Beranda</a>
-    <a href="#marquee">Bidang</a>
-    <a href="#design">Design</a>
-    <a href="#video">Video</a>
-    <a href="#code">Code</a>
-    <a href="#about">Tentang</a>
-    <a href="#contact">Kontak</a>
-  </nav>
-</section>
+<header id="navbar" class="portfolio-navbar">
+  <div class="portfolio-container nav-layout">
+    <a href="#hero" class="nav-brand">
+      <span class="nav-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      Fajar Adillah
+    </a>
+
+    <nav aria-label="Navigasi utama" class="text-label">
+      <a href="#about">Tentang</a>
+      <a href="#karya">Karya</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#contact" class="nav-contact">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .portfolio-navbar {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    border-bottom: 1px solid var(--portfolio-line);
+    background: var(--color-background);
+  }
+
+  .nav-layout,
+  nav {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .nav-layout {
+    min-height: 4rem;
+    justify-content: space-between;
+    column-gap: 0.5rem;
+    padding-block: 0.25rem;
+  }
+
+  nav {
+    gap: clamp(0.2rem, 1vw, 1rem);
+  }
+
+  a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    color: var(--color-primary);
+  }
+
+  .nav-brand {
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+
+  .nav-mark {
+    display: grid;
+    width: 0.75rem;
+    gap: 0.14rem;
+  }
+
+  .nav-mark span {
+    height: 2px;
+    background: var(--color-primary);
+  }
+
+  .nav-mark span:nth-child(2) {
+    width: 75%;
+  }
+
+  .nav-mark span:nth-child(3) {
+    width: 50%;
+  }
+
+  nav a {
+    padding-inline: clamp(0.3rem, 1vw, 0.75rem);
+  }
+
+  .nav-contact {
+    border: 1px solid var(--portfolio-line);
+    border-radius: var(--radius-sm);
+  }
+
+  @media (width < 26rem) {
+    .nav-layout {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .nav-brand {
+      align-self: flex-start;
+    }
+
+    nav {
+      justify-content: space-between;
+    }
+  }
+</style>

@@ -1,5 +1,215 @@
-<section id="hero">
-  <h1 class="text-headline-mobile md:text-headline">Fajar Adillah</h1>
-  <p>Design · Video · Code</p>
-  <p>[ISI: Pengantar singkat]</p>
+<section id="hero" class="portfolio-container portfolio-section" aria-labelledby="hero-title">
+  <div class="hero-intro">
+    <p class="section-eyebrow">Design, Video, Code</p>
+    <h1 id="hero-title" class="font-space text-display">
+      Fajar <span>Adillah</span>
+    </h1>
+    <p class="hero-role text-title">Design, Video, dan Code</p>
+    <p class="hero-description text-body text-muted">[ISI: Satu kalimat tentang karya saya]</p>
+    <div class="hero-actions">
+      <a href="#karya" class="portfolio-button portfolio-button-primary text-label">Lihat karya <span aria-hidden="true">↓</span></a>
+      <a href="#contact" class="portfolio-button text-label">Hubungi</a>
+    </div>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-tile tile-design">
+      <div class="tile-poster"><span>Aa</span></div>
+      <span>Design</span>
+    </div>
+    <div class="hero-tile tile-video">
+      <div class="tile-film"><span class="tile-frame"></span></div>
+      <span>Video</span>
+    </div>
+    <div class="hero-tile tile-code">
+      <div class="tile-editor"><span></span><span></span><span></span></div>
+      <span>Code</span>
+    </div>
+  </div>
 </section>
+
+<style>
+  #hero {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+    padding-top: clamp(3rem, 7vw, 6rem);
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+  }
+
+  h1 {
+    overflow-wrap: anywhere;
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .hero-role {
+    margin-top: 1.5rem;
+  }
+
+  .hero-description {
+    margin-top: 0.625rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero-art {
+    --art-line: color-mix(in srgb, var(--color-neutral) 10%, transparent);
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    width: 100%;
+    max-width: 32rem;
+    aspect-ratio: 6 / 5;
+    overflow: hidden;
+    border: 1px solid var(--portfolio-line);
+    border-radius: var(--radius-md);
+    background-image:
+      linear-gradient(var(--art-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--art-line) 1px, transparent 1px);
+    background-size: 1.5rem 1.5rem;
+  }
+
+  .hero-art::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url("../assets/hero-grain.png");
+    mix-blend-mode: soft-light;
+    opacity: 0.085;
+    content: "";
+  }
+
+  .hero-tile {
+    position: absolute;
+    display: grid;
+    inset-block-start: var(--tile-top);
+    inset-inline-start: var(--tile-left);
+    width: 80%;
+    height: 32%;
+    grid-template-columns: minmax(0, 33%) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    padding: clamp(0.5rem, 1.4vw, 0.875rem);
+    border: 1px solid color-mix(in srgb, var(--color-neutral) 22%, var(--color-surface));
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-size: clamp(1rem, 2.2vw, 1.5rem);
+    font-weight: 500;
+    rotate: var(--tile-angle);
+  }
+
+  .tile-design {
+    --tile-top: 10%;
+    --tile-left: 12%;
+    --tile-angle: -5deg;
+  }
+
+  .tile-video {
+    --tile-top: 35%;
+    --tile-left: 9%;
+    --tile-angle: 1.5deg;
+  }
+
+  .tile-code {
+    --tile-top: 61%;
+    --tile-left: 13%;
+    --tile-angle: -3deg;
+  }
+
+  .tile-poster {
+    display: grid;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    place-items: center;
+    background: var(--color-neutral);
+    color: var(--color-background);
+    font-size: clamp(1.25rem, 4vw, 2.5rem);
+    line-height: 1;
+  }
+
+  .tile-film {
+    position: relative;
+    display: grid;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    grid-template-rows: 0.28rem 1fr 0.28rem;
+    align-self: center;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    background: var(--color-background);
+  }
+
+  .tile-film::before,
+  .tile-film::after {
+    background: repeating-linear-gradient(90deg, var(--color-neutral) 0 0.24rem, transparent 0.24rem 0.56rem);
+    content: "";
+  }
+
+  .tile-frame {
+    background: var(--color-surface);
+  }
+
+  .tile-frame::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: var(--radius-full);
+    background: var(--color-secondary);
+    transform: translate(-50%, -50%);
+    content: "";
+  }
+
+  .tile-editor {
+    display: grid;
+    width: 100%;
+    align-self: center;
+    gap: clamp(0.25rem, 1vw, 0.5rem);
+    padding: clamp(0.375rem, 1.5vw, 0.75rem);
+    border: 1px solid var(--portfolio-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-background);
+  }
+
+  .tile-editor span {
+    width: 65%;
+    height: 2px;
+    background: var(--color-neutral);
+  }
+
+  .tile-editor span:nth-child(2),
+  .tile-editor span:nth-child(3) {
+    width: 74%;
+    margin-inline-start: 12%;
+    background: var(--color-muted);
+  }
+
+  .tile-editor span:nth-child(3) {
+    width: 43%;
+  }
+
+  @media (min-width: 52rem) {
+    #hero {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .hero-intro {
+      grid-column: 1 / 7;
+    }
+
+    .hero-art {
+      grid-column: 7 / -1;
+      justify-self: end;
+    }
+  }
+</style>

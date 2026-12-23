@@ -1,4 +1,35 @@
-<section id="marquee">
-  <h2 class="text-title">Bidang</h2>
-  <p>[ISI: Kata kunci bidang karya]</p>
-</section>
+<nav id="marquee" class="portfolio-container category-index text-label" aria-label="Indeks bidang">
+  <a href="#design">Design <span aria-hidden="true">↓</span></a>
+  <a href="#video">Video <span aria-hidden="true">↓</span></a>
+  <a href="#code">Code <span aria-hidden="true">↓</span></a>
+</nav>
+
+<style>
+  .category-index {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block: 1px solid var(--portfolio-line);
+  }
+
+  a {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.375rem;
+    padding: 0.5rem clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  a + a {
+    border-inline-start: 1px solid var(--portfolio-line);
+  }
+
+  a:hover {
+    background: var(--color-surface);
+    color: var(--color-neutral);
+  }
+
+  a span {
+    color: var(--color-muted);
+  }
+</style>

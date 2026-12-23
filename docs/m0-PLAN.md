@@ -1,82 +1,52 @@
-# Plan Website Portofolio: Fajar Adillah
+# Rencana portofolio Fajar Adillah
 
-Status: draf, menunggu persetujuan
+Status: revisi rancangan ulang beranda, menunggu persetujuan.
+Tampilan mengikuti DESIGN.md versi alpha-4.
 
-## 1. Tujuan
-Portofolio untuk menampilkan karya Design, Video, dan Code. Pengunjung cepat tahu siapa Fajar, bisa apa, dan cara menghubungi.
+## Tujuan
 
-## 2. Susunan halaman
+Pengunjung bisa mengenali Fajar, memahami tiga bidang karyanya (Design, Video, Code), membuka detail proyek, dan menemukan kontak dalam satu alur. Bahasa utama situs adalah Indonesia.
 
-| No | Section | Isi | Latar |
-|----|---------|-----|-------|
-| 1 | Hero | nama, peran, satu kalimat, dua tombol | gelap + gradient blur |
-| - | Strip berjalan | Poster · Typography · Editing · Motion · Web | terang |
-| 2 | Design | poster, tipografi, campaign | terang |
-| 3 | Video | satu video utama, daftar video lain | gelap |
-| 4 | Code | AniBase dan proyek lain | gelap + glow ungu |
-| 5 | Tentang | cerita, software, pengalaman | terang |
-| 6 | Kontak | email, WhatsApp, media sosial | gradient ungu ke hitam |
+## Acuan utama
 
-Halaman detail karya: judul, tahun, peran, tools, latar, proses, hasil, karya berikutnya.
+[Situs referensi](https://zul-redesign.vercel.app/) menjadi acuan ritme editorial gelap, pembagian ruang teks dan visual, pola eyebrow bernomor, serta galeri yang mengutamakan media. Nama, teks, logo, dan aset visual dari situs tersebut tidak disalin. Yang diambil adalah pola susunan dan komposisi.
 
-Selama pengerjaan, semua section tampil dengan placeholder. Sebelum online, section yang belum punya karya asli (misalnya Video) disembunyikan.
+## Susunan beranda
 
-## 3. Warna
+| Bagian | Isi dan tindakan |
+| --- | --- |
+| Navbar | Nama Fajar menuju Hero, tautan Tentang, Karya, Pengalaman, dan tombol Kontak. Menempel di atas dengan latar hitam solid dan garis bawah tipis. |
+| Hero | Eyebrow "Design, Video, Code", nama Fajar Adillah, peran, satu pengantar, tombol Lihat karya dan Hubungi. Di kanan tiga kartu bertumpuk yang sedikit miring. Di bawah ada strip indeks bidang: Design, Video, Code. |
+| Tentang | Eyebrow "01 / Tentang", judul di kiri, pengantar di kanan, lalu daftar software atau tools. Data yang belum ada memakai `[ISI: ...]`. |
+| Karya pilihan | Eyebrow "02 / Karya". Design sebagai panel utama, Video dan Code di sampingnya pada desktop. Setiap kartu berisi preview, judul, peran, tools, dan tautan ke detail. |
+| Pengalaman | Eyebrow "03 / Pengalaman". Timeline dengan tanggal di kiri dan peran serta perusahaan di kanan. Accordion "Project & kontribusi" bila ada. Semua isi memakai `[ISI: ...]` sampai materi diberikan. |
+| Aktivitas | Eyebrow "04 / Aktivitas". Grid kartu tipis untuk komunitas, mentoring, atau kegiatan lain. Placeholder sampai materi diberikan. |
+| Teknologi | Eyebrow "05 / Teknologi". Judul di kiri, grid chip tools di kanan. |
+| Kontak | Eyebrow "06 / Kontak". Blok kuning di dalam kontainer. Judul besar, pengantar untuk proyek dan kolaborasi, email besar bila alamat tersedia, dan tautan sosial kecil di bawahnya. |
+| Footer | Nama Fajar, keterangan kecil, dan tautan kembali ke atas. |
 
-| Nama | Hex | Pemakaian |
-|------|-----|-----------|
-| Carbon Black | `#0F1417` | latar gelap, teks di latar terang |
-| Soft Gray | `#EBEBED` | latar terang, teks di latar gelap |
-| Royal Purple | `#6045F4` | tombol, blok warna, glow |
-| Neon Mint | `#53E6D4` | aksen kecil, hover, link di latar gelap |
+## Karya dan aset
 
-Aturan keterbacaan:
-- Mint tidak dipakai untuk teks di latar terang (kontras sangat rendah).
-- Ungu tidak dipakai untuk teks kecil di latar hitam.
-- Teks di atas tombol ungu memakai Soft Gray.
+- Data karya berpusat di `src/data/works.ts`. Detail tersedia di `/works/[slug]/` dengan judul, tahun, peran, tools, dan media. Latar, proses, hasil, dan karya berikutnya diisi saat materi siap.
+- Gunakan placeholder yang jelas selama aset belum tersedia. Preview mengikuti rasio media: 2:3 untuk poster, 16:9 untuk video, 16:10 untuk tangkapan layar aplikasi.
+- Simpan gambar di `src/assets/works/{design,video,code}/` dan tampilkan dengan `<Image />`. Simpan cuplikan di `public/videos/`, maksimal 25 MB per file.
+- Beri label `fan art / personal project` pada karya berkarakter anime. AniBase hanya tampil sebagai tangkapan layar antarmuka.
+- Isi pengalaman, klien, tanggal, dan kontak hanya berdasarkan materi dari Fajar.
 
-## 4. Gaya
+## Tahapan
 
-Acuan:
-- **elevd:** judul grotesk besar dan rapat, blok terang dan gelap bergantian, garis pemisah tipis, gambar bersudut bulat, angka tahun samar di belakang judul.
-- **MagUSD:** hero di tengah, gradient blur, tombol pil, jendela kode (untuk section Code).
-- **Karya sendiri:** huruf raksasa di belakang objek dan tekstur grain tipis.
+Setiap tahap dikerjakan terpisah dan menunggu persetujuan sebelum tahap berikutnya (sesuai AGENTS.md).
 
-Gradient blur: hanya di Hero, Code, dan Kontak. Perpaduan ungu dan mint di atas hitam.
+1. **Tahap 1, dokumen dan fondasi.** Sinkronkan token Tailwind dan pembagian font dengan DESIGN.md.
+2. **Tahap 2, Navbar, Hero, dan indeks bidang.** Gunakan tiga kartu bertumpuk di Hero, strip indeks bidang, jangkar Pengalaman sementara, serta eyebrow 01, 02, dan 06 di section yang tersedia. Tinjau di HP dan desktop. Jalankan `npm run build` sekali di akhir batch.
+3. **Tahap 3, Tentang, Karya, dan Kontak.** Lengkapi komposisi section dan kartu karya dengan preview besar. Ganti placeholder dengan karya asli bila sudah tersedia.
+4. **Tahap 4, Pengalaman, Aktivitas, dan Teknologi.** Tambahkan section baru sebagai placeholder, lalu isi setelah materi diberikan.
+5. **Tahap 5, animasi.** Evaluasi GSAP dan Lenis setelah konten dan layout disetujui. Sediakan versi statis yang setara saat preferensi gerak dikurangi.
+6. **Tahap 6, uji dan terbitkan.** Uji di perangkat fisik dan siapkan penerbitan ke Cloudflare.
 
-Glass: hanya di navigasi, label kategori, dan keterangan di atas gambar.
+## Hal yang perlu diputuskan sebelum Tahap 2
 
-```css
-.glass {
-  background: rgb(235 235 237 / 0.08);
-  border: 1px solid rgb(235 235 237 / 0.14);
-  backdrop-filter: blur(14px);
-}
-```
+- Kuning lemon dominan atau hanya aksen (draf DESIGN.md memakai aksen).
+- Apakah Pengalaman dan Aktivitas ikut masuk sekarang atau menunggu materi.
 
-## 5. Huruf
-- Judul dan teks: Inter Tight
-- Kode: JetBrains Mono
-
-## 6. Animasi
-- Hero: tiga layer (Design, Video, Code) menyatu saat di-scroll
-- Design: galeri bergeser ke samping
-- Video: bingkai membesar
-- Code: baris kode muncul, lalu berganti ke tampilan aplikasi
-- Lainnya: teks dan gambar muncul halus
-- Animasi dimatikan jika perangkat meminta "reduce motion"
-
-## 7. Teknologi
-Astro, Tailwind CSS, GSAP (ScrollTrigger), Lenis. Hosting di Cloudflare.
-
-## 8. Catatan konten
-- Poster berkarakter anime diberi label "fan art / personal project".
-- AniBase menampilkan antarmukanya saja, tanpa akses publik ke video.
-- Tanda "Anzu" tidak dipakai di website; poster lama perlu diekspor ulang bila ingin bersih.
-
-## 9. Tahapan
-- [ ] Setujui plan
-- [ ] Buat template langsung di kode, dengan placeholder gambar, video, dan teks (HP dan desktop)
-- [ ] Tambah animasi
-- [ ] Ganti placeholder dengan karya asli
-- [ ] Tes di HP dan online
+Astro dan Tailwind CSS menangani versi statis. GSAP dan Lenis dipertimbangkan pada Tahap 5.

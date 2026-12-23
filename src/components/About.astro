@@ -1,4 +1,48 @@
-<section id="about">
-  <h2 class="text-title">Tentang</h2>
-  <p>[ISI: Cerita singkat, software, dan pengalaman]</p>
+<section id="about" class="portfolio-container portfolio-section" aria-labelledby="about-title">
+  <div class="about-layout">
+    <div class="about-heading">
+      <p class="section-eyebrow">01 / Tentang</p>
+      <h2 id="about-title" class="text-headline">Tentang saya</h2>
+    </div>
+    <div class="about-copy">
+      <p class="about-bio text-body text-muted">[ISI: Cerita singkat tentang saya dan cara saya berkarya di Design, Video, dan Code]</p>
+      <dl class="about-tools">
+        <dt class="text-label">Software dan tools</dt>
+        <dd class="text-body text-muted">[ISI: Software dan tools yang saya gunakan]</dd>
+      </dl>
+    </div>
+  </div>
 </section>
+
+<style>
+  .about-layout {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .about-bio {
+    max-width: 45ch;
+  }
+
+  .about-tools {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--portfolio-line);
+  }
+
+  @media (min-width: 48rem) {
+    .about-layout {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .about-heading {
+      grid-column: 1 / 7;
+    }
+
+    .about-copy {
+      grid-column: 7 / -1;
+    }
+  }
+</style>

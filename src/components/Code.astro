@@ -1,13 +1,5 @@
 ---
-import { works } from '../data/works';
-
-const work = works.code;
+import WorkCard from './WorkCard.astro';
 ---
 
-<section id="code">
-  <h2 class="text-title">Code</h2>
-  <div style={{ aspectRatio: work.aspectRatio }} class="grid w-full max-w-sm place-items-center rounded-md bg-surface">
-    <span>{work.mediaPlaceholder}</span>
-  </div>
-  <a href={`/works/${work.slug}/`} class="underline">{work.title}</a>
-</section>
+<WorkCard category="code" />
