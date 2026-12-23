@@ -7,13 +7,13 @@
       <feGaussianBlur stdDeviation="23"/>
     </filter>
     <linearGradient id="fire" x1="0" y1="0" x2="1" y2=".3">
-      <stop stop-color="#FF5A12"/>
-      <stop offset=".5" stop-color="#FF5A12" stop-opacity=".25"/>
-      <stop offset=".85" stop-color="#FF5A12"/>
+      <stop stop-color="#A6A6A6"/>
+      <stop offset=".5" stop-color="#A6A6A6" stop-opacity=".25"/>
+      <stop offset=".85" stop-color="#A6A6A6"/>
     </linearGradient>
   </defs>
   <path fill="#030303" d="M0 0H1200V480H0Z"/>
-  <g filter="url(#haze)" fill="#FF5A12">
+  <g filter="url(#haze)" fill="#A6A6A6">
     <path opacity=".48" d="M-140 70Q70 365 435 364T1230 73L1480 412 65 570Z"/>
     <path d="M-85 180C160 420 90 300 490 466S990 128 1360 202L1360 458Q835 237 725 536H-80Z"/>
     <path fill="#030303" d="M-150 484Q70 337 449 500T1290 284L1330 640H-180Z"/>

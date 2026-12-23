@@ -1,106 +1,35 @@
 ---
-/* Each contour follows a different cut through the same folded sheet. */
-const contours = Array.from({length: 76}, (_, i) => {
-  const t = i / 75;
-  const bend = Math.sin(t * Math.PI);
-  const twist = Math.sin(t * 2 * Math.PI);
-  const points = [
-    170 + 125*t, 130 - 185*t, -70 + 455*t, 164 + 58*t - 87*bend,
-    440 - 540*t + 50*twist, 85 + 143*t - 87*bend, 325 - 438*t, 94 + 136*t
-  ].map(y => +y.toFixed(2));
-  const [left, a, b, valley, c, peak, d, right] = points;
-  return {
-    d: `M-90 ${left} C170 ${a} 260 ${b} 490 ${valley} S780 ${c} 975 ${peak} S1280 ${d} 1530 ${right}`,
-    opacity: (.32 + .67 * bend).toFixed(2),
-  };
-});
-const bands = Array.from({length: 10}, (_, i) => contours.slice(i * 8, i * 8 + 8));
+import { Image } from 'astro:assets';
+import graphite from '../assets/hero-graphite.png';
 ---
-<div class="wave" aria-hidden="true">
-  <svg viewBox="0 -91 1440 466" preserveAspectRatio="none" fill="none">
-    <defs>
-      <linearGradient id="silver-ember" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="1440" y2="275">
-        <stop stop-color="var(--color-secondary)" />
-        <stop offset=".2" stop-color="var(--color-neutral)" />
-        <stop offset=".37" stop-color="var(--color-secondary)" />
-        <stop offset=".51" stop-color="var(--color-muted)" />
-        <stop offset=".65" stop-color="var(--color-primary)" />
-        <stop offset=".75" stop-color="var(--color-primary)" />
-        <stop offset=".91" stop-color="var(--color-muted)" />
-        <stop offset="1" stop-color="var(--color-secondary)" />
-      </linearGradient>
-    </defs>
-    {bands.map((band, index) => (
-      <g data-wave-band={index / (bands.length - 1) - .5}>
-        {band.map(({ d, opacity }) => <path d={d} opacity={opacity} />)}
-      </g>
-    ))}
-  </svg>
+
+<div class="sculpture" aria-hidden="true">
+  <Image src={graphite} alt="" widths={[640, 960, 1440, 1920]} sizes="100vw" />
+  <canvas></canvas>
 </div>
 
 <style>
-  .wave::before {
-    content: "";
-    position: absolute;
-    inset: -20% 0 0 20%;
-    background: url("../assets/ember.svg") center / 100% 100%;
-    transform: rotate(-10deg) translateY(-7%);
-    mask-image: radial-gradient(ellipse 37% 30% at 61% 63%, black, transparent);
-    opacity: .44;
+  .sculpture {
+    grid-column: 1 / -1;
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    aspect-ratio: 3.1;
+    margin-top: 1rem;
+    background: radial-gradient(ellipse 42% 7% at 50% 90%, color-mix(in srgb, var(--color-secondary) 13%, transparent), transparent);
   }
-  .wave { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); margin-block: -.25rem 1rem; }
-  svg { width: 100%; height: clamp(14rem, 24vw, 29rem); stroke: url(#silver-ember); stroke-width: 1.35; position: relative; }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    [data-wave-band] { transition: transform var(--motion-wave-return) var(--ease-out); }
-    .wave[data-tracking] [data-wave-band] {
-      transition-duration: var(--motion-standard);
-    }
-  }
-  @media (width < 48rem) {
-    svg { width: 163%; margin-left: -36%; stroke-width: 1.65; }
-    path:nth-child(even) { display: none; }
+  img { mix-blend-mode: lighten; filter: grayscale(1); }
+  canvas, img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+  canvas { inset: 0; visibility: hidden; }
+  .sculpture[data-ready] canvas { visibility: visible; }
+  .sculpture[data-ready] img { display: none; }
+  @media (width < 52rem) {
+    .sculpture { aspect-ratio: 2.2; }
   }
 </style>
 
 <script>
-  const wave = document.querySelector<HTMLElement>('.wave');
-  if (wave) {
-    const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    const bands = [...wave.querySelectorAll<SVGGElement>('[data-wave-band]')].map(element => {
-      const depth = Number(element.dataset.waveBand);
-      return { element, depth, lift: Math.cos(depth * 5) };
-    });
-    let frame = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-
-    function reset() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      wave?.removeAttribute('data-tracking');
-      for (const { element } of bands) element.style.removeProperty('transform');
-    }
-
-    wave.addEventListener('pointermove', event => {
-      if (!enabled.matches || event.pointerType === 'touch') return;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const bounds = wave.getBoundingClientRect();
-        if (!bounds.width || !bounds.height) return;
-        const x = (pointerX - bounds.left) / bounds.width - .5;
-        const y = (pointerY - bounds.top) / bounds.height - .5;
-        wave.setAttribute('data-tracking', '');
-        for (const { element, depth, lift } of bands) {
-          element.style.transform = `translate(${x * depth * 64}px, ${y * lift * 28}px)`;
-        }
-      });
-    }, { passive: true });
-
-    wave.addEventListener('pointerleave', reset);
-    wave.addEventListener('pointercancel', reset);
-    enabled.addEventListener('change', reset);
-  }
+  import { mountSculpture } from './sculpture';
+  const canvas = document.querySelector<HTMLCanvasElement>('.sculpture canvas');
+  if (canvas) mountSculpture(canvas);
 </script>

@@ -1,0 +1,8 @@
+---
+import Home from '../index.astro';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? ['a','b'].map(study => ({params:{study}})) : [];
+}
+---
+<Home study={Astro.params.study} />

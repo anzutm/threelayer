@@ -8,14 +8,20 @@ const series = (length: number) => Array.from({length}, (_, i) => i);
   <defs>
     <linearGradient id={metal} x1="0%" y1="0%" x2="100%" y2="35%">
       <stop stop-color="var(--color-secondary)" />
-      <stop offset=".34" stop-color="var(--color-muted)" />
+      <stop offset=".27" stop-color="var(--color-secondary)" />
       <stop offset=".48" stop-color="var(--color-neutral)" />
-      <stop offset=".82" stop-color="var(--color-secondary)" />
+      <stop offset=".82" stop-color="var(--color-border)" />
       <stop offset="1" stop-color="var(--color-muted)" />
     </linearGradient>
+    <radialGradient id={metal+'-sphere'} cx=".28" cy=".18" r=".85">
+      <stop stop-color="var(--color-neutral)" />
+      <stop offset=".38" stop-color="var(--color-muted)" />
+      <stop offset=".64" stop-color="color-mix(in srgb, var(--color-primary) 62%, var(--color-border))" />
+      <stop offset="1" stop-color="var(--color-background)" />
+    </radialGradient>
   </defs>
   {slug === 'contoh-design' ? (
-    <g transform="translate(300 200) rotate(-30) scale(.78) translate(-300 -200)">
+    <g transform="translate(300 200) rotate(-30) scale(1.06) translate(-300 -200)">
       {series(7).map(i => (
         <g transform={`translate(0 ${i*35-105})`}>
           <path d="M185 130H340L415 200H260Z" fill={`url(#${metal})`} stroke="var(--color-background)" stroke-width="1" />
@@ -24,15 +30,16 @@ const series = (length: number) => Array.from({length}, (_, i) => i);
       ))}
     </g>
   ) : slug === 'contoh-video' ? (
-    <g transform="rotate(-24 300 200)">
-      {series(36).map(i => <ellipse cx={100+i*11} cy="200" rx={38+i} ry={142-85*Math.sin(i*.105)} stroke={`url(#${metal})`} stroke-width="1.4" />)}
-      <circle cx="310" cy="193" r="58" fill="var(--color-primary)" stroke="var(--color-background)" stroke-width="2" />
+    <g transform="rotate(-19 300 200)">
+      {series(54).map(i => <ellipse cx={55+i*9} cy="200" rx={38+i} ry={208-153*Math.sin(i*.06)} stroke={`url(#${metal})`} stroke-width="1.4" />)}
+      <circle cx="300" cy="200" r="62" fill={`url(#${metal}-sphere)`} stroke="var(--color-background)" stroke-width="2" />
     </g>
   ) : slug === 'contoh-code' ? (
-    <g fill={`url(#${metal})`} transform="translate(300 200) rotate(45) scale(.9)">
+    <g fill={`url(#${metal})`} transform="translate(300 200) rotate(45) scale(.95)">
       {series(11).map(i => series(11).map(j => (
-        (i ^ j) % 4 < 2 && <rect x={(i-5.5)*26} y={(j-5.5)*26} width="25" height="25" />
+        (Math.max(Math.abs(i-5), Math.abs(j-5)) > 1 && (i ^ j) % 4 < 2) && <rect x={(i-5.5)*26} y={(j-5.5)*26} width="25" height="25" />
       )))}
+      <rect x="-36" y="-36" width="72" height="72" fill="var(--color-primary)"/>
     </g>
   ) : slug === 'smartick' ? (
     <g transform="translate(300 200) rotate(32)">
@@ -41,15 +48,19 @@ const series = (length: number) => Array.from({length}, (_, i) => i);
       <path stroke="var(--color-primary)" stroke-width="9" d="M0 -43V0H38"/>
     </g>
   ) : (
-    <g transform="rotate(-35 300 200)">
-      {series(12).map(i => <rect x={110+i*32} y={110-i*6} width="24" height={180+i*12} fill={i===6?'var(--color-primary)':`url(#${metal})`} />)}
+    <g transform="translate(300 200) rotate(-26)">
+      {series(19).map(i => (
+        <path transform={`translate(${(i-9)*29} ${Math.sin(i*.34)*62}) skewX(${(i-9)*1.5})`}
+          d="M-19 -140 Q30 -82 8 0 T16 140 L-5 117 Q-42 57 -15 0 T-19 -140"
+          fill={i===10?'var(--color-primary)':`url(#${metal})`} />
+      ))}
     </g>
   )}
 </svg>
 <style>
   svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    svg { transition: transform var(--motion-standard) var(--ease-out); }
-    :global(a:hover) svg { transform: scale(1.025); }
+    svg { transition: transform .75s var(--ease-out); }
+    :global(a:is(:hover,:focus-visible)) svg { transform: scale(1.065); }
   }
 </style>

@@ -8,11 +8,11 @@ Dokumen ini mencatat perilaku beranda dan halaman detail. [Panduan visual](../DE
 - [Navbar](../src/components/Navbar.astro) mengukur tinggi aktual untuk offset gulir. Menu berpindah ke baris kedua di bawah 58rem. Pada tinggi layar maksimal 28rem, navbar ikut bergulir.
 - [Beranda](../src/pages/index.astro) memperbarui garis progres dan `aria-current` pada tautan bagian aktif. [Pemilih bahasa](../src/components/LanguageSwitch.astro) mempertahankan jalur proyek.
 - [Hero](../src/components/Hero.astro) menampilkan nama dan profesi sebagai label pembuka. Headline memakai dua keluarga font dan deskripsi singkat. Dua tindakannya adalah Lihat karya / View work dan Unduh CV / Download CV.
-- [ThreeLayer](../src/components/ThreeLayer.astro) menggambar 76 kontur SVG. Pada layar di bawah 48rem, setengah kontur disembunyikan. Posisi penunjuk menggeser kontur dan gelombang kembali ke posisi awal saat interaksi selesai.
+- [Ilustrasi Hero](../src/assets/hero-graphite.png) menampilkan tiga lapisan graphite dengan aksen ember. Di halaman Multimedia, [ThreeLayer](../src/components/ThreeLayer.astro) memproyeksikan tiga permukaan 3D ke Canvas. Gerak berhenti saat objek keluar layar.
 
 ## Profil dan galeri
 
-[Tentang](../src/components/About.astro) memakai aksen miring “Berbasis di Makassar.” atau “Based in Makassar.” di bawah judul. Bio diikuti pendidikan, fokus dan akses langsung ke kontak.
+[Tentang](../src/components/About.astro) memakai aksen miring “Berbasis di Indonesia.” atau “Based in Indonesia.” di bawah judul. Bio diikuti pendidikan, fokus dan akses langsung ke kontak.
 
 Setiap [kartu](../src/components/WorkCard.astro) berisi satu tautan yang membungkus sampul, indeks, kategori, tahun, judul, deskripsi dan tag software bila tersedia. Panah menandai bahwa kartu dapat dibuka. Fokus keyboard dan sorotan penunjuk memberi umpan balik visual.
 

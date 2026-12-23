@@ -1,23 +1,32 @@
 ---
 import { locale } from '../data/i18n';
+import NavLogo from './NavLogo.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
-const { t } = locale(Astro.url);
+interface Props { code?: boolean }
+const { code = false } = Astro.props;
+const { t, home } = locale(Astro.url);
 ---
 
 <header id="navbar" class="portfolio-navbar">
   <div class="portfolio-container nav-layout">
-    <a href="#hero" class="nav-brand font-space" aria-label="Fajar Adillah">FA<span>.</span></a>
-    <span class="nav-status text-label text-meta">Makassar</span>
+    <a href={home} aria-label={t.choosePortfolio}><NavLogo /></a>
+    <span class="nav-status text-label text-meta">Indonesia</span>
 
-    <nav aria-label={t.navigation} class="text-label">
+    {!code && <nav aria-label={t.navigation} class="text-label">
       <a href="#about">{t.about}</a>
       <a href="#karya">{t.work}</a>
       <a href="#pengalaman">{t.experience}</a>
       <a href="#contact" class="nav-contact">{t.contact}</a>
-    </nav>
-    <LanguageSwitch inline />
+    </nav>}
+    <div class="switches">
+      {code && <a href="#contact" class="nav-contact text-label">{t.contact}</a>}
+      <a href={home + (code ? 'multimedia/' : 'code/')} class="route text-label">
+        {code ? 'Multimedia' : 'Code'} <span aria-hidden="true">↗</span>
+      </a>
+      <LanguageSwitch inline />
+    </div>
   </div>
-  <div class="progress" data-scroll-progress aria-hidden="true"></div>
+  {!code && <div class="progress" data-scroll-progress aria-hidden="true"></div>}
 </header>
 
 <style>
@@ -26,7 +35,7 @@ const { t } = locale(Astro.url);
     z-index: 10;
     top: 0;
 
-    padding-block: .25rem;
+    padding-block: clamp(.25rem,1vw,.8rem);
     border-bottom: 1px solid var(--portfolio-line);
     background: var(--color-background);
   }
@@ -62,14 +71,10 @@ const { t } = locale(Astro.url);
     text-underline-offset: 0.2em;
   }
 
-  .nav-brand {
-    gap: .1rem;
-    font-size: 1.75rem;
-    letter-spacing: -.08em;
-    font-weight: 600;
-  }
+  .switches { display: flex; align-items: center; gap: .625rem; }
 
-  .nav-brand span { color: var(--color-primary); }
+  .route { gap: .35rem; }
+  .route span, .route:is(:hover, :focus-visible) { color: var(--color-primary); }
   .nav-status { margin-inline-end: auto; }
   .progress {
     content: "";
@@ -96,7 +101,7 @@ const { t } = locale(Astro.url);
     nav a::after { transition: transform var(--motion-standard) var(--ease-out); }
   }
   nav a {
-    font-size: 1.0625rem;
+    font-size: 1rem;
     padding-inline: clamp(0.3rem, 1vw, 0.75rem);
   }
 
@@ -122,6 +127,11 @@ const { t } = locale(Astro.url);
     .nav-layout { column-gap: .625rem; row-gap: 0; }
     nav a { padding-inline: .125rem; font-size: 1rem; }
     nav a::after { inset-inline: .125rem; }
+  }
+  @media (width < 32rem) {
+    .nav-layout:has(.switches .nav-contact) { display: flex; }
+    .nav-layout:has(.switches .nav-contact) .nav-status { display: none; }
+    .switches { gap: .5rem; }
   }
   @media (max-height: 28rem) {
     .portfolio-navbar { position: relative; }

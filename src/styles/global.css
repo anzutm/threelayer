@@ -46,15 +46,15 @@
   --motion-press: 160ms;
   --motion-standard: 200ms;
   --motion-wave-return: 280ms;
-  --color-primary: #FF5A12;
-  --color-secondary: #787676;
-  --color-neutral: #FFFFFF;
-  --color-muted: #D3D9D9;
-  --color-description: #B5BABA;
-  --color-meta: #969696;
-  --color-background: #010101;
-  --color-surface: #030303;
-  --color-border: #242424;
+  --color-primary: #FF6B35;
+  --color-neutral: #F2F2F2;
+  --color-background: #080808;
+  --color-border: color-mix(in srgb, var(--color-neutral) 14%, var(--color-background));
+  --color-surface: color-mix(in srgb, var(--color-border) 36%, var(--color-background));
+  --color-muted: color-mix(in srgb, var(--color-neutral) 82%, var(--color-background));
+  --color-description: color-mix(in srgb, var(--color-neutral) 70%, var(--color-border));
+  --color-meta: color-mix(in srgb, var(--color-neutral) 60%, var(--color-border));
+  --color-secondary: var(--color-meta);
 
   --font-sans: "Neue Montreal", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-space: "Space Grotesk", var(--font-sans);
@@ -69,7 +69,7 @@
   --text-headline--letter-spacing: -0.06em;
   --text-headline--font-weight: 600;
 
-  --text-work-title: clamp(1.625rem, 2.65vw, 2.875rem);
+  --text-work-title: clamp(1.625rem, 2.45vw, 2.65rem);
   --text-title: 1.375rem;
   --text-title--line-height: 1.2;
   --text-title--font-weight: 500;
@@ -108,7 +108,7 @@
   }
 
   a:focus-visible, button:focus-visible, summary:focus-visible {
-    outline: 2px solid var(--color-neutral);
+    outline: 2px solid var(--color-primary);
     outline-offset: 4px;
   }
 
@@ -123,7 +123,7 @@
   .two-tone-title {
     @apply font-space text-headline;
     color: var(--color-neutral);
-    font-weight: 600;
+    font-weight: 500;
     overflow-wrap: anywhere;
   }
 
@@ -164,11 +164,11 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
     margin: 0;
-    min-width: 1.15em;
+    flex-shrink: 0;
   }
   .portfolio-section h2 {
     text-wrap: balance;
-    letter-spacing: -.038em;
+    letter-spacing: -.058em;
     line-height: 1.06;
   }
 
@@ -180,7 +180,7 @@
     #tools-title { font-size: clamp(2rem, 4.45vw, 4.5rem); }
   }
   .portfolio-section a:not(.portfolio-button):is(:hover,:focus-visible) { text-decoration-color: var(--color-primary); }
-  .portfolio-section .section-eyebrow::before { content: "/ "; color: var(--color-secondary); }
+  .portfolio-section .section-eyebrow::before { content: "/ "; color: var(--color-primary); }
   .portfolio-section .section-eyebrow { white-space: nowrap; }
   .ledger-row {
     display: grid;
@@ -218,7 +218,7 @@
     gap: 0.75rem;
     padding: 0.75rem 1rem;
     border: 1px solid var(--portfolio-line);
-    border-radius: var(--radius-sm);
+    border-radius: 2px;
   }
 
   .portfolio-button:is(:hover, :focus-visible) {
@@ -230,11 +230,18 @@
     border-color: var(--color-neutral);
     background: var(--color-neutral);
     color: var(--color-background);
+    border-radius: 0;
+
   }
 
   .portfolio-button-primary:is(:hover, :focus-visible) {
-    border-color: var(--color-primary);
-    background: var(--color-primary);
+    border-color: var(--color-neutral);
+    background: var(--color-neutral);
+  }
+
+  .portfolio-button-primary:focus-visible {
+    outline: 2px solid var(--color-background);
+    outline-offset: -5px;
   }
 }
 
@@ -262,10 +269,30 @@
   .text-body { font-size: 1.0625rem; }
 }
 
-::selection { background: var(--color-neutral); color: var(--color-background); }
+::selection { background: var(--color-muted); color: var(--color-background); }
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-button, [data-copy-email] {
-    transition: transform var(--motion-press) var(--ease-out);
+    transition: transform .3s var(--ease-out), background-color .24s, color .24s, border-color .24s;
   }
   .portfolio-button:active, [data-copy-email]:active { transform: scale(.97); }
 }
+
+.portfolio-button-primary:is(:hover, :focus-visible),
+a:is(:hover, :focus-visible) #project-action {
+  border-color: var(--color-primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-button, [data-copy-email] {
+    transition-property: transform, background-color, color, border-color, box-shadow;
+  }
+  .portfolio-navbar a, .work-card h3, .contact-email a {
+    transition: color .24s, text-shadow .24s;
+  }
+}
+.portfolio-navbar a:is(:hover,:focus-visible),
+.work-card a:is(:hover,:focus-visible) h3, .contact-email a:is(:hover,:focus-visible) {
+  color: var(--color-primary);
+}
+
+/* Scale the whole layout, including its spacing and illustrations. */
+body { zoom: .8; }

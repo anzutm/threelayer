@@ -10,7 +10,7 @@ Astro menghasilkan 12 halaman statis untuk lima proyek saat ini. Rute beranda ad
 
 | Bagian | Informasi dan tindakan |
 | --- | --- |
-| Navbar dan Hero | Kenali Fajar sebagai Multimedia Designer di Makassar. Pilih bahasa, lihat karya atau unduh CV. |
+| Navbar dan Hero | Kenali Fajar sebagai Multimedia Designer di Indonesia. Pilih bahasa, lihat karya atau unduh CV. |
 | 01 Tentang | Baca bio, pendidikan di Politeknik Negeri Ujung Pandang, fokus dan tautan kolaborasi. |
 | 02 Karya pilihan | Buka satu dari lima proyek lewat seluruh permukaan kartu. |
 | 03 Pengalaman | Baca ringkasan kerja di Afila Media Karya dan Sangmata Creative. Buka rincian kontribusi tiap posisi. |
@@ -33,7 +33,7 @@ Urutan berikut mengikuti [beranda](../src/pages/index.astro). Rasio kartu menent
 ## Tahapan dan pekerjaan tersisa
 
 1. **Fondasi tersedia.** Astro, Tailwind dan empat keluarga font mendukung dua bahasa.
-2. **Navbar dan Hero tersedia.** Navigasi responsif, waveform interaktif dan dua tombol Hero telah diterapkan.
+2. **Navbar dan Hero tersedia.** Navigasi responsif, ilustrasi tiga lapisan graphite dan dua tombol Hero telah diterapkan.
 3. **Tentang, Karya dan Kontak tersedia.** Prioritas berikutnya adalah mengganti sampul sementara dengan aset asli. Periksa izin publikasi, teks alternatif, pemotongan gambar dan status media untuk tiap proyek di kedua bahasa.
 4. **Pengalaman, Aktivitas dan Tools tersedia.** Perbarui [data profil](../src/data/profile.ts) saat ada informasi baru yang terkonfirmasi.
 5. **Gerak dasar tersedia.** Evaluasi kebutuhan GSAP dan Lenis jika ada interaksi baru yang memerlukannya.

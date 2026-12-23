@@ -1,0 +1,133 @@
+---
+interface Props { split: boolean; interactive: boolean; wire?: boolean }
+const { split, interactive, wire = false } = Astro.props;
+const series = (count: number) => Array.from({length: count}, (_, i) => i);
+const layers = [-1, 0, 1];
+
+// Both material and wire views share the same projection and fold.
+function point(u: number, v: number, layer: number) {
+  const x = u + v * 90 + layer * 66;
+  const y = -.1 * u - v * 55 - 55 * Math.tanh((u + v * 25) / 95) - layer * 92;
+  return x.toFixed(1) + ',' + y.toFixed(1);
+}
+const row = (v: number, layer: number, direction = 1) =>
+  series(61).map(i => point((i * 10 - 300) * direction, v, layer)).join(' ');
+const horizon = 'M-1500,85 L' + row(0,0) + ' L1500,-85';
+---
+<svg class="sheets" viewBox="-500 -300 1000 600" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="graphite" x1="0" y1="0" x2=".91" y2=".19">
+      <stop stop-color="#111218"/><stop offset=".13" stop-color="#51535a"/>
+      <stop offset=".24" stop-color="#a4a3a2"/><stop offset=".31" stop-color="#626367"/>
+      <stop offset=".44" stop-color="#191a1d"/><stop offset=".49" stop-color="#07070a"/>
+      <stop offset=".55" stop-color="#08090c"/><stop offset=".72" stop-color="#292a2f"/>
+      <stop offset=".9" stop-color="#585962"/><stop offset="1" stop-color="#15171b"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#dedede"/><stop offset=".25" stop-color="#777"/>
+      <stop offset=".39" stop-color="var(--color-secondary)"/><stop offset=".46" stop-color="var(--color-muted)"/>
+      <stop offset=".56" stop-color="var(--color-secondary)"/><stop offset=".72" stop-color="#57595c"/>
+      <stop offset="1" stop-color="#f5f6ff"/>
+    </linearGradient>
+    <radialGradient id="bounce" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-64 37) rotate(-27) scale(136 38)">
+      <stop stop-color="var(--color-muted)"/><stop offset=".18" stop-color="var(--color-secondary)" stop-opacity=".94"/>
+      <stop offset=".51" stop-color="var(--color-secondary)" stop-opacity=".52"/><stop offset="1" stop-color="var(--color-background)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#030407" stop-opacity=".98"/><stop offset="1" stop-color="#030407" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+    <clipPath id="solid"><path d={horizon+' V-1500 H-1500Z'}/></clipPath>
+    <clipPath id="lines"><path d={horizon+' V1500 H-1500Z'}/></clipPath>
+    {layers.map(l => <path id={'sheet'+l} d={'M'+row(-1,l)+' L'+row(1,l,-1)+' Z'}/>)}
+    {(split || wire ? layers : interactive ? [-1] : []).map(l => <g id={'mesh'+l}>
+      <use href={'#sheet'+l} fill="#101115" stroke="#e6e9ef" stroke-width="1.4"/>
+      <path d={series(13).map(i=>'M'+row(i/7-6/7,l)).join(' ')} stroke="#b1b8c4" opacity={wire ? .9 : .65} stroke-width={wire ? 1.25 : .75}/>
+      <path d={series(39).map(i=>'M'+point(i*15-285,-1,l)+' L'+point(i*15-285,1,l)).join(' ')} stroke="#89909e" opacity={wire ? .85 : .57} stroke-width={wire ? 1.15 : .65}/>
+    </g>)}
+    {interactive && <clipPath id="upper"><use href="#sheet1"/></clipPath>}
+  </defs>
+  {split && <path fill="#e3e4e7" d={horizon+' V-1500 H-1500Z'}/>}
+  <g class="orbit" stroke={split || wire ? '#85888e' : '#d1d6dd'} opacity={split || wire ? '.62' : '.28'}>
+    <circle r="370" stroke-width=".75"/>
+    <circle r="380" stroke-width="6" stroke-dasharray="1 12.26"/>
+    <ellipse rx="600" ry="165" transform="rotate(-22)" stroke-dasharray="6 9" stroke-width=".7"/>
+    <path d="M0 -410v58 M0 410v-58 M-400 0h60 M400 0h-60"/>
+  </g>
+  {wire ? layers.map(l => <g>
+    <use href={'#mesh'+l} />
+    <path d={'M'+row(-1,l)} stroke="var(--color-secondary)" stroke-width="3"/>
+  </g>) : <g clip-path={split ? 'url(#solid)' : undefined}>
+    {layers.map(l => <g class:list={{ topSheet: l === 1, baseSheet: l === -1 }}>
+      <use href={'#sheet'+l} stroke="#030303" stroke-width="5" transform="translate(0 2)" fill="#0b0b0d"/>
+      <use href={'#sheet'+l} fill="url(#graphite)"/>
+      {l < 1 && <use href={'#sheet'+l} fill="url(#shade)"/>}
+      <path d={'M'+row(-1,0)+' L'+row(1,0,-1)+' Z'} transform={`translate(${66*l} ${-92*l})`} fill="url(#bounce)"/>
+      <use href={'#sheet'+l} stroke="url(#rim)" stroke-width="1.6"/>
+      <path d={'M'+row(-1,l)} stroke="var(--color-secondary)" stroke-width="5" filter="url(#soft)" opacity=".48"/>
+      {interactive && l === 1 && <>
+        <g clip-path="url(#upper)">
+          <path class="light" d={'M'+row(-.74,l)} stroke="var(--color-secondary)" stroke-width="42" filter="url(#soft)"/>
+        </g>
+        <path class="trace" d={'M'+row(-1,l,-1)} pathLength="1" stroke="var(--color-muted)" stroke-width="3"/>
+      </>}
+      {interactive && l === -1 && <g class="construction">
+        <use href="#mesh-1"/>
+        <path d={'M'+row(-1,l)} stroke="var(--color-secondary)" stroke-width="2"/>
+        <g class="brackets" transform={`translate(${point(25,-1,l)})`}>
+          <path stroke="var(--color-secondary)" stroke-width="3" d="M-34 -8v-18h18 M34 8v18h-18"/>
+          <circle r="4" fill="#fff"/>
+        </g>
+      </g>}
+    </g>)}
+  </g>}
+  {split && <g clip-path="url(#lines)">
+    {layers.map(l => <g>
+      <use href={'#mesh'+l} />
+    </g>)}
+    <path d={horizon} stroke="var(--color-secondary)" stroke-width="4"/>
+  </g>}
+  {!wire && [-1,1].map(sign => <g class={sign === -1 ? 'topSheet' : 'baseSheet'}>
+    <g transform={sign === 1 ? 'rotate(180)' : undefined}>
+      <g transform={`translate(${point(-300,-1,1)})`} class="marker">
+        <path class="lead" d={interactive ? "M0 0l-72 -72h-174" : "M0 0l-92 -92h-154"} stroke={split && sign===-1?'#444':'#d4d4d4'} opacity=".7"/>
+        <path class="short" d="M0 0v-105" stroke={split && sign===-1?'#414141':'#ccc'}/>
+        <circle r="10" stroke="var(--color-secondary)" stroke-width="1.5"/>
+        <circle r="4" fill="var(--color-secondary)"/>
+      </g>
+    </g>
+  </g>)}
+</svg>
+<style>
+  svg { position:absolute; inset:0; margin:auto; width:100%; overflow:visible; pointer-events:none; }
+  .topSheet { --selected: var(--media-active, 0); --lift: -16px; }
+  .baseSheet { --selected: var(--code-active, 0); --lift: 16px; }
+  .topSheet, .baseSheet { transform: translateY(calc(var(--lift) * var(--selected))); }
+  .light { opacity: calc(.78 * var(--selected)); }
+  .trace {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--selected));
+  }
+  .construction, .brackets { opacity: var(--selected); }
+  :global(.interactive) .marker path {
+    stroke:color-mix(in srgb, #ddd, var(--color-secondary) calc(var(--selected) * 100%));
+    stroke-width:calc(1px + var(--selected) * 1.5px);
+    opacity:calc(.7 + var(--selected) * .3);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .topSheet, .baseSheet { transition: transform var(--motion-wave-return) var(--ease-out); }
+    .light, .construction { transition: opacity var(--motion-wave-return) var(--ease-out); }
+    .trace { transition: stroke-dashoffset var(--motion-wave-return) var(--ease-out); }
+    .brackets { transition: opacity var(--motion-standard) var(--ease-out); }
+    :global(.interactive) .marker path {
+      transition: stroke var(--motion-standard) var(--ease-out),
+        stroke-width var(--motion-standard) var(--ease-out), opacity var(--motion-standard) var(--ease-out);
+    }
+  }
+  .short { display:none; }
+  @media (max-aspect-ratio: 1/1), (width < 46rem) {
+    .lead { display:none; }
+    .short { display:block; }
+  }
+</style>

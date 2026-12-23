@@ -1,6 +1,6 @@
 # ThreeLayer
 
-Portofolio Fajar Adillah, Multimedia Designer asal Makassar. Situs statis ini menampilkan karya desain visual, motion graphics, produksi video, dan web dalam bahasa Indonesia dan Inggris. ThreeLayer menggunakan Astro, Tailwind CSS, dan tema Noir Ember.
+Portofolio Fajar Adillah, Multimedia Designer berbasis di Indonesia. Situs statis ini menampilkan karya desain visual, motion graphics, produksi video, dan web dalam bahasa Indonesia dan Inggris. ThreeLayer menggunakan Astro, Tailwind CSS, dan tema Noir Ember.
 
 ## Menjalankan secara lokal
 

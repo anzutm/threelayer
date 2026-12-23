@@ -49,26 +49,10 @@ const { t } = locale(Astro.url);
   #contact {
     position: relative;
     isolation: isolate;
-    padding-block: clamp(3rem, 7vw, 7rem) clamp(9rem, 17vw, 18rem);
+    padding-block: clamp(3rem, 7vw, 7rem) clamp(.75rem, 2vw, 2rem);
     background: var(--color-background);
     color: var(--color-neutral);
   }
-  #contact::before, #contact::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: auto 0 0;
-    height: clamp(19rem, 39vw, 42rem);
-    mask-image: linear-gradient(transparent, black 58%, black 87%, transparent);
-    pointer-events: none;
-  }
-  #contact::before { background: url("../assets/ember.svg") center / 100% 100%; }
-  #contact::after {
-    background: url("../assets/hero-grain.png");
-    mix-blend-mode: soft-light;
-    opacity: .21;
-  }
-
   .portfolio-container {
     display: grid;
     justify-items: center;
@@ -77,16 +61,16 @@ const { t } = locale(Astro.url);
   }
 
   h2 {
-    font-size: clamp(2rem, 15vw, 15rem);
+    font-size: clamp(2rem, 12vw, 12rem);
     letter-spacing: -.055em;
-    font-family: var(--font-space);
+    font-family: var(--font-editorial); font-style:italic;
     line-height: 1;
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .contact-lead { color: var(--color-description); max-width: 48ch; }
   h2 { overflow-wrap: anywhere; }
-  .contact-email a { text-decoration-thickness: 1px; display: inline-block; max-width: 100%; }
+  .contact-email a { color:var(--color-muted); text-decoration-thickness: 1px; display: inline-block; max-width: 100%; }
   .contact-email a:is(:hover, :focus-visible) { text-decoration-color: var(--color-primary); }
 
   dl { min-width: 0; overflow-wrap: anywhere; }

@@ -1,6 +1,5 @@
 ---
 import { locale } from '../data/i18n';
-import ThreeLayer from './ThreeLayer.astro';
 const { t } = locale(Astro.url);
 ---
 
@@ -13,7 +12,7 @@ const { t } = locale(Astro.url);
 
     <h1 id="hero-title">
       {t.heroHeadline}
-      <em>{t.heroAccent}<span class="ember-period">.</span></em>
+      <em>{t.heroAccent}<span class="accent-period">.</span></em>
     </h1>
 
     <div class="hero-copy">
@@ -23,48 +22,43 @@ const { t } = locale(Astro.url);
         <a href="/documents/fajar-adillah-cv.pdf" class="portfolio-button" download><span class="cta-label">{t.downloadCv}</span><span class="cta-arrow" aria-hidden="true">↓</span></a>
       </div>
     </div>
-
-    <div class="hero-wave"><ThreeLayer /></div>
   </div>
 </section>
 
 <style>
-  #hero { overflow: clip; padding-top: clamp(2.5rem, 5.25vw, 5.5rem); }
-  .hero-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(17rem, 33%);
-    align-items: end;
-    column-gap: clamp(1.5rem, 4vw, 5rem);
+  @media (min-width:52rem) {
+    .hero-layout { padding-block:clamp(3rem,8vh,8rem); border-bottom:1px solid var(--portfolio-line); }
   }
+  #hero { overflow: clip;  }
   .hero-byline {
-    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: .25rem .75rem;
     margin-bottom: clamp(1.25rem, 2.8vw, 2.5rem);
-    font-size: var(--text-label);
+    font-size: 1.125rem;
+    line-height: 1.35;
   }
-  .hero-byline span:first-child { font-size: clamp(1.125rem, 1.4vw, 1.25rem); font-weight: 500; }
+  .hero-byline span:first-child { font-size: 1.375rem; font-weight: 500; }
   .hero-byline span + span {
     padding-inline-start: .75rem;
     border-inline-start: 1px solid var(--color-secondary);
   }
   h1 {
-    font: 500 clamp(3rem, 7.2vw, 7.75rem)/.94 var(--font-space);
+    font: 500 clamp(3rem, 7.15vw, 7.25rem)/.94 var(--font-space);
     letter-spacing: -.055em;
     margin-inline-start: -.045em;
   }
   em {
     display: block;
     color: var(--color-muted);
-    padding-inline-start: .16em;
+    padding-inline-start: .035em;
     font: italic 400 1.08em/1 var(--font-editorial);
     letter-spacing: -.025em;
   }
-  .ember-period { color: var(--color-primary); }
-  .hero-copy { padding-bottom: .45rem; }
-  .hero-copy p { max-width: 30ch; }
+  .accent-period { color: var(--color-primary); }
+  .hero-copy { margin-top: 2rem; }
+  .hero-copy p { max-width: 41ch; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
   .portfolio-button { border-radius: 0; font-size: var(--text-label); font-weight: 500; gap: .875rem; justify-content: space-between; }
   .portfolio-button:not(.portfolio-button-primary) { border-color: var(--color-secondary); }
@@ -90,20 +84,13 @@ const { t } = locale(Astro.url);
     .cta-arrow, .cta-label::after { transition: transform var(--motion-standard) var(--ease-out); }
   }
 
-  .hero-wave {
-    grid-column: 1 / -1;
-    min-width: 0;
-    margin-top: clamp(.5rem, 2.5vw, 2rem);
-  }
-
   @media (width < 52rem) {
-    #hero { padding-top: 2rem; }
-    .hero-layout { grid-template-columns: minmax(0, 1fr); }
+    #hero { padding-top: 2.5rem; }
+    .hero-byline { font-size: var(--text-label); }
     .hero-byline span:first-child { font-size: 1.0625rem; }
-    h1 { font-size: clamp(2.5rem, 10.8vw, 5.25rem); }
-    .hero-copy { margin-top: 1.25rem; padding-bottom: 0; }
-    .hero-wave { margin-top: 1.5rem; }
+    h1 { font-size: clamp(2.5rem, 12.6vw, 5.25rem); }
+    .hero-copy { margin-top: 1.25rem; }
     .hero-copy p { max-width: 34ch; }
-    .hero-actions .portfolio-button { flex: 1; max-width: 12rem; padding-inline: .625rem; }
+    .hero-actions .portfolio-button { flex: 1 0 auto; max-width: 12rem; padding-inline: .625rem; gap: .5rem; }
   }
 </style>

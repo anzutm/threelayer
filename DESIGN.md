@@ -1,9 +1,18 @@
 ---
 version: alpha-9
 name: Fajar Adillah Portfolio
-description: Portofolio Noir Ember untuk Design, Video, dan Code.
+description: Portofolio Noir Gold untuk Design, Video, dan Code.
 colors:
-  primary: "#FF5A12"        # aksen: identitas, interaksi, dan bidang Kontak
+  primary: "#F2C653"        # aksen: identitas, interaksi, dan bidang Kontak
+  pixel-gold-light: "#E8CC7A"
+  pixel-gold: "#C9A24B"
+  pixel-gold-dim: "#8A6A25"
+  pixel-blue-light: "#8FA6FF"
+  pixel-blue: "#5B7CFF"
+  pixel-blue-dim: "#26388F"
+  gold-deep: "#8A691E"      # aksen emas di permukaan terang
+  gold-glow: "#C69B3B"      # cahaya emas yang menyebar
+  gold-highlight: "#FFF0B8" # pantulan paling terang
   neutral: "#FFFFFF"        # teks utama
   muted: "#D3D9D9"          # subjudul dan aksen perak
   description: "#B5BABA"    # deskripsi
@@ -68,7 +77,7 @@ spacing:
   contentMax: 1440px
 ---
 
-# Noir Ember · Panduan visual
+# Noir Gold · Panduan visual
 
 Bagian YAML mencatat nilai dasar dari [tema Tailwind](src/styles/global.css). Aturan global dan CSS komponen menyesuaikan ukuran akhir menurut konteks. Semua ukuran dalam piksel di bawah mengasumsikan ukuran akar 16px.
 
@@ -80,10 +89,10 @@ Bagian YAML mencatat nilai dasar dari [tema Tailwind](src/styles/global.css). At
 | Subjudul dan aksen serif | Silver Mist · `muted` | 14,61:1 |
 | Bio dan deskripsi proyek | `description` | 10,63:1 |
 | Tanggal, kategori karya dan status navbar | `meta` | 7,06:1 |
-| Indikator aktif dan aksen interaksi | Ember · `primary` | 6,68:1 |
+| Indikator aktif dan aksen interaksi | Emas · `primary` | 12,90:1 |
 | Garis tombol sekunder dan detail grafis | Graphite · `secondary` | 4,62:1 |
 
-Rasio berlaku untuk warna solid di atas `#010101`. Ukur ulang kontras jika teks berpindah ke area bertekstur. Gunakan `border` untuk garis pemisah halus. Tombol utama memakai teks hitam pada putih dan berubah menjadi ember saat disorot atau menerima fokus.
+Rasio berlaku untuk warna solid di atas `#010101`. Ukur ulang kontras jika teks berpindah ke area bertekstur. Gunakan `border` untuk garis pemisah halus. Tombol utama memakai teks hitam pada emas dengan potongan diagonal di kanan bawah. Saat disorot atau menerima fokus, latarnya putih. Fokus keyboard menambahkan garis hitam di dalam tombol. Gunakan `gold-glow` dan `gold-highlight` untuk cahaya ilustrasi dan pantulan material. Judul Code memakai titik emas terang di atas latar hitam. Panah emas menandai dua pilihan di beranda. Tiga garis miring emas menjadi monogram di navbar.
 
 ## Tipografi yang tampil
 
@@ -94,7 +103,7 @@ Rasio berlaku untuk warna solid di atas `#010101`. Ukur ulang kontras jika teks 
 | JetBrains Mono | Google Fonts, 400 dan 500 | Indeks, tanggal, metadata karya, label media dan kode |
 | Instrument Serif | Google Fonts, 400 italic | Frasa singkat pada Tentang |
 
-- Hero memakai label nama 18–20px pada desktop dan profesi, lalu headline Space Grotesk Medium dan Instrument Serif Italic. Deskripsi dan tombol berada di kanan pada desktop. Di bawah 52rem deskripsi dan tombol tampil di bawah headline, diikuti waveform.
+- Pada desktop, Hero memakai nama 22px dan profesi 18px. Headline memadukan Space Grotesk Medium dan Instrument Serif Italic. Deskripsi dan tombol tampil di bawah headline.
 - Judul bagian memakai tinggi baris 1,06 dan jarak huruf −0,038em. Karya memakai `clamp(2.125rem, 5.65vw, 5.75rem)`. Mulai 48rem, Tools memakai `clamp(2rem, 4.45vw, 4.5rem)`.
 - Aturan akhir `.text-body` memakai 18px, atau 17px di bawah 48rem. Tinggi baris 1,6 dan lebar maksimal 58ch. Pengantar bagian memakai tinggi baris 1,5. Bio memakai `clamp(1.125rem, 1.7vw, 1.625rem)` dengan tinggi baris 1,52.
 - Metadata mono berkelas `text-detail` dalam bagian portofolio memakai ukuran label 15px. Teks penghargaan mengikuti ukuran judul karya. Aksen serif Tentang mengecil di bawah 24rem.
@@ -102,12 +111,12 @@ Rasio berlaku untuk warna solid di atas `#010101`. Ukur ulang kontras jika teks 
 
 ## Komposisi dan gerak
 
-Token gerak di tema Tailwind memakai kurva ease-out yang sama. Tekanan tombol berlangsung 160ms, respons penunjuk 200ms dan waveform kembali dalam 280ms. Waveform statis pada perangkat sentuh dan saat pengurangan gerak aktif.
+Token gerak di tema Tailwind memakai kurva ease-out yang sama. Tekanan tombol berlangsung 160ms, respons penunjuk 200ms dan animasi masuk berlangsung 280ms.
 
 Lebar konten maksimal 1440px. Margin samping mengikuti 5vw dalam rentang 16–72px. Jarak atas bagian mengikuti 9vw dalam rentang 72–112px. Mulai 48rem, judul dan pengantar membentuk dua kolom dengan proporsi 1,15 banding 1.
 
-Galeri memakai 12 kolom mulai 48rem. Poster 4:5 mengisi tujuh kolom kiri. Video dan Code 16:10 bertumpuk di lima kolom kanan. Dua video tambahan tampil berdampingan. Pada HP semua kartu berurutan dalam satu kolom. [Inventaris proyek](docs/m0-PLAN.md) mencatat rasio sumber.
+Galeri Multimedia memakai dua kolom sejajar mulai 48rem dan satu kolom pada layar sempit. Kartu menampilkan judul, sampul sementara 16:10, indeks, kategori, tahun, peran dan perangkat lunak bila tersedia. Detail menampilkan visual sesuai rasio sumber, metadata, kontribusi dan tautan ke galeri jalur asal. [Inventaris proyek](docs/m0-PLAN.md) mencatat rasio sumber.
 
-Gelombang perak dan ember merespons penunjuk. [Cahaya ember](src/assets/ember.svg) memberi kedalaman pada Hero dan menyatu dengan [tekstur grain](src/assets/hero-grain.png) di bawah kontak. Elemen yang diamati muncul sekali saat sedikitnya 20% masuk layar. Preferensi pengurangan gerak menonaktifkan animasi masuk, perpindahan kontur dan gulir halus.
+Judul Karya pilihan langsung diikuti kartu proyek. Bagian kontak memakai latar hitam polos. Elemen yang diamati muncul sekali saat sedikitnya 20% masuk layar. Preferensi pengurangan gerak menonaktifkan animasi masuk dan gulir halus.
 
 Lihat [catatan M1](docs/m1-REVISI.md) untuk perilaku navigasi, pilihan bahasa dan detail interaksi.
