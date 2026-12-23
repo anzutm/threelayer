@@ -3,7 +3,7 @@ interface Props { items: readonly string[] }
 const { items } = Astro.props;
 ---
 
-<ul class="chips" role="list">
+<ul class="chips font-mono" role="list">
   {items.map(item => <li>{item}</li>)}
 </ul>
 

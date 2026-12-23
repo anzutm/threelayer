@@ -1,28 +1,55 @@
 ---
+import ProjectCover from './ProjectCover.astro';
 interface Props {
-  work: { aspectRatio: string; mediaLabel: string; mediaStatus: string };
+  ratioLabel?: string;
+  work: { slug: string; aspectRatio: string; mediaLabel: string; mediaStatus: string };
 }
 
-const { work } = Astro.props;
-const ratio = work.aspectRatio.replace(/\s*\/\s*/, ':');
+const { work, ratioLabel = work.aspectRatio } = Astro.props;
+const ratio = ratioLabel.replace(/\s*\/\s*/, ':');
 ---
 
-<div class="media-placeholder font-space text-eyebrow" style={{ aspectRatio: work.aspectRatio }}>
-  <p>{work.mediaLabel} {ratio}, {work.mediaStatus.toLowerCase()}</p>
+<div class="media-placeholder font-mono text-eyebrow" data-project={work.slug} style={{ aspectRatio: work.aspectRatio }}>
+  <ProjectCover slug={work.slug} />
+  <p><span>{work.mediaLabel} {ratio}, </span>{work.mediaStatus.toLowerCase()}</p>
 </div>
 
 <style>
   .media-placeholder {
     display: grid;
+    container-type: inline-size;
     width: 100%;
-    place-items: center;
+    position: relative; overflow: hidden; place-items: end start;
     padding: .75rem;
-    border-radius: var(--radius-sm);
     background: var(--color-surface);
     color: var(--color-muted);
     text-align: center;
-    text-transform: uppercase;
+    text-transform: none;
   }
 
-  p { overflow-wrap: anywhere; }
+  [data-project="smartick"] { background: var(--color-muted); }
+  [data-project="contoh-design"], [data-project="contoh-code"] {
+    background: color-mix(in srgb, var(--color-secondary) 18%, var(--color-surface));
+  }
+  .media-placeholder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../assets/hero-grain.png");
+    opacity: .055;
+  }
+  p {
+    position: relative;
+    background: var(--color-background);
+    color: var(--color-muted);
+    padding: .4rem .65rem;
+    font-size: .875rem;
+    letter-spacing: .02em;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  @container (width < 20rem) {
+    p span { display: none; }
+    p::first-letter { text-transform: uppercase; }
+  }
 </style>

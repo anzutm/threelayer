@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Design from '../components/Design.astro';
 import Video from '../components/Video.astro';
+import WorkCard from '../components/WorkCard.astro';
 import Code from '../components/Code.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
@@ -22,11 +23,16 @@ const { t } = locale(Astro.url);
     <Hero />
     <About />
     <section id="karya" class="portfolio-container portfolio-section" aria-labelledby="works-title">
-      <SectionHeading id="works-title" title={t.featured} description={t.intro} />
+      <SectionHeading index="02" id="works-title" title={t.featured} description={t.intro} />
       <div class="works-layout">
         <Design />
         <Video />
         <Code />
+      </div>
+      <p class="related text-detail font-medium text-muted">{t.relatedWorks}</p>
+      <div class="additional">
+        <WorkCard category="smartick" />
+        <WorkCard category="afila-company-profile" />
       </div>
     </section>
     <Experience />
@@ -35,10 +41,50 @@ const { t } = locale(Astro.url);
     <Contact />
   </main>
   <footer class="portfolio-container portfolio-divider page-footer text-label">
-    <span class="text-muted">Fajar Adillah</span>
+    <span class="text-muted">© {new Date().getFullYear()} Fajar Adillah</span>
+    <a href="/documents/fajar-adillah-cv.pdf" download>{t.downloadCv}</a>
     <a href="#hero">{t.backTop} <span aria-hidden="true">↑</span></a>
   </footer>
 </Layout>
+
+<script>
+  const progress = document.querySelector<HTMLElement>('[data-scroll-progress]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#navbar nav a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let current = -1;
+  let frame = 0;
+  function updateProgress() {
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    const threshold = Math.max((progress?.parentElement?.offsetHeight ?? 0) + 48, window.innerHeight * .33);
+    const active = window.scrollY >= range - 1 ? links.length - 1 :
+      sections.findLastIndex(section => section && section.getBoundingClientRect().top < threshold);
+    if (active !== current) {
+      links[current]?.removeAttribute('aria-current');
+      links[active]?.setAttribute('aria-current', 'location');
+      current = active;
+    }
+    progress?.style.setProperty('--progress', String(range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0));
+    frame = 0;
+  }
+  function scheduleProgress() {
+    if (!frame) frame = requestAnimationFrame(updateProgress);
+  }
+  addEventListener('scroll', scheduleProgress, { passive: true });
+  addEventListener('resize', scheduleProgress);
+  new ResizeObserver(scheduleProgress).observe(document.body);
+  updateProgress();
+
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting, intersectionRatio } of entries) {
+        if (!isIntersecting || intersectionRatio < .2) continue;
+        target.setAttribute('data-revealed', '');
+        observer.unobserve(target);
+      }
+    }, { threshold: .2 });
+    document.querySelectorAll('.section-split, .work-card, .ledger-row').forEach(el => observer.observe(el));
+  }
+</script>
 
 <style>
   .skip {
@@ -56,11 +102,17 @@ const { t } = locale(Astro.url);
     transform: none;
   }
 
+  .related {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--portfolio-line);
+    margin-top: clamp(2rem,4vw,4rem);
+  }
+  .additional { display: grid; gap: 2.5rem 1.5rem; }
   .works-layout {
     display: grid;
     align-items: start;
-    gap: 2rem 1.5rem;
-    margin-top: clamp(1.5rem, 5vw, 3rem);
+    gap: 2.5rem 1.5rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
   }
 
   .page-footer {
@@ -84,13 +136,18 @@ const { t } = locale(Astro.url);
     text-underline-offset: 0.2em;
   }
 
+  @media (width < 36rem) {
+    .page-footer { padding-top: 1.5rem; }
+    .page-footer > span { flex-basis: 100%; }
+  }
+
   @media (min-width: 48rem) {
     .works-layout {
-      grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
     }
 
-    .works-layout > :global(#design) { grid-row: 1 / span 2; }
-    .works-layout > :global(:is(#video, #code)) { grid-column: 2; }
-    .works-layout > :global(#code) { align-self: end; }
+    .works-layout > :global(#design) { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+    .works-layout > :global(:is(#video, #code)) { grid-column: 8 / -1; }
+    .additional { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

@@ -1,44 +1,39 @@
-# AGENTS.md
+# Panduan kerja ThreeLayer
 
-## Proyek
+ThreeLayer adalah portofolio statis Fajar Adillah, Multimedia Designer asal Makassar. Astro membangun halaman Indonesia dan Inggris dari komponen bersama. Tailwind CSS melalui Vite dan CSS komponen mengatur tampilan Noir Ember.
 
-Portofolio statis Fajar Adillah untuk Design, Video, dan Code. Astro dan Tailwind CSS membangun situs. Transisi dan gulir halus memakai CSS. GSAP dan Lenis tercantum sebagai dependensi untuk evaluasi berikutnya. Target hosting adalah Cloudflare.
+## Mulai bekerja
 
-## Dokumen acuan
+1. Baca [rencana dan tahapan](docs/m0-PLAN.md), [panduan visual](DESIGN.md), serta [revisi beranda](docs/m1-REVISI.md).
+2. Tulis rencana singkat sebelum mengubah banyak file. Kerjakan satu tahap per batch lalu tunggu persetujuan sebelum tahap berikutnya.
+3. Periksa perubahan lokal dan pertahankan pekerjaan pengguna. Tanya sebelum menambah library. Jangan menjalankan `npm audit fix --force`.
+4. Untuk perubahan token, sinkronkan [tema Tailwind](src/styles/global.css) dan [DESIGN.md](DESIGN.md) dalam batch yang sama.
+5. Jalankan `npm run build` sekali di akhir batch implementasi. Commit dan push hanya atas permintaan pengguna.
 
-- `docs/m0-PLAN.md`: susunan halaman, isi, dan tahapan. Kerjakan satu tahap per batch.
-- `DESIGN.md` mencatat token dan tampilan yang sedang dipakai. Gunakan sebagai acuan visual.
-- `docs/m1-REVISI.md` merangkum hasil revisi beranda M1.
-- Token di `DESIGN.md` harus sama dengan konfigurasi Tailwind. Jika token berubah, perbarui konfigurasi Tailwind pada batch yang sama.
-- Situs referensi (`zul-redesign.vercel.app`) hanya acuan pola susunan dan ritme. Jangan menyalin teks, logo, nama, atau aset visualnya.
+## Menjalankan situs
 
-## Perintah
+Gunakan Node.js ≥22.23.4 sesuai [package.json](package.json). Jalankan `npm ci` untuk instalasi bersih dengan lockfile. Gunakan `npm run dev` untuk pengembangan di http://localhost:4321. Jika Astro sudah berjalan, gunakan URL yang ditampilkan. Periksa hasil produksi dengan `npm run preview` setelah build. Target penerbitan adalah Cloudflare Pages dengan direktori keluaran `dist/`.
 
-- `npm run dev`: server lokal di http://localhost:4321
-- `npm run build`: cek hasil produksi
+## Lokasi perubahan
 
-## Struktur
+| Kebutuhan | Sumber |
+| --- | --- |
+| Urutan bagian dan progres gulir | [Beranda](src/pages/index.astro) dan [versi EN](src/pages/en/index.astro) |
+| Bahasa, label tombol, judul dan bio | [i18n.ts](src/data/i18n.ts) |
+| Pendidikan, pengalaman, aktivitas, software dan kontak | [profile.ts](src/data/profile.ts) |
+| Deskripsi, tahun, peran, rasio dan slug proyek | [works.ts](src/data/works.ts) |
+| Detail statis per bahasa | [Template ID](src/pages/works/%5Bslug%5D.astro) dan [template EN](src/pages/en/works/%5Bslug%5D.astro) |
+| Kerangka halaman dan gaya | [Layout](src/layouts/Layout.astro), [komponen](src/components/) dan [CSS global](src/styles/global.css) |
 
-- `src/components/`: satu komponen per section
-- `src/data/works.ts` memuat data karya, deskripsi terjemahan, dan placeholder media.
-- `src/data/profile.ts` memuat pengalaman, pendidikan, aktivitas, software, dan kontak publik.
-- `public/documents/fajar-adillah-cv.pdf` berisi CV publik yang diunduh dari Hero. Simpan nomor HP dan alamat rinci di CV pribadi.
-- `src/data/i18n.ts` memuat teks antarmuka ID dan EN. Rute Indonesia dimulai dari `/` dan rute Inggris dari `/en/`.
-- `src/assets/works/{design,video,code}/`: gambar, tampilkan dengan `<Image />`
-- `public/videos/`: cuplikan video pendek, maksimal 25 MB per file
+## Konten dan privasi
 
-## Aturan kerja
+- Tampilkan nama **Fajar Adillah** tanpa nama panggilan. Gunakan data yang dikonfirmasi pemilik. Tandai informasi yang belum tersedia dengan `[ISI: ...]`. Jangan mengarang pengalaman, klien, angka atau testimoni.
+- Perbarui ID dan EN bersama. Pertahankan slug yang sudah digunakan tautan publik.
+- Hero dan footer menggunakan [CV publik](public/documents/fajar-adillah-cv.pdf) yang sama. Simpan nomor HP dan alamat lengkap hanya di CV pribadi.
+- Simpan gambar di `src/assets/works/{design,video,code}/` dan tampilkan dengan `<Image />` dari Astro. Batas cuplikan di `public/videos/` adalah 25 MB per file.
+- Beri label `fan art / personal project` pada karya berkarakter anime. Tampilkan AniBase hanya melalui tangkapan layar antarmuka.
+- Gunakan zul-redesign.vercel.app sebatas acuan susunan dan ritme. Jangan menyalin nama, teks, logo atau aset visualnya.
 
-- Tulis rencana singkat sebelum mengubah banyak file.
-- Kerjakan satu tahap dari `docs/m0-PLAN.md`, lalu tunggu persetujuan.
-- Jangan tes atau build setelah tiap perubahan kecil. Jalankan `npm run build` sekali di akhir satu batch.
-- Tanya dulu sebelum menambah library.
-- Jangan jalankan `npm audit fix --force`.
-- Commit atau push hanya jika diminta.
+## Pemeriksaan frontend
 
-## Aturan konten
-
-- Jangan mengarang pengalaman, klien, angka, atau testimoni. Pakai `[ISI: ...]`.
-- Nama yang tampil "Fajar Adillah", tanpa "Anzu".
-- Karya berkarakter anime diberi label "fan art / personal project".
-- AniBase hanya ditampilkan sebagai screenshot antarmuka.
+Periksa navigasi keyboard, ID/EN, tautan seluruh kartu, unduhan CV, rincian pekerjaan dan salin email. Uji layar sempit dan desktop, terutama offset navbar, pemenggalan judul dan preferensi pengurangan gerak. CSS dan JavaScript bawaan browser menangani interaksi saat ini. GSAP dan Lenis terdaftar sebagai dependensi dan masih menunggu evaluasi.

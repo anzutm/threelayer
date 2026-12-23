@@ -6,43 +6,46 @@ const { lang, t } = locale(Astro.url);
 const { experience } = getProfile(lang);
 ---
 
-<section id="pengalaman" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="experience-title">
-  <SectionHeading id="experience-title" title={t.experience} description={t.experienceIntro} />
-  <div class="entries">
+<section id="pengalaman" class="portfolio-container portfolio-section" aria-labelledby="experience-title">
+  <SectionHeading index="03" id="experience-title" title={t.experience} description={t.experienceIntro} />
+  <div class="ledger-row hidden md:grid text-label text-meta" aria-hidden="true">
+    <span>{t.periodLabel}</span><span>{t.roleOrg}</span><span>{t.impact}</span>
+  </div>
   {experience.map(job => (
-    <article>
-      <p class="text-muted text-detail">{job.period}</p>
+    <article class="ledger-row">
+      <p class="font-mono text-detail text-meta">{job.period}</p>
       <div>
-      <h3 class="text-title">{job.company}</h3>
-      <p>{job.role}</p>
-      <p class="text-muted">{job.location}</p>
-      <details>
-        <summary>{t.contributions}</summary>
-        <ul>
-          {job.highlights.map(highlight => <li>{highlight}</li>)}
-        </ul>
-      </details>
+        <h3 class="font-space text-title">{job.company}</h3>
+        <p class="text-body mt-2">{job.role}</p>
+        <p class="text-meta">{job.location}</p>
+      </div>
+      <div>
+        <p class="text-body text-description">{job.highlights[0]}</p>
+        <details class="mt-3">
+          <summary>{t.contributions}</summary>
+          <ul class="list-disc ps-5 mt-2 text-body text-description">
+            {job.highlights.slice(1).map(highlight => <li>{highlight}</li>)}
+          </ul>
+        </details>
       </div>
     </article>
   ))}
-  </div>
 </section>
 
 <style>
-  .entries { margin-top: 2rem; }
-  article {
-    display: grid;
-    gap: .75rem;
-    border-top: 1px solid var(--portfolio-line);
-    padding-block: 1.5rem;
-  }
-  article:last-child { padding-bottom: 0; }
-
-  @media (min-width: 48rem) {
-    article { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem; }
-  }
-  summary { padding-block: .625rem; cursor: pointer; font-weight: 500; }
+  .ledger-row[aria-hidden] { padding-block: 1rem; }
+  .ledger-row .font-mono { line-height: 1.55; }
+  article.ledger-row { padding-block: clamp(1.5rem, 3vw, 3rem); }
+  h3 { font-size: clamp(1.5rem,2.3vw,2.25rem); letter-spacing: -.03em; }
+  summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; gap: .875rem; }
+  summary::-webkit-details-marker { display:none; }
+  summary::before { order: 1; content: "+"; font-size: 1.5rem; line-height: 1; color: var(--color-primary); }
+  summary { justify-content: space-between; font-weight: 500; font-size: 1.0625rem; border-top: 1px solid var(--portfolio-line); }
+  details[open] summary::before { content: "−"; }
   summary:is(:hover, :focus-visible) { color: var(--color-primary); }
-  ul { list-style: disc; padding-inline-start: 1.25rem; color: var(--color-muted); }
   li + li { margin-top: .5rem; }
+  @media (width < 62rem) {
+    .ledger-row[aria-hidden] { display: none; }
+    article.ledger-row { grid-template-columns: 1fr; gap: .875rem; }
+  }
 </style>

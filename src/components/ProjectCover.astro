@@ -1,0 +1,55 @@
+---
+interface Props { slug: string }
+const { slug } = Astro.props;
+const metal = `metal-${slug}`;
+const series = (length: number) => Array.from({length}, (_, i) => i);
+---
+<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+  <defs>
+    <linearGradient id={metal} x1="0%" y1="0%" x2="100%" y2="35%">
+      <stop stop-color="var(--color-secondary)" />
+      <stop offset=".34" stop-color="var(--color-muted)" />
+      <stop offset=".48" stop-color="var(--color-neutral)" />
+      <stop offset=".82" stop-color="var(--color-secondary)" />
+      <stop offset="1" stop-color="var(--color-muted)" />
+    </linearGradient>
+  </defs>
+  {slug === 'contoh-design' ? (
+    <g transform="translate(300 200) rotate(-30) scale(.78) translate(-300 -200)">
+      {series(7).map(i => (
+        <g transform={`translate(0 ${i*35-105})`}>
+          <path d="M185 130H340L415 200H260Z" fill={`url(#${metal})`} stroke="var(--color-background)" stroke-width="1" />
+          <path d="M260 200H415L340 270H185Z" fill="var(--color-background)" stroke={i === 6 ? "var(--color-primary)" : "var(--color-secondary)"} stroke-width=".8" />
+        </g>
+      ))}
+    </g>
+  ) : slug === 'contoh-video' ? (
+    <g transform="rotate(-24 300 200)">
+      {series(36).map(i => <ellipse cx={100+i*11} cy="200" rx={38+i} ry={142-85*Math.sin(i*.105)} stroke={`url(#${metal})`} stroke-width="1.4" />)}
+      <circle cx="310" cy="193" r="58" fill="var(--color-primary)" stroke="var(--color-background)" stroke-width="2" />
+    </g>
+  ) : slug === 'contoh-code' ? (
+    <g fill={`url(#${metal})`} transform="translate(300 200) rotate(45) scale(.9)">
+      {series(11).map(i => series(11).map(j => (
+        (i ^ j) % 4 < 2 && <rect x={(i-5.5)*26} y={(j-5.5)*26} width="25" height="25" />
+      )))}
+    </g>
+  ) : slug === 'smartick' ? (
+    <g transform="translate(300 200) rotate(32)">
+      {series(26).map(i => <rect x="-110" y="-126" width="220" height="252" rx="58"
+        transform={`rotate(${i*3}) scale(${1.5-i*.047})`} stroke="var(--color-background)" stroke-width="2.6"/>)}
+      <path stroke="var(--color-primary)" stroke-width="9" d="M0 -43V0H38"/>
+    </g>
+  ) : (
+    <g transform="rotate(-35 300 200)">
+      {series(12).map(i => <rect x={110+i*32} y={110-i*6} width="24" height={180+i*12} fill={i===6?'var(--color-primary)':`url(#${metal})`} />)}
+    </g>
+  )}
+</svg>
+<style>
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    svg { transition: transform var(--motion-standard) var(--ease-out); }
+    :global(a:hover) svg { transform: scale(1.025); }
+  }
+</style>

@@ -1,20 +1,33 @@
-# Revisi beranda dan pengisian portofolio
+# Revisi M1 · Noir Ember
 
-[DESIGN.md](../DESIGN.md) mencatat tampilan aktif. [Rencana portofolio](m0-PLAN.md) mencatat pekerjaan yang masih menunggu.
+Dokumen ini mencatat perilaku beranda dan halaman detail. [Panduan visual](../DESIGN.md) memuat token, sedangkan [rencana proyek](m0-PLAN.md) memuat inventaris dan pekerjaan berikutnya.
 
-| Bagian | Tampilan dan isi |
-| --- | --- |
-| Navbar dan Hero | Navbar persegi selebar layar, nama Fajar Adillah, pemilih ID/EN, tiga pita garis, dan tombol unduh CV. |
-| Tentang | Ringkasan profil Multimedia Designer dan pendidikan di PNUP. |
-| Karya | Poster Design 2:3 di kiri. Video 16:9 dan Code 16:10 bertumpuk di kanan pada desktop. Kartu memuat deskripsi dan tautan. Tag software tampil bila terkonfirmasi. |
-| Pengalaman | Tanggal di kiri dan detail di kanan, dengan rincian kontribusi Afila Media Karya dan Sangmata Creative. |
-| Aktivitas dan Tools | Peran di HIMATIK PNUP, penghargaan lomba video profil, dan lima software dari CV dalam bentuk chip. |
-| Kontak | Judul, email, dan LinkedIn rata tengah pada blok oranye `#FF5A36`. |
+## Navigasi dan Hero
 
-Detail tersedia untuk aset visual web dan aplikasi, Legaltag App Motion, Afila Media Karya Company Profile, Smartick, dan Website HIMATIK PNUP. Kotak pratinjau menunggu aset karya.
+- Tautan lewati navigasi menuju `#main`. Monogram FA menuju `#hero`. Tautan utama menuju `#about`, `#karya`, `#pengalaman` dan `#contact`.
+- [Navbar](../src/components/Navbar.astro) mengukur tinggi aktual untuk offset gulir. Menu berpindah ke baris kedua di bawah 58rem. Pada tinggi layar maksimal 28rem, navbar ikut bergulir.
+- [Beranda](../src/pages/index.astro) memperbarui garis progres dan `aria-current` pada tautan bagian aktif. [Pemilih bahasa](../src/components/LanguageSwitch.astro) mempertahankan jalur proyek.
+- [Hero](../src/components/Hero.astro) menampilkan nama dan profesi sebagai label pembuka. Headline memakai dua keluarga font dan deskripsi singkat. Dua tindakannya adalah Lihat karya / View work dan Unduh CV / Download CV.
+- [ThreeLayer](../src/components/ThreeLayer.astro) menggambar 76 kontur SVG. Pada layar di bawah 48rem, setengah kontur disembunyikan. Posisi penunjuk menggeser kontur dan gelombang kembali ke posisi awal saat interaksi selesai.
 
-PDF publik berbahasa Indonesia dipakai oleh kedua versi bahasa. Nomor HP dan alamat rinci dikeluarkan dari salinan publik.
+## Profil dan galeri
 
-## Verifikasi
+[Tentang](../src/components/About.astro) memakai aksen miring “Berbasis di Makassar.” atau “Based in Makassar.” di bawah judul. Bio diikuti pendidikan, fokus dan akses langsung ke kontak.
 
-Beranda ID dan EN diperiksa pada 320, 768, dan 1440 px. Build menghasilkan 12 halaman statis, terdiri dari dua beranda dan sepuluh halaman detail.
+Setiap [kartu](../src/components/WorkCard.astro) berisi satu tautan yang membungkus sampul, indeks, kategori, tahun, judul, deskripsi dan tag software bila tersedia. Panah menandai bahwa kartu dapat dibuka. Fokus keyboard dan sorotan penunjuk memberi umpan balik visual.
+
+[MediaPlaceholder](../src/components/MediaPlaceholder.astro) menampilkan [ilustrasi SVG](../src/components/ProjectCover.astro) dan status ketersediaan media. Label pada bingkai di bawah 20rem hanya menampilkan status. Halaman detail menyediakan deskripsi, tahun, peran, software bila tersedia, pilihan bahasa dan tautan kembali ke galeri.
+
+## Riwayat dan kontak
+
+- [Pengalaman](../src/components/Experience.astro) memakai tiga kolom mulai 62rem. Setiap pekerjaan memiliki ringkasan dan elemen `details` untuk kontribusi tambahan.
+- [Aktivitas](../src/components/Activities.astro) menyandingkan organisasi dan penghargaan. Teks penghargaan memakai Neue Montreal Medium seukuran judul karya.
+- [Tools](../src/components/Tools.astro) mengelompokkan Adobe Premiere Pro, Adobe After Effects dan CapCut untuk video serta motion. Adobe Photoshop dan Figma berada di kelompok desain visual dan antarmuka.
+- [Kontak](../src/components/Contact.astro) menyediakan email dan LinkedIn. Tombol salin muncul jika Clipboard API tersedia. Pesan berhasil atau gagal diumumkan melalui `role="status"` selama empat detik.
+- Footer memuat tahun hak cipta, unduhan CV publik dan tautan kembali ke Hero.
+
+## Catatan verifikasi
+
+Build terakhir menghasilkan dua beranda dan sepuluh detail. Pemeriksaan tipografi Chromium mencakup 320, 390, 768, 1024 dan 1440 px untuk ID dan EN. Pemeriksaan warna berikutnya mencakup 390 dan 1440 px. Pada kedua lebar tersebut, deskripsi memakai `#B5BABA` dan metadata kartu memakai `#969696`.
+
+Saat menguji ulang, periksa tabulasi dari tautan lewati navigasi hingga footer, unduhan PDF, perpindahan bahasa di detail, pembukaan kontribusi dan umpan balik salin email. Aktifkan pengurangan gerak untuk memastikan konten dapat dibaca tanpa animasi.

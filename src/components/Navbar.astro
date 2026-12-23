@@ -6,7 +6,8 @@ const { t } = locale(Astro.url);
 
 <header id="navbar" class="portfolio-navbar">
   <div class="portfolio-container nav-layout">
-    <a href="#hero" class="nav-brand">Fajar Adillah</a>
+    <a href="#hero" class="nav-brand font-space" aria-label="Fajar Adillah">FA<span>.</span></a>
+    <span class="nav-status text-label text-meta">Makassar</span>
 
     <nav aria-label={t.navigation} class="text-label">
       <a href="#about">{t.about}</a>
@@ -16,6 +17,7 @@ const { t } = locale(Astro.url);
     </nav>
     <LanguageSwitch inline />
   </div>
+  <div class="progress" data-scroll-progress aria-hidden="true"></div>
 </header>
 
 <style>
@@ -24,9 +26,9 @@ const { t } = locale(Astro.url);
     z-index: 10;
     top: 0;
 
-    padding-block: .5rem;
-    background: rgb(20 20 22 / 94%);
-    backdrop-filter: blur(16px);
+    padding-block: .25rem;
+    border-bottom: 1px solid var(--portfolio-line);
+    background: var(--color-background);
   }
 
   .nav-layout,
@@ -61,23 +63,40 @@ const { t } = locale(Astro.url);
   }
 
   .nav-brand {
-    margin-inline-end: auto;
-    font-size: 1.125rem;
-    letter-spacing: -.03em;
-    font-weight: 500;
+    gap: .1rem;
+    font-size: 1.75rem;
+    letter-spacing: -.08em;
+    font-weight: 600;
   }
 
-  .nav-brand::before {
+  .nav-brand span { color: var(--color-primary); }
+  .nav-status { margin-inline-end: auto; }
+  .progress {
     content: "";
-    width: 5px;
-    height: 1.125rem;
-    transform: skew(-20deg);
-    margin-inline: .25rem 1.625rem;
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
     background: var(--color-primary);
-    box-shadow: 8px 0 var(--color-primary), 16px 0 var(--color-primary);
+
   }
 
+  nav a { position: relative; }
+  nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto .5rem .375rem;
+    height: 1px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  nav a:is(:hover, :focus-visible, [aria-current]) { text-decoration: none; }
+  nav a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
+  @media (prefers-reduced-motion: no-preference) {
+    nav a::after { transition: transform var(--motion-standard) var(--ease-out); }
+  }
   nav a {
+    font-size: 1.0625rem;
     padding-inline: clamp(0.3rem, 1vw, 0.75rem);
   }
 
@@ -85,10 +104,10 @@ const { t } = locale(Astro.url);
     color: var(--color-primary);
   }
 
-  @media (width < 44rem) {
+  @media (width < 58rem) {
     .nav-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: auto minmax(0, 1fr) auto;
     }
 
     nav {
@@ -98,7 +117,25 @@ const { t } = locale(Astro.url);
       gap: 0;
     }
   }
-  @media (width < 23rem) {
-    nav a { padding-inline: .125rem; }
+  @media (width < 30rem) {
+    .nav-status { font: 400 .9375rem/1.3 var(--font-sans); }
+    .nav-layout { column-gap: .625rem; row-gap: 0; }
+    nav a { padding-inline: .125rem; font-size: 1rem; }
+    nav a::after { inset-inline: .125rem; }
+  }
+  @media (max-height: 28rem) {
+    .portfolio-navbar { position: relative; }
   }
 </style>
+<script>
+  const navbar = document.querySelector<HTMLElement>('#navbar');
+  if (navbar) {
+    const resize = () => {
+      const height = getComputedStyle(navbar).position === 'sticky' ? navbar.offsetHeight : 0;
+      document.documentElement.style.setProperty('--nav-height', height + 'px');
+    };
+    resize();
+    new ResizeObserver(resize).observe(navbar);
+    window.addEventListener('resize', resize);
+  }
+</script>

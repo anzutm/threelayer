@@ -4,13 +4,40 @@ import { portfolioTools } from '../data/profile';
 import SectionHeading from './SectionHeading.astro';
 import ToolChips from './ToolChips.astro';
 const { t } = locale(Astro.url);
+const [premiere, afterEffects, photoshop, figma, capcut] = portfolioTools;
 ---
 
-<section id="tools" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="tools-title">
-  <SectionHeading id="tools-title" title={t.software} description={t.toolsIntro} />
-  <div class="tool-list"><ToolChips items={portfolioTools} /></div>
+<section id="tools" class="portfolio-container portfolio-section" aria-labelledby="tools-title">
+  <SectionHeading index="05" id="tools-title" title={t.software} description={t.toolsIntro} />
+  <div class="tool-groups">
+    <div>
+      <h3 class="text-detail font-medium">{t.motionTools}</h3>
+      <ToolChips items={[premiere, afterEffects, capcut]} />
+    </div>
+    <div>
+      <h3 class="text-detail font-medium">{t.designTools}</h3>
+      <ToolChips items={[photoshop, figma]} />
+    </div>
+  </div>
 </section>
-
 <style>
-  .tool-list { margin-top: 1.5rem; }
+  #tools { padding-bottom: calc(var(--section-space) * .45); }
+  .tool-groups > div {
+    display: grid;
+    align-items: baseline;
+    gap: .5rem 1.5rem;
+    border-bottom: 1px solid var(--portfolio-line);
+    padding-block: clamp(1.25rem, 2vw, 2rem);
+  }
+  h3 { color: var(--color-meta); margin: 0; }
+  .tool-groups :global(.chips) { gap: .5rem 1.25rem; }
+  @media (min-width: 48rem) {
+    .tool-groups > div { grid-template-columns: 1fr 3fr; }
+  }
+  .tool-groups :global(li) { border: none; font: 500 clamp(1.375rem,2.2vw,2.25rem)/1.2 var(--font-sans); letter-spacing: -.035em; color: var(--color-neutral); padding: 0; }
+  .tool-groups :global(li:not(:last-child))::after { content: "/"; color: var(--color-muted); margin-left: 1.25rem; opacity: .6; font-weight: 400; }
+  @media (width < 64rem) {
+    .tool-groups :global(.chips) { display: grid; }
+    .tool-groups :global(li:not(:last-child))::after { display: none; }
+  }
 </style>

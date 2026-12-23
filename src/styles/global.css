@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 
 @font-face {
@@ -26,6 +27,14 @@
 
 @font-face {
   font-family: "Space Grotesk";
+  src: url("../assets/fonts/space-grotesk/SpaceGrotesk-Medium.otf") format("opentype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
   src: url("../assets/fonts/space-grotesk/space-grotesk-600-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 600;
@@ -33,37 +42,44 @@
 }
 
 @theme static {
-  --color-primary: #FF5A36;
-  --color-secondary: #D5373C;
-  --color-neutral: #F2F0EA;
-  --color-muted: #9B9BA0;
-  --color-background: #080808;
-  --color-surface: #141416;
-  --color-border: #26262A;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-press: 160ms;
+  --motion-standard: 200ms;
+  --motion-wave-return: 280ms;
+  --color-primary: #FF5A12;
+  --color-secondary: #787676;
+  --color-neutral: #FFFFFF;
+  --color-muted: #D3D9D9;
+  --color-description: #B5BABA;
+  --color-meta: #969696;
+  --color-background: #010101;
+  --color-surface: #030303;
+  --color-border: #242424;
 
   --font-sans: "Neue Montreal", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-space: "Space Grotesk", var(--font-sans);
 
-  --text-display: clamp(3.25rem, 8.5vw, 6.5rem);
-  --text-display--line-height: 0.92;
-  --text-display--letter-spacing: -0.05em;
-  --text-display--font-weight: 600;
+  --font-mono: "JetBrains Mono", monospace;
 
-  --text-headline: clamp(2.25rem, 4.5vw, 3.5rem);
+  --font-editorial: "Instrument Serif", Georgia, serif;
+
+
+  --text-headline: clamp(2rem, 5vw, 5rem);
   --text-headline--line-height: 1;
-  --text-headline--letter-spacing: -0.035em;
+  --text-headline--letter-spacing: -0.06em;
   --text-headline--font-weight: 600;
 
+  --text-work-title: clamp(1.625rem, 2.65vw, 2.875rem);
   --text-title: 1.375rem;
   --text-title--line-height: 1.2;
   --text-title--font-weight: 500;
-  --text-body: 1rem;
-  --text-body--line-height: 1.6;
+  --text-body: clamp(1.125rem, 1.35vw, 1.25rem);
+  --text-body--line-height: 1.65;
   --text-body--font-weight: 400;
-  --text-label: 0.8125rem;
+  --text-label: 0.9375rem;
   --text-label--line-height: 1.2;
   --text-label--font-weight: 500;
-  --text-detail: 0.875rem;
+  --text-detail: 1rem;
   --text-eyebrow: 0.8125rem;
   --text-eyebrow--font-weight: 400;
   --text-eyebrow--letter-spacing: 0.08em;
@@ -77,37 +93,37 @@
   --radius-full: 999px;
 
   --spacing-gutter-mobile: 16px;
-  --spacing-gutter-desktop: 32px;
+  --spacing-gutter-desktop: 72px;
   --spacing-section-mobile: 72px;
   --spacing-section-desktop: 112px;
-  --spacing-content-max: 1200px;
+  --spacing-content-max: 1440px;
 }
 
 @layer base {
   :root {
-    --page-gutter: clamp(var(--spacing-gutter-mobile), 3vw, var(--spacing-gutter-desktop));
+    --page-gutter: clamp(var(--spacing-gutter-mobile), 5vw, var(--spacing-gutter-desktop));
     --section-space: clamp(var(--spacing-section-mobile), 9vw, var(--spacing-section-desktop));
     --portfolio-line: var(--color-border);
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: calc(var(--nav-height, 4rem) + 1rem);
   }
 
-  a:focus-visible {
+  a:focus-visible, button:focus-visible, summary:focus-visible {
     outline: 2px solid var(--color-neutral);
     outline-offset: 4px;
   }
 
-  @media (width < 37rem) {
+  @media (width < 58rem) {
     :root {
-      scroll-padding-top: 7rem;
+      --nav-height: 7rem;
     }
   }
 }
 
 @layer components {
   .two-tone-title {
-    @apply text-headline;
+    @apply font-space text-headline;
     color: var(--color-neutral);
-    font-weight: var(--font-weight-medium);
+    font-weight: 600;
     overflow-wrap: anywhere;
   }
 
@@ -117,13 +133,13 @@
   }
 
   .section-eyebrow {
-    @apply font-space text-eyebrow uppercase;
+    @apply font-mono text-eyebrow uppercase;
     color: var(--color-muted);
     margin-bottom: 0.75rem;
   }
 
   .portfolio-code {
-    @apply font-space text-code;
+    @apply font-mono text-code;
   }
 
   .portfolio-container {
@@ -131,8 +147,50 @@
     margin-inline: auto;
   }
 
+  main.portfolio-section { padding-bottom: var(--section-space); }
+
   .portfolio-section {
-    padding-block: var(--section-space);
+    padding-top: var(--section-space);
+    padding-bottom: 0;
+    scroll-margin-top: calc(1rem - var(--section-space));
+  }
+
+  .text-body { max-width: 58ch; text-wrap: pretty; }
+  .section-split .section-eyebrow {
+    color: var(--color-muted);
+    font: 400 clamp(.875rem, 1.2vw, 1.125rem)/1 var(--font-mono);
+    align-self: start;
+    padding-top: .42em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    margin: 0;
+    min-width: 1.15em;
+  }
+  .portfolio-section h2 {
+    text-wrap: balance;
+    letter-spacing: -.038em;
+    line-height: 1.06;
+  }
+
+  .portfolio-section h3 { text-wrap: balance; }
+  .portfolio-section .font-mono { font-variant-numeric: tabular-nums; }
+  .portfolio-section .font-mono.text-detail { font-size: var(--text-label); }
+  #works-title { font-size: clamp(2.125rem, 5.65vw, 5.75rem); }
+  @media (min-width: 48rem) {
+    #tools-title { font-size: clamp(2rem, 4.45vw, 4.5rem); }
+  }
+  .portfolio-section a:not(.portfolio-button):is(:hover,:focus-visible) { text-decoration-color: var(--color-primary); }
+  .portfolio-section .section-eyebrow::before { content: "/ "; color: var(--color-secondary); }
+  .portfolio-section .section-eyebrow { white-space: nowrap; }
+  .ledger-row {
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--portfolio-line);
+  }
+
+  @media (min-width: 48rem) {
+    .ledger-row { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.55fr) minmax(0, 2.3fr); gap: 1.5rem; }
   }
 
   .section-split {
@@ -163,43 +221,51 @@
     border-radius: var(--radius-sm);
   }
 
-  .portfolio-button:hover {
+  .portfolio-button:is(:hover, :focus-visible) {
     border-color: var(--color-neutral);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+
   }
 
   .portfolio-button-primary {
-    border-color: var(--color-primary);
-    background: var(--color-primary);
+    border-color: var(--color-neutral);
+    background: var(--color-neutral);
     color: var(--color-background);
   }
 
-  .portfolio-button-primary:hover {
-    border-color: var(--color-neutral);
-    background: var(--color-neutral);
+  .portfolio-button-primary:is(:hover, :focus-visible) {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
   }
+}
+
+
+[data-scroll-progress] {
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-
-  a, summary {
-    transition: color .18s, background-color .18s, border-color .18s;
+  [data-revealed] { animation: editorial-enter var(--motion-wave-return) var(--ease-out) both; }
+  @keyframes editorial-enter {
+    from { opacity: .75; transform: translateY(.625rem); }
+    to { opacity: 1; transform: translateY(0); }
   }
+}
 
-  @keyframes appear {
-    from { transform: translateY(.75rem); }
-    to { transform: translateY(0); }
+/* Keep prose consistent across section descriptions and project notes. */
+.text-body {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+@media (width < 48rem) {
+  .text-body { font-size: 1.0625rem; }
+}
+
+::selection { background: var(--color-neutral); color: var(--color-background); }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-button, [data-copy-email] {
+    transition: transform var(--motion-press) var(--ease-out);
   }
-
-  .hero-art { animation: appear .55s ease-out; }
-
-  @supports (animation-timeline: view()) {
-    .portfolio-section {
-      animation: appear linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 3rem;
-    }
-  }
+  .portfolio-button:active, [data-copy-email]:active { transform: scale(.97); }
 }

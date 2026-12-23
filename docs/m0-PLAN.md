@@ -1,37 +1,42 @@
 # Rencana portofolio Fajar Adillah
 
-Fondasi, beranda, dan detail karya statis sudah tersedia dalam Bahasa Indonesia dan Inggris. Profil, pengalaman, aktivitas, kontak, dan data karya berasal dari CV. Pratinjau media menunggu aset asli. Tampilan mengikuti [DESIGN.md](../DESIGN.md).
+Portofolio ini membantu calon klien dan perekrut mengenali bidang kerja Fajar, melihat hasil proyek, membaca pengalaman, lalu menghubungi Fajar atau mengunduh CV. Arahan visual mengikuti [Noir Ember](../DESIGN.md). [Catatan M1](m1-REVISI.md) merinci interaksi yang sudah tersedia.
 
-## Tujuan
+## Halaman dan bahasa
 
-Pengunjung bisa mengenali Fajar, memahami bidang Design, Video, dan Code, membuka detail proyek, dan menemukan informasi kontak. Versi Indonesia tersedia di `/` dan versi Inggris di `/en/`. Pemilih ID/EN tersedia di navbar dan di halaman detail.
+Astro menghasilkan 12 halaman statis untuk lima proyek saat ini. Rute beranda adalah `/` dan `/en/`. Setiap proyek memiliki rute `/works/{slug}/` dan `/en/works/{slug}/`. Pemilih bahasa menggunakan jalur halaman yang sedang dibuka. Kedua bahasa menyediakan PDF CV publik berbahasa Indonesia.
 
-## Susunan beranda saat ini
+## Alur beranda
 
-1. Navbar kotak selebar layar memuat tautan navigasi dan pilihan bahasa. Hero memuat nama, peran, unduhan CV publik, dan grafis ThreeLayer.
-2. Tentang memperkenalkan profil dan pendidikan Fajar.
-3. Karya pilihan menampilkan Design, Video, dan Code. Kartu memuat deskripsi, tautan detail, serta chip bila software terkonfirmasi.
-4. Pengalaman menampilkan periode, perusahaan, peran, dan kontribusi. Aktivitas menampilkan organisasi serta penghargaan.
-5. Tools menampilkan lima software dari CV. Kontak berada di tengah pada latar oranye, dengan email dan LinkedIn. Footer menyediakan tautan kembali ke atas.
-
-## Karya dan aset
-
-- Data karya ada di `src/data/works.ts`. Detail statis tersedia di `/works/[slug]/` dan `/en/works/[slug]/`. Teks antarmuka terpusat di `src/data/i18n.ts`.
-- Pratinjau memakai placeholder solid dengan rasio 2:3 untuk poster, 16:9 untuk video, dan 16:10 untuk tangkapan layar.
-- Saat materi tersedia, simpan gambar di `src/assets/works/{design,video,code}/` dan tampilkan dengan `<Image />`. Simpan cuplikan di `public/videos/` dengan ukuran maksimal 25 MB per file.
-- Beri label `fan art / personal project` pada karya berkarakter anime. AniBase hanya tampil sebagai tangkapan layar antarmuka.
-
-## CV publik
-
-Hero ID dan EN mengunduh PDF yang sama dari `/documents/fajar-adillah-cv.pdf`. PDF berbahasa Indonesia, dengan lokasi sebatas Makassar, Sulawesi Selatan.
-
-## Tahapan
-
-| Tahap | Status |
+| Bagian | Informasi dan tindakan |
 | --- | --- |
-| 1. Fondasi | Astro, Tailwind CSS, token desain, dan font lokal sudah dipakai. |
-| 2. Navbar dan Hero | Tata letak sudah diterapkan. Komposisi terbaru mengikuti [panduan desain](../DESIGN.md). |
-| 3. Tentang, Karya, dan Kontak | Tata letak dan halaman detail tersedia. Profil dan kontak publik sudah terisi. Tambahkan aset media dan metadata proyek yang terkonfirmasi saat tersedia. |
-| 4. Pengalaman, Aktivitas, dan Tools | Ketiga bagian sudah terisi dari CV. |
-| 5. Animasi | CSS menangani gerak masuk dan gulir halus. Preferensi pengurangan gerak mengaktifkan tampilan statis. |
-| 6. Uji dan terbitkan | Untuk Cloudflare Pages, gunakan Node 22.23.4 atau lebih baru, perintah `npm run build`, dan direktori keluaran `dist`. Uji perangkat fisik dan publikasi masih menunggu. |
+| Navbar dan Hero | Kenali Fajar sebagai Multimedia Designer di Makassar. Pilih bahasa, lihat karya atau unduh CV. |
+| 01 Tentang | Baca bio, pendidikan di Politeknik Negeri Ujung Pandang, fokus dan tautan kolaborasi. |
+| 02 Karya pilihan | Buka satu dari lima proyek lewat seluruh permukaan kartu. |
+| 03 Pengalaman | Baca ringkasan kerja di Afila Media Karya dan Sangmata Creative. Buka rincian kontribusi tiap posisi. |
+| 04 Aktivitas | Lihat peran di HIMATIK PNUP dan penghargaan video profil tahun 2024. |
+| 05 Software dan tools | Telusuri perangkat untuk video, motion, desain visual dan antarmuka. |
+| Kontak dan footer | Kirim atau salin alamat email, kunjungi LinkedIn, unduh CV atau kembali ke atas. |
+
+## Inventaris proyek
+
+Urutan berikut mengikuti [beranda](../src/pages/index.astro). Rasio kartu menentukan bingkai galeri. Rasio sumber berasal dari [data karya](../src/data/works.ts) dan dipakai di halaman detail.
+
+| Karya | Slug | Tahun | Kartu | Sumber |
+| --- | --- | --- | --- | --- |
+| Aset Visual Web & Aplikasi | `contoh-design` | 2024–2025 | 4:5 | 2:3 |
+| Legaltag App Motion | `contoh-video` | 2025 | 16:10 | 16:9 |
+| Website HIMATIK PNUP | `contoh-code` | 2024–2025 | 16:10 | 16:10 |
+| Smartick | `smartick` | 2023 | 16:10 | 16:9 |
+| Afila Media Karya Company Profile | `afila-company-profile` | 2024 | 16:10 | 16:9 |
+
+## Tahapan dan pekerjaan tersisa
+
+1. **Fondasi tersedia.** Astro, Tailwind dan empat keluarga font mendukung dua bahasa.
+2. **Navbar dan Hero tersedia.** Navigasi responsif, waveform interaktif dan dua tombol Hero telah diterapkan.
+3. **Tentang, Karya dan Kontak tersedia.** Prioritas berikutnya adalah mengganti sampul sementara dengan aset asli. Periksa izin publikasi, teks alternatif, pemotongan gambar dan status media untuk tiap proyek di kedua bahasa.
+4. **Pengalaman, Aktivitas dan Tools tersedia.** Perbarui [data profil](../src/data/profile.ts) saat ada informasi baru yang terkonfirmasi.
+5. **Gerak dasar tersedia.** Evaluasi kebutuhan GSAP dan Lenis jika ada interaksi baru yang memerlukannya.
+6. **Uji dan terbitkan.** Lanjutkan pengujian perangkat fisik, pembaca layar, pembesaran 200% serta performa. Untuk Cloudflare Pages, gunakan Node.js ≥22.23.4, perintah `npm run build` dan keluaran `dist/`. Publikasi masih menunggu.
+
+Saat menambah karya, perbarui data kedua bahasa, periksa daftar yang dikembalikan `getAllWorks()`, lalu atur penempatannya di galeri. Periksa juga [WorkCard](../src/components/WorkCard.astro) karena kategori dan indeks kartu ditentukan di komponen itu.

@@ -4,81 +4,71 @@ import { getWorks, getMoreVideoWorks } from '../data/works';
 import ToolChips from './ToolChips.astro';
 import MediaPlaceholder from './MediaPlaceholder.astro';
 
-const { lang, t, home } = locale(Astro.url);
+const { lang, home } = locale(Astro.url);
 const works = getWorks(lang);
 
 interface Props {
-  category: keyof typeof works;
+  category: keyof typeof works | 'smartick' | 'afila-company-profile';
 }
 
 const { category } = Astro.props;
-const work = works[category];
-const labels: Record<Props['category'], string> = { design: 'Design', video: 'Video', code: 'Code' };
+const related = getMoreVideoWorks(lang);
+const work = category === 'smartick' || category === 'afila-company-profile' ? related.find(project => project.slug === category)! : works[category];
+const preview = { ...work, aspectRatio: category === 'design' ? '4 / 5' : '16 / 10' };
+const indices = { design: '01', video: '02', code: '03', smartick: '04', 'afila-company-profile': '05' };
+const labels: Record<Props['category'], string> = { design: 'Design', video: 'Video', code: 'Code', smartick: 'Video', 'afila-company-profile': 'Video' };
 const titleId = 'work-title-' + category;
 
 ---
 
 <article id={category} class="work-card" aria-labelledby={titleId}>
   <a href={home + 'works/' + work.slug + '/'} aria-labelledby={titleId}>
-    <MediaPlaceholder work={work} />
-    <p class="text-detail text-muted mt-3">{labels[category]}</p>
+    <div class="preview"><MediaPlaceholder work={preview} ratioLabel={work.aspectRatio} /></div>
+    <p class="work-meta font-mono text-detail text-meta">
+      <span class="index">{indices[category]}</span> / {labels[category]} <span class="year">{work.year}</span>
+    </p>
     <h3 id={titleId} class="text-title">
       {work.title}
       <span aria-hidden="true">↗</span>
     </h3>
+    <p class="text-body text-description mt-2">{work.description}</p>
+    {'tools' in work && <div class="mt-3"><ToolChips items={work.tools.split(', ')} /></div>}
   </a>
-  <p class="text-body text-muted mt-2">{work.description}</p>
-  {'tools' in work && <div class="mt-3"><ToolChips items={work.tools.split(', ')} /></div>}
-  <a class="detail-link text-detail" href={home + 'works/' + work.slug + '/'}
-    aria-label={t.workDetail + ' · ' + work.title}>{t.workDetail} <span aria-hidden="true">↗</span></a>
-  {category === 'video' && (
-    <div class="more">
-      <p class="text-detail text-muted">{t.relatedWorks}</p>
-      <ul>
-        {getMoreVideoWorks(lang).map(project => (
-          <li><a href={home + 'works/' + project.slug + '/'}>{project.title} <span aria-hidden="true">↗</span></a></li>
-        ))}
-      </ul>
-    </div>
-  )}
 </article>
 
 <style>
   .work-card { min-width: 0; }
+  .index { color: var(--color-neutral); }
+  h3 span { color: var(--color-muted); }
+  .work-card .text-body { max-width: 55ch; }
+  .preview { overflow: hidden; border: 1px solid var(--portfolio-line); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    h3 span { transition: transform var(--motion-standard) var(--ease-out); }
+
+    a:hover h3 span { transform: translate(.15rem, -.15rem); }
+  }
 
   a {
     display: block;
-    border-radius: var(--radius-sm);
+    height: 100%;
+    padding-bottom: .5rem;
   }
 
   h3 {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: .25rem;
+    margin-top: .5rem;
+    font-size: var(--text-work-title);
+    letter-spacing: -.025em;
     overflow-wrap: anywhere;
   }
 
   a:is(:hover, :focus-visible) h3 {
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-underline-offset: .15em;
-  }
-  .detail-link {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    min-height: 2.75rem;
-    margin-top: .375rem;
+    color: var(--color-muted);
   }
 
-  .detail-link:is(:hover, :focus-visible) { text-decoration: underline; }
-  .more {
-    margin-top: 1rem;
-    padding-top: .75rem;
-    border-top: 1px solid var(--portfolio-line);
-  }
-
-  .more a { padding-block: .25rem; }
-  .more a:is(:hover, :focus-visible) { text-decoration: underline; }
+  .work-meta { display: flex; align-items: baseline; gap: .625rem; margin-top: 1.125rem; }
+  .work-meta .year { margin-left: auto; }
+  a:is(:hover,:focus-visible) span[aria-hidden] { color: var(--color-primary); }
 </style>

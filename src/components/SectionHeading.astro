@@ -1,18 +1,29 @@
 ---
 interface Props {
   id: string;
+  index: string;
   title: string;
   description: string;
 }
-const { id, title, description } = Astro.props;
+const { id, index, title, description } = Astro.props;
 ---
 
 <header class="section-split">
-  <h2 id={id} class="two-tone-title">{title}</h2>
-  <p class="text-body text-muted">{description}</p>
+  <div>
+    <p class="section-eyebrow" aria-hidden="true">{index}</p>
+    <h2 id={id} class="two-tone-title">{title}</h2>
+  </div>
+  <p class="text-body text-description">{description}</p>
 </header>
 
 <style>
-  header { align-items: end; }
-  p { max-width: 55ch; }
+  header > div { display: flex; align-items: baseline; gap: clamp(.65rem, 2vw, 2rem); }
+
+  .text-body { max-width: 46ch; line-height: 1.5; }
+  @media (width < 48rem) {
+    .text-body { justify-self: start; }
+    header { gap: .875rem; }
+  }
+  header { align-items: end; padding-bottom: clamp(1.25rem, 2vw, 2rem); border-bottom: 1px solid var(--portfolio-line); }
+
 </style>

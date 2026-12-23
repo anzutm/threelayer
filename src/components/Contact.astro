@@ -18,42 +18,92 @@ const { t } = locale(Astro.url);
         <dd><a href={contact.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></dd>
       </div>
     </dl>
+    <div class="copy-group">
+      <button type="button" hidden data-copy-email={contact.email}
+        data-success={t.copiedEmail} data-error={t.copyFailed}>{t.copyEmail}</button>
+      <p class="copy-status" role="status"></p>
+    </div>
   </div>
 </section>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach(button => {
+    const status = button.parentElement?.querySelector<HTMLElement>('[role="status"]');
+    if (!navigator.clipboard || !status) return;
+    button.hidden = false;
+    let timer: ReturnType<typeof setTimeout>;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyEmail ?? '');
+        status.textContent = button.dataset.success ?? '';
+      } catch {
+        status.textContent = button.dataset.error ?? '';
+      }
+      timer = setTimeout(() => { status.textContent = ''; }, 4000);
+    });
+  });
+</script>
+
 <style>
   #contact {
-    padding-block: clamp(2.5rem, 6vw, 5rem);
-    background: var(--color-primary);
-    color: var(--color-background);
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(3rem, 7vw, 7rem) clamp(9rem, 17vw, 18rem);
+    background: var(--color-background);
+    color: var(--color-neutral);
+  }
+  #contact::before, #contact::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: clamp(19rem, 39vw, 42rem);
+    mask-image: linear-gradient(transparent, black 58%, black 87%, transparent);
+    pointer-events: none;
+  }
+  #contact::before { background: url("../assets/ember.svg") center / 100% 100%; }
+  #contact::after {
+    background: url("../assets/hero-grain.png");
+    mix-blend-mode: soft-light;
+    opacity: .21;
   }
 
   .portfolio-container {
     display: grid;
     justify-items: center;
     text-align: center;
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
 
   h2 {
-    font-size: clamp(2.5rem, 8vw, 8rem);
-    letter-spacing: -.06em;
+    font-size: clamp(2rem, 15vw, 15rem);
+    letter-spacing: -.055em;
+    font-family: var(--font-space);
     line-height: 1;
     font-weight: 500;
   }
 
-  .contact-lead { max-width: 48ch; }
+  .contact-lead { color: var(--color-description); max-width: 48ch; }
+  h2 { overflow-wrap: anywhere; }
+  .contact-email a { text-decoration-thickness: 1px; display: inline-block; max-width: 100%; }
+  .contact-email a:is(:hover, :focus-visible) { text-decoration-color: var(--color-primary); }
 
   dl { min-width: 0; overflow-wrap: anywhere; }
 
   .contact-email {
-    font-size: clamp(1.125rem, 3vw, 2.75rem);
+    font-size: clamp(1.3125rem, 3vw, 2.75rem);
     font-weight: 500;
     line-height: 1.15;
     margin-top: .375rem;
   }
-  dt { font-weight: 500; }
+  dt { font: 500 var(--text-label)/1.5 var(--font-sans); color: var(--color-muted); }
   dl div + div { margin-top: 1rem; }
   a { text-decoration: underline; text-underline-offset: .2em; }
-  a:focus-visible { outline-color: currentColor; }
+  .copy-group { font-weight: 500; max-width: 100%; }
+  button { min-height: 2.75rem; padding-inline: .875rem; border: 1px solid currentColor; cursor: pointer; }
+  button:is(:hover,:focus-visible) { background: var(--color-neutral); color: var(--color-background); }
+  .copy-status:not(:empty) { background: var(--color-surface); padding: .25rem .5rem; }
+  .copy-status { min-height: 1.5em; margin-top: .25rem; font-size: var(--text-detail); }
+  button:focus-visible, a:focus-visible { outline-color: var(--color-neutral); }
 </style>

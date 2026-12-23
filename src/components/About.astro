@@ -5,46 +5,46 @@ const { lang, t } = locale(Astro.url);
 const profile = getProfile(lang);
 ---
 
-<section id="about" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="about-title">
-  <div class="about-layout">
-    <div class="about-heading">
-      <h2 id="about-title" class="two-tone-title">
-        {t.aboutTitle}
-      </h2>
-    </div>
-    <div class="about-copy">
-      <p class="about-bio text-body text-muted">{t.bio}</p>
-      <dl class="about-tools">
-        <dt class="text-label">{t.education}</dt>
-        <dd class="text-body text-muted">{profile.education} · {profile.school} · {profile.studyPeriod}</dd>
-      </dl>
-    </div>
+<section id="about" class="portfolio-container portfolio-section" aria-labelledby="about-title">
+  <div class="section-split about-layout">
+    <header>
+      <p class="section-eyebrow" aria-hidden="true">01</p>
+      <h2 id="about-title" class="two-tone-title">{t.aboutTitle}</h2>
+      <p class="pull">{t.editorial}</p>
+    </header>
+    <p class="text-body text-description">{t.bio}</p>
   </div>
+  <dl class="spec text-label">
+    <div><dt>{t.education}</dt><dd>{profile.education}<br />{profile.school}<br /><span class="font-mono text-detail">{profile.studyPeriod}</span></dd></div>
+    <div><dt>{t.focus}</dt><dd>Video · Motion · Design</dd></div>
+    <div><dt>{t.availability}</dt><dd><a href="#contact">{t.reachOut} ↗</a></dd></div>
+  </dl>
 </section>
 
 <style>
-  #about { padding-bottom: 2rem; }
-
-  .about-layout {
-    display: grid;
-    gap: 1.5rem;
+  .pull {
+    grid-column: 2;
+    margin-top: .55rem;
+    color: var(--color-muted);
+    font: italic clamp(2rem, 4.4vw, 3.75rem)/1.08 var(--font-editorial);
+    text-wrap: balance;
   }
 
-  .about-bio {
-    max-width: 45ch;
-  }
+  .about-layout { align-items: start; row-gap: 1.25rem; }
+  header { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(.65rem, 2vw, 2rem); align-items: baseline; }
 
-  .about-tools {
-    display: grid;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--portfolio-line);
-  }
+  .about-layout .text-body { font-size: clamp(1.125rem, 1.7vw, 1.625rem); line-height: 1.52; }
 
+  .spec { display: grid; gap: 1rem; border-block: 1px solid var(--portfolio-line); padding: 1.5rem 0; margin-top: clamp(2rem, 4vw, 4rem); }
+  dt { color: var(--color-meta); }
+  dd { margin-top: .375rem; font: 400 1.125rem/1.45 var(--font-sans); }
+  @media (width < 48rem) {
+    .spec { grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem .75rem; }
+    .spec div:first-child { grid-column: 1 / -1; }
+    dd { font-size: 1rem; }
+  }
+  a { text-decoration: underline; text-underline-offset: .2em; }
   @media (min-width: 48rem) {
-    .about-layout {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    }
+    .spec { grid-template-columns: 1.5fr 1fr auto; }
   }
 </style>

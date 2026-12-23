@@ -5,65 +5,105 @@ const { t } = locale(Astro.url);
 ---
 
 <section id="hero" aria-labelledby="hero-title">
-  <div class="portfolio-container">
-    <h1 id="hero-title" class="font-space">Fajar Adillah</h1>
-    <p>{t.fields}</p>
-    <div class="hero-actions">
-      <a href="#karya" class="portfolio-button portfolio-button-primary">{t.viewWork} <span aria-hidden="true">↓</span></a>
-      <a class="portfolio-button" href="/documents/fajar-adillah-cv.pdf" download>
-        {t.downloadCv} <span aria-hidden="true">↓</span>
-      </a>
-      <a href="#contact">{t.reachOut} <span aria-hidden="true">↗</span></a>
+  <div class="hero-layout portfolio-container">
+    <p class="hero-byline">
+      <span>Fajar Adillah</span>
+      <span class="text-description">{t.profession}</span>
+    </p>
+
+    <h1 id="hero-title">
+      {t.heroHeadline}
+      <em>{t.heroAccent}<span class="ember-period">.</span></em>
+    </h1>
+
+    <div class="hero-copy">
+      <p class="text-body text-description">{t.heroDescription}</p>
+      <div class="hero-actions">
+        <a href="#karya" class="portfolio-button portfolio-button-primary"><span class="cta-label">{t.viewWork}</span><span class="cta-arrow" aria-hidden="true">↘</span></a>
+        <a href="/documents/fajar-adillah-cv.pdf" class="portfolio-button" download><span class="cta-label">{t.downloadCv}</span><span class="cta-arrow" aria-hidden="true">↓</span></a>
+      </div>
     </div>
+
+    <div class="hero-wave"><ThreeLayer /></div>
   </div>
-  <div class="hero-art"><ThreeLayer /></div>
 </section>
 
 <style>
-  #hero {
-    overflow: clip;
-    text-align: center;
-    padding-top: clamp(3.5rem, 6vw, 6rem);
+  #hero { overflow: clip; padding-top: clamp(2.5rem, 5.25vw, 5.5rem); }
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 33%);
+    align-items: end;
+    column-gap: clamp(1.5rem, 4vw, 5rem);
   }
-
-  h1 {
-    font-size: clamp(2.75rem, 15.2vw, 12rem);
-    line-height: 1;
-    letter-spacing: -.062em;
-    font-weight: 600;
-    padding-right: .05em;
-  }
-
-  p {
-    margin-top: 1.25rem;
-    font-size: clamp(1.125rem, 2vw, 1.6rem);
-    letter-spacing: -.02em;
-    color: var(--color-muted);
-  }
-
-  .hero-actions {
-    margin-top: 1.75rem;
+  .hero-byline {
+    grid-column: 1 / -1;
     display: flex;
-    align-items: center;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: .5rem clamp(.875rem, 2vw, 1.5rem);
-    font-weight: 500;
+    align-items: baseline;
+    gap: .25rem .75rem;
+    margin-bottom: clamp(1.25rem, 2.8vw, 2.5rem);
+    font-size: var(--text-label);
+  }
+  .hero-byline span:first-child { font-size: clamp(1.125rem, 1.4vw, 1.25rem); font-weight: 500; }
+  .hero-byline span + span {
+    padding-inline-start: .75rem;
+    border-inline-start: 1px solid var(--color-secondary);
+  }
+  h1 {
+    font: 500 clamp(3rem, 7.2vw, 7.75rem)/.94 var(--font-space);
+    letter-spacing: -.055em;
+    margin-inline-start: -.045em;
+  }
+  em {
+    display: block;
+    color: var(--color-muted);
+    padding-inline-start: .16em;
+    font: italic 400 1.08em/1 var(--font-editorial);
+    letter-spacing: -.025em;
+  }
+  .ember-period { color: var(--color-primary); }
+  .hero-copy { padding-bottom: .45rem; }
+  .hero-copy p { max-width: 30ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+  .portfolio-button { border-radius: 0; font-size: var(--text-label); font-weight: 500; gap: .875rem; justify-content: space-between; }
+  .portfolio-button:not(.portfolio-button-primary) { border-color: var(--color-secondary); }
+  .portfolio-button:not(.portfolio-button-primary):is(:hover, :focus-visible) { border-color: var(--color-neutral); }
+  .cta-label { position: relative; }
+  .cta-label::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -.16em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .portfolio-button:focus-visible .cta-label::after { transform: scaleX(1); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio-button:hover .cta-label::after { transform: scaleX(1); }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .portfolio-button:hover .cta-arrow { transform: translateY(2px); }
+    .portfolio-button-primary:hover .cta-arrow { transform: translate(2px, 2px); }
+    .cta-arrow, .cta-label::after { transition: transform var(--motion-standard) var(--ease-out); }
   }
 
-  .hero-actions a {
-    display: inline-flex;
-    align-items: center;
-    gap: .75rem;
-    min-height: 2.75rem;
-    line-height: 1.2;
+  .hero-wave {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-top: clamp(.5rem, 2.5vw, 2rem);
   }
 
-  .portfolio-button {
-    padding-inline: 1.5rem;
-    border-radius: var(--radius-full);
+  @media (width < 52rem) {
+    #hero { padding-top: 2rem; }
+    .hero-layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-byline span:first-child { font-size: 1.0625rem; }
+    h1 { font-size: clamp(2.5rem, 10.8vw, 5.25rem); }
+    .hero-copy { margin-top: 1.25rem; padding-bottom: 0; }
+    .hero-wave { margin-top: 1.5rem; }
+    .hero-copy p { max-width: 34ch; }
+    .hero-actions .portfolio-button { flex: 1; max-width: 12rem; padding-inline: .625rem; }
   }
-
-  a:last-child:is(:hover, :focus-visible) { color: var(--color-primary); }
-  .hero-art { margin-block: clamp(.375rem, 1vw, 1rem); }
 </style>

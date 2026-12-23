@@ -25,7 +25,7 @@ const path = Astro.url.pathname.replace(/^\/en(?:\/|$)/, '/');
     place-items: center;
     min-width: 2rem;
     min-height: 1.875rem;
-    color: #bbb;
+    color: var(--color-muted);
     border-radius: var(--radius-full);
   }
 
@@ -57,7 +57,7 @@ const path = Astro.url.pathname.replace(/^\/en(?:\/|$)/, '/');
   @media (max-width: 23rem) {
     a {
       min-width: 1.625rem;
-      font-size: .75rem;
+      font-size: .875rem;
     }
   }
 </style>
