@@ -1,43 +1,61 @@
 ---
+import { locale } from '../data/i18n';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
 import Design from '../components/Design.astro';
 import Video from '../components/Video.astro';
 import Code from '../components/Code.astro';
 import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Activities from '../components/Activities.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Tools from '../components/Tools.astro';
 import Contact from '../components/Contact.astro';
 import Layout from '../layouts/Layout.astro';
+const { t } = locale(Astro.url);
 ---
 
 <Layout>
+  <a class="skip" href="#main">{t.skip}</a>
   <Navbar />
-  <main>
+  <main id="main" tabindex="-1">
     <Hero />
-    <Marquee />
     <About />
-    <section id="karya" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="works-title">
-      <p class="section-eyebrow">02 / Karya</p>
-      <h2 id="works-title" class="two-tone-title">
-        Karya pilihan.
-        <span class="title-muted">[ISI: Satu kalimat tentang karya]</span>
-      </h2>
+    <section id="karya" class="portfolio-container portfolio-section" aria-labelledby="works-title">
+      <SectionHeading id="works-title" title={t.featured} description={t.intro} />
       <div class="works-layout">
         <Design />
         <Video />
         <Code />
       </div>
     </section>
-    <div id="pengalaman" tabindex="-1"></div>
+    <Experience />
+    <Activities />
+    <Tools />
     <Contact />
   </main>
   <footer class="portfolio-container portfolio-divider page-footer text-label">
     <span class="text-muted">Fajar Adillah</span>
-    <a href="#hero">Kembali ke atas <span aria-hidden="true">↑</span></a>
+    <a href="#hero">{t.backTop} <span aria-hidden="true">↑</span></a>
   </footer>
 </Layout>
 
 <style>
+  .skip {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 20;
+    padding: .75rem 1rem;
+    background: var(--color-neutral);
+    color: var(--color-background);
+    transform: translateY(-200%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
   .works-layout {
     display: grid;
     align-items: start;
@@ -68,16 +86,11 @@ import Layout from '../layouts/Layout.astro';
 
   @media (min-width: 48rem) {
     .works-layout {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
     }
 
-    .works-layout > :global(#design) {
-      grid-column: 1 / 7;
-      grid-row: span 2;
-    }
-
-    .works-layout > :global(:is(#video, #code)) {
-      grid-column: 7 / -1;
-    }
+    .works-layout > :global(#design) { grid-row: 1 / span 2; }
+    .works-layout > :global(:is(#video, #code)) { grid-column: 2; }
+    .works-layout > :global(#code) { align-self: end; }
   }
 </style>

@@ -1,52 +1,37 @@
 # Rencana portofolio Fajar Adillah
 
-Status: revisi rancangan ulang beranda, menunggu persetujuan.
-Tampilan mengikuti DESIGN.md versi alpha-4.
+Fondasi, beranda, dan detail karya statis sudah tersedia dalam Bahasa Indonesia dan Inggris. Profil, pengalaman, aktivitas, kontak, dan data karya berasal dari CV. Pratinjau media menunggu aset asli. Tampilan mengikuti [DESIGN.md](../DESIGN.md).
 
 ## Tujuan
 
-Pengunjung bisa mengenali Fajar, memahami tiga bidang karyanya (Design, Video, Code), membuka detail proyek, dan menemukan kontak dalam satu alur. Bahasa utama situs adalah Indonesia.
+Pengunjung bisa mengenali Fajar, memahami bidang Design, Video, dan Code, membuka detail proyek, dan menemukan informasi kontak. Versi Indonesia tersedia di `/` dan versi Inggris di `/en/`. Pemilih ID/EN tersedia di navbar dan di halaman detail.
 
-## Acuan utama
+## Susunan beranda saat ini
 
-[Situs referensi](https://zul-redesign.vercel.app/) menjadi acuan ritme editorial gelap, pembagian ruang teks dan visual, pola eyebrow bernomor, serta galeri yang mengutamakan media. Nama, teks, logo, dan aset visual dari situs tersebut tidak disalin. Yang diambil adalah pola susunan dan komposisi.
-
-## Susunan beranda
-
-| Bagian | Isi dan tindakan |
-| --- | --- |
-| Navbar | Nama Fajar menuju Hero, tautan Tentang, Karya, Pengalaman, dan tombol Kontak. Menempel di atas dengan latar hitam solid dan garis bawah tipis. |
-| Hero | Nama Fajar Adillah, judul dua tone dengan bidang dan pengantar, tombol Lihat karya dan Hubungi. Di kanan tiga kartu bertumpuk yang sedikit miring. Di bawah ada indeks bidang dalam tiga baris: Design, Video, Code. |
-| Tentang | Eyebrow "01 / Tentang", judul di kiri, pengantar di kanan, lalu daftar software atau tools. Data yang belum ada memakai `[ISI: ...]`. |
-| Karya pilihan | Eyebrow "02 / Karya". Design sebagai panel utama, Video dan Code di sampingnya pada desktop. Setiap kartu berisi preview, judul, peran, tools, dan tautan ke detail. |
-| Pengalaman | Eyebrow "03 / Pengalaman". Timeline dengan tanggal di kiri dan peran serta perusahaan di kanan. Accordion "Project & kontribusi" bila ada. Semua isi memakai `[ISI: ...]` sampai materi diberikan. |
-| Aktivitas | Eyebrow "04 / Aktivitas". Grid kartu tipis untuk komunitas, mentoring, atau kegiatan lain. Placeholder sampai materi diberikan. |
-| Teknologi | Eyebrow "05 / Teknologi". Judul di kiri, grid chip tools di kanan. |
-| Kontak | Eyebrow "06 / Kontak". Latar gelap dengan judul dua tone dan titik kuning. Email besar bila alamat tersedia, disusul tautan sosial. |
-| Footer | Nama Fajar, keterangan kecil, dan tautan kembali ke atas. |
+1. Navbar kotak selebar layar memuat tautan navigasi dan pilihan bahasa. Hero memuat nama, peran, unduhan CV publik, dan grafis ThreeLayer.
+2. Tentang memperkenalkan profil dan pendidikan Fajar.
+3. Karya pilihan menampilkan Design, Video, dan Code. Kartu memuat deskripsi, tautan detail, serta chip bila software terkonfirmasi.
+4. Pengalaman menampilkan periode, perusahaan, peran, dan kontribusi. Aktivitas menampilkan organisasi serta penghargaan.
+5. Tools menampilkan lima software dari CV. Kontak berada di tengah pada latar oranye, dengan email dan LinkedIn. Footer menyediakan tautan kembali ke atas.
 
 ## Karya dan aset
 
-- Data karya berpusat di `src/data/works.ts`. Detail tersedia di `/works/[slug]/` dengan judul, tahun, peran, tools, dan media. Latar, proses, hasil, dan karya berikutnya diisi saat materi siap.
-- Gunakan placeholder yang jelas selama aset belum tersedia. Preview mengikuti rasio media: 2:3 untuk poster, 16:9 untuk video, 16:10 untuk tangkapan layar aplikasi.
-- Simpan gambar di `src/assets/works/{design,video,code}/` dan tampilkan dengan `<Image />`. Simpan cuplikan di `public/videos/`, maksimal 25 MB per file.
+- Data karya ada di `src/data/works.ts`. Detail statis tersedia di `/works/[slug]/` dan `/en/works/[slug]/`. Teks antarmuka terpusat di `src/data/i18n.ts`.
+- Pratinjau memakai placeholder solid dengan rasio 2:3 untuk poster, 16:9 untuk video, dan 16:10 untuk tangkapan layar.
+- Saat materi tersedia, simpan gambar di `src/assets/works/{design,video,code}/` dan tampilkan dengan `<Image />`. Simpan cuplikan di `public/videos/` dengan ukuran maksimal 25 MB per file.
 - Beri label `fan art / personal project` pada karya berkarakter anime. AniBase hanya tampil sebagai tangkapan layar antarmuka.
-- Isi pengalaman, klien, tanggal, dan kontak hanya berdasarkan materi dari Fajar.
+
+## CV publik
+
+Hero ID dan EN mengunduh PDF yang sama dari `/documents/fajar-adillah-cv.pdf`. PDF berbahasa Indonesia, dengan lokasi sebatas Makassar, Sulawesi Selatan.
 
 ## Tahapan
 
-Setiap tahap dikerjakan terpisah dan menunggu persetujuan sebelum tahap berikutnya (sesuai AGENTS.md).
-
-1. **Tahap 1, dokumen dan fondasi.** Sinkronkan token Tailwind dan pembagian font dengan DESIGN.md.
-2. **Tahap 2, Navbar, Hero, dan indeks bidang.** Gunakan tiga kartu bertumpuk di Hero, strip indeks bidang, jangkar Pengalaman sementara, serta eyebrow 01, 02, dan 06 di section yang tersedia. Tinjau di HP dan desktop. Jalankan `npm run build` sekali di akhir batch.
-3. **Tahap 3, Tentang, Karya, dan Kontak.** Lengkapi komposisi section dan kartu karya dengan preview besar. Ganti placeholder dengan karya asli bila sudah tersedia.
-4. **Tahap 4, Pengalaman, Aktivitas, dan Teknologi.** Tambahkan section baru sebagai placeholder, lalu isi setelah materi diberikan.
-5. **Tahap 5, animasi.** Evaluasi GSAP dan Lenis setelah konten dan layout disetujui. Sediakan versi statis yang setara saat preferensi gerak dikurangi.
-6. **Tahap 6, uji dan terbitkan.** Uji di perangkat fisik dan siapkan penerbitan ke Cloudflare.
-
-## Hal yang perlu diputuskan sebelum Tahap 2
-
-- Kuning lemon dominan atau hanya aksen (draf DESIGN.md memakai aksen).
-- Apakah Pengalaman dan Aktivitas ikut masuk sekarang atau menunggu materi.
-
-Astro dan Tailwind CSS menangani versi statis. GSAP dan Lenis dipertimbangkan pada Tahap 5.
+| Tahap | Status |
+| --- | --- |
+| 1. Fondasi | Astro, Tailwind CSS, token desain, dan font lokal sudah dipakai. |
+| 2. Navbar dan Hero | Tata letak sudah diterapkan. Komposisi terbaru mengikuti [panduan desain](../DESIGN.md). |
+| 3. Tentang, Karya, dan Kontak | Tata letak dan halaman detail tersedia. Profil dan kontak publik sudah terisi. Tambahkan aset media dan metadata proyek yang terkonfirmasi saat tersedia. |
+| 4. Pengalaman, Aktivitas, dan Tools | Ketiga bagian sudah terisi dari CV. |
+| 5. Animasi | CSS menangani gerak masuk dan gulir halus. Preferensi pengurangan gerak mengaktifkan tampilan statis. |
+| 6. Uji dan terbitkan | Untuk Cloudflare Pages, gunakan Node 22.23.4 atau lebih baru, perintah `npm run build`, dan direktori keluaran `dist`. Uji perangkat fisik dan publikasi masih menunggu. |

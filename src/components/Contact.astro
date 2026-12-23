@@ -1,76 +1,59 @@
 ---
-interface Props {
-  email?: string;
-}
-
-const { email } = Astro.props;
+import { locale } from '../data/i18n';
+import { contact } from '../data/profile';
+const { t } = locale(Astro.url);
 ---
 
-<section id="contact" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="contact-title">
-  <div class="contact-panel">
-    <div>
-      <p class="section-eyebrow">06 / Kontak</p>
-      <h2 id="contact-title" class="two-tone-title">
-        Mari ngobrol<span class="contact-dot">.</span>
-        <span class="title-muted">[ISI: Pengantar untuk proyek atau kolaborasi]</span>
-      </h2>
-    </div>
+<section id="contact" aria-labelledby="contact-title">
+  <div class="portfolio-container">
+    <h2 id="contact-title">{t.talk}</h2>
+    <p class="contact-lead text-body">{t.contactLead}</p>
     <dl>
       <div>
-        <dt class="text-label">Email</dt>
-        <dd class="text-title">
-          {email ? <a class="contact-email" href={`mailto:${email}`}>{email}</a> : '[ISI: Alamat email]'}
-        </dd>
+        <dt>Email</dt>
+        <dd class="contact-email"><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
       </div>
       <div>
-        <dt class="text-label">Kanal lain</dt>
-        <dd class="text-body">[ISI: WhatsApp atau media sosial]</dd>
+        <dt class="sr-only">{t.channels}</dt>
+        <dd><a href={contact.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></dd>
       </div>
     </dl>
   </div>
 </section>
 
 <style>
-  .contact-panel {
+  #contact {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+    background: var(--color-primary);
+    color: var(--color-background);
+  }
+
+  .portfolio-container {
     display: grid;
-    gap: 2rem;
-    background: var(--color-background);
+    justify-items: center;
+    text-align: center;
+    gap: 1.25rem;
   }
 
-  .contact-dot {
-    color: var(--color-primary);
+  h2 {
+    font-size: clamp(2.5rem, 8vw, 8rem);
+    letter-spacing: -.06em;
+    line-height: 1;
+    font-weight: 500;
   }
 
-  .contact-email:is(:hover, :focus-visible) {
-    text-decoration: underline;
-    text-decoration-color: var(--color-primary);
-    text-underline-offset: 0.2em;
-  }
+  .contact-lead { max-width: 48ch; }
 
-  dl {
-    display: grid;
-    align-content: end;
-    gap: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--portfolio-line);
-    overflow-wrap: anywhere;
-  }
+  dl { min-width: 0; overflow-wrap: anywhere; }
 
-  dd {
-    margin-top: 0.375rem;
+  .contact-email {
+    font-size: clamp(1.125rem, 3vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    margin-top: .375rem;
   }
-
-  @media (min-width: 48rem) {
-    .contact-panel {
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: 2.5rem;
-    }
-
-    dl {
-      padding-inline-start: 1.5rem;
-      padding-top: 0;
-      border-top: 0;
-      border-inline-start: 1px solid var(--portfolio-line);
-    }
-  }
+  dt { font-weight: 500; }
+  dl div + div { margin-top: 1rem; }
+  a { text-decoration: underline; text-underline-offset: .2em; }
+  a:focus-visible { outline-color: currentColor; }
 </style>

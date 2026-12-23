@@ -1,23 +1,30 @@
-<section id="about" class="portfolio-container portfolio-section" aria-labelledby="about-title">
+---
+import { locale } from '../data/i18n';
+import { getProfile } from '../data/profile';
+const { lang, t } = locale(Astro.url);
+const profile = getProfile(lang);
+---
+
+<section id="about" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="about-title">
   <div class="about-layout">
     <div class="about-heading">
-      <p class="section-eyebrow">01 / Tentang</p>
       <h2 id="about-title" class="two-tone-title">
-        Tentang saya.
-        <span class="title-muted">Design, Video, dan Code.</span>
+        {t.aboutTitle}
       </h2>
     </div>
     <div class="about-copy">
-      <p class="about-bio text-body text-muted">[ISI: Cerita singkat tentang saya dan cara saya berkarya di Design, Video, dan Code]</p>
+      <p class="about-bio text-body text-muted">{t.bio}</p>
       <dl class="about-tools">
-        <dt class="text-label">Software dan tools</dt>
-        <dd class="text-body text-muted">[ISI: Software dan tools yang saya gunakan]</dd>
+        <dt class="text-label">{t.education}</dt>
+        <dd class="text-body text-muted">{profile.education} · {profile.school} · {profile.studyPeriod}</dd>
       </dl>
     </div>
   </div>
 </section>
 
 <style>
+  #about { padding-bottom: 2rem; }
+
   .about-layout {
     display: grid;
     gap: 1.5rem;
@@ -37,15 +44,7 @@
 
   @media (min-width: 48rem) {
     .about-layout {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-    }
-
-    .about-heading {
-      grid-column: 1 / 7;
-    }
-
-    .about-copy {
-      grid-column: 7 / -1;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     }
   }
 </style>

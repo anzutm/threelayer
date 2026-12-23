@@ -1,0 +1,53 @@
+---
+/* Interpolate between two Bézier curves to draw each strand of a ribbon. */
+const ribbons = [
+  {
+    color: 'var(--color-muted)',
+    start: [245, 240, 320, 380, -10, 674, 133, 940, 265, 1110, 286, 1460, 74],
+    end: [310, 250, 88, 428, 32, 660, 200, 938, 400, 1160, 38, 1460, 172],
+  },
+  {
+    color: 'var(--color-neutral)',
+    start: [160, 245, -76, 426, 340, 778, 217, 1080, 112, 1180, -45, 1460, 212],
+    end: [34, 222, 182, 520, 315, 817, 164, 1120, 10, 1255, 185, 1460, 295],
+  },
+  {
+    color: 'var(--color-primary)',
+    start: [112, 262, 400, 455, 166, 737, 98, 998, 35, 1180, 361, 1460, 134],
+    end: [284, 253, 330, 495, -72, 766, 146, 1024, 353, 1250, 184, 1460, 42],
+  },
+];
+
+function strand(start: number[], end: number[], fraction: number) {
+  const [y, ...controls] = start.map((value, i) =>
+    Math.round(value + (end[i] - value) * fraction)
+  );
+  return `M-20 ${y} C${controls.join(' ')}`;
+}
+---
+
+<svg viewBox="0 0 1440 330" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  {ribbons.map(({ color, start, end }) => (
+    <g stroke={color}>
+      {Array.from({ length: 28 }, (_, i) => <path d={strand(start, end, i / 27)} />)}
+    </g>
+  ))}
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: clamp(8rem, 18vw, 19rem);
+    stroke-width: 1.15;
+  }
+
+  g:first-child { opacity: .55; }
+  g:nth-child(2) { opacity: .82; }
+  g:last-child { stroke-width: 1.8; }
+
+  @media (width < 44rem) {
+    svg { width: 160%; margin-inline-start: -30%; }
+    path:nth-child(even) { display: none; }
+    g:last-child { stroke-width: 2.5; }
+  }
+</style>

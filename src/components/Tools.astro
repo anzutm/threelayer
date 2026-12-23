@@ -1,0 +1,16 @@
+---
+import { locale } from '../data/i18n';
+import { portfolioTools } from '../data/profile';
+import SectionHeading from './SectionHeading.astro';
+import ToolChips from './ToolChips.astro';
+const { t } = locale(Astro.url);
+---
+
+<section id="tools" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="tools-title">
+  <SectionHeading id="tools-title" title={t.software} description={t.toolsIntro} />
+  <div class="tool-list"><ToolChips items={portfolioTools} /></div>
+</section>
+
+<style>
+  .tool-list { margin-top: 1.5rem; }
+</style>

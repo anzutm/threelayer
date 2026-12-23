@@ -1,4 +1,5 @@
 ---
+import { locale } from '../data/i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -6,10 +7,11 @@ interface Props {
 }
 
 const { title = 'Fajar Adillah' } = Astro.props;
+const { lang } = locale(Astro.url);
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

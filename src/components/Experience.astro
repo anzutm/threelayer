@@ -1,0 +1,48 @@
+---
+import { locale } from '../data/i18n';
+import SectionHeading from './SectionHeading.astro';
+import { getProfile } from '../data/profile';
+const { lang, t } = locale(Astro.url);
+const { experience } = getProfile(lang);
+---
+
+<section id="pengalaman" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="experience-title">
+  <SectionHeading id="experience-title" title={t.experience} description={t.experienceIntro} />
+  <div class="entries">
+  {experience.map(job => (
+    <article>
+      <p class="text-muted text-detail">{job.period}</p>
+      <div>
+      <h3 class="text-title">{job.company}</h3>
+      <p>{job.role}</p>
+      <p class="text-muted">{job.location}</p>
+      <details>
+        <summary>{t.contributions}</summary>
+        <ul>
+          {job.highlights.map(highlight => <li>{highlight}</li>)}
+        </ul>
+      </details>
+      </div>
+    </article>
+  ))}
+  </div>
+</section>
+
+<style>
+  .entries { margin-top: 2rem; }
+  article {
+    display: grid;
+    gap: .75rem;
+    border-top: 1px solid var(--portfolio-line);
+    padding-block: 1.5rem;
+  }
+  article:last-child { padding-bottom: 0; }
+
+  @media (min-width: 48rem) {
+    article { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem; }
+  }
+  summary { padding-block: .625rem; cursor: pointer; font-weight: 500; }
+  summary:is(:hover, :focus-visible) { color: var(--color-primary); }
+  ul { list-style: disc; padding-inline-start: 1.25rem; color: var(--color-muted); }
+  li + li { margin-top: .5rem; }
+</style>

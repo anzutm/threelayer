@@ -1,0 +1,18 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+}
+const { id, title, description } = Astro.props;
+---
+
+<header class="section-split">
+  <h2 id={id} class="two-tone-title">{title}</h2>
+  <p class="text-body text-muted">{description}</p>
+</header>
+
+<style>
+  header { align-items: end; }
+  p { max-width: 55ch; }
+</style>

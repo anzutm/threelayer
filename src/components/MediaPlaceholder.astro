@@ -14,13 +14,15 @@ const ratio = work.aspectRatio.replace(/\s*\/\s*/, ':');
 <style>
   .media-placeholder {
     display: grid;
-    width: min(100%, var(--media-width, 100%));
+    width: 100%;
     place-items: center;
-    padding: var(--media-padding, 0.75rem);
-    border-radius: var(--radius-md);
+    padding: .75rem;
+    border-radius: var(--radius-sm);
     background: var(--color-surface);
     color: var(--color-muted);
     text-align: center;
     text-transform: uppercase;
   }
+
+  p { overflow-wrap: anywhere; }
 </style>

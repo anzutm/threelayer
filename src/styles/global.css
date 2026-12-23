@@ -33,10 +33,10 @@
 }
 
 @theme static {
-  --color-primary: #EEF25A;
+  --color-primary: #FF5A36;
   --color-secondary: #D5373C;
   --color-neutral: #F2F0EA;
-  --color-muted: #8A8A8F;
+  --color-muted: #9B9BA0;
   --color-background: #080808;
   --color-surface: #141416;
   --color-border: #26262A;
@@ -63,7 +63,8 @@
   --text-label: 0.8125rem;
   --text-label--line-height: 1.2;
   --text-label--font-weight: 500;
-  --text-eyebrow: 0.75rem;
+  --text-detail: 0.875rem;
+  --text-eyebrow: 0.8125rem;
   --text-eyebrow--font-weight: 400;
   --text-eyebrow--letter-spacing: 0.08em;
   --text-code: 0.875rem;
@@ -87,7 +88,7 @@
     --page-gutter: clamp(var(--spacing-gutter-mobile), 3vw, var(--spacing-gutter-desktop));
     --section-space: clamp(var(--spacing-section-mobile), 9vw, var(--spacing-section-desktop));
     --portfolio-line: var(--color-border);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   a:focus-visible {
@@ -95,7 +96,7 @@
     outline-offset: 4px;
   }
 
-  @media (width < 26rem) {
+  @media (width < 37rem) {
     :root {
       scroll-padding-top: 7rem;
     }
@@ -134,7 +135,20 @@
     padding-block: var(--section-space);
   }
 
+  .section-split {
+    display: grid;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .section-split {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+  }
+
   .portfolio-divider {
+    position: relative;
     border-top: 1px solid var(--portfolio-line);
   }
 
@@ -164,5 +178,28 @@
   .portfolio-button-primary:hover {
     border-color: var(--color-neutral);
     background: var(--color-neutral);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  a, summary {
+    transition: color .18s, background-color .18s, border-color .18s;
+  }
+
+  @keyframes appear {
+    from { transform: translateY(.75rem); }
+    to { transform: translateY(0); }
+  }
+
+  .hero-art { animation: appear .55s ease-out; }
+
+  @supports (animation-timeline: view()) {
+    .portfolio-section {
+      animation: appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 3rem;
+    }
   }
 }

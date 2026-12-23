@@ -1,0 +1,63 @@
+---
+import { locale } from '../data/i18n';
+interface Props { inline?: boolean }
+const { inline = false } = Astro.props;
+const { lang, t } = locale(Astro.url);
+const path = Astro.url.pathname.replace(/^\/en(?:\/|$)/, '/');
+---
+
+<div class:list={['languages text-label', { inline }]} role="group" aria-label={t.language}>
+  <a href={path} hreflang="id" lang="id" aria-label="Bahasa Indonesia" aria-current={lang === 'id' ? 'page' : undefined}>ID</a>
+  <a href={'/en' + path} hreflang="en" lang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+</div>
+
+<style>
+  .languages {
+    display: inline-flex;
+    padding: 2px;
+    background: #ffffff0d;
+    border: 1px solid var(--portfolio-line);
+    border-radius: var(--radius-full);
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 2rem;
+    min-height: 1.875rem;
+    color: #bbb;
+    border-radius: var(--radius-full);
+  }
+
+  a:is(:hover, :focus-visible) {
+    color: var(--color-neutral);
+  }
+
+  a[aria-current] {
+    background: var(--color-neutral);
+    color: var(--color-background);
+  }
+
+  .inline {
+    padding: 0 0 0 .5rem;
+    border: 0;
+    border-inline-start: 1px solid var(--portfolio-line);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .inline a[aria-current] {
+    color: var(--color-neutral);
+    background: transparent;
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-underline-offset: .35em;
+  }
+
+  @media (max-width: 23rem) {
+    a {
+      min-width: 1.625rem;
+      font-size: .75rem;
+    }
+  }
+</style>

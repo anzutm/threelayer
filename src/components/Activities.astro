@@ -1,0 +1,23 @@
+---
+import { locale } from '../data/i18n';
+import SectionHeading from './SectionHeading.astro';
+import { getProfile } from '../data/profile';
+const { lang, t } = locale(Astro.url);
+const profile = getProfile(lang);
+---
+
+<section id="aktivitas" class="portfolio-container portfolio-section portfolio-divider" aria-labelledby="activity-title">
+  <SectionHeading id="activity-title" title={t.activities} description={t.activitiesIntro} />
+  <div class="section-split mt-8 items-start">
+  <article>
+  <h3 class="text-title">{profile.organizationRole}</h3>
+  <p>{profile.organization}</p>
+  <p class="text-muted">{profile.organizationPeriod}</p>
+  <p class="text-muted mt-2">{profile.organizationSummary}</p>
+  </article>
+  <article>
+  <h3 class="text-title">{t.awards}</h3>
+  <p class="text-muted">{profile.award}</p>
+  </article>
+  </div>
+</section>

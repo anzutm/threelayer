@@ -1,45 +1,53 @@
 ---
-import { works } from '../../data/works';
+import { locale } from '../../data/i18n';
+import LanguageSwitch from '../../components/LanguageSwitch.astro';
+import { getAllWorks } from '../../data/works';
 import Layout from '../../layouts/Layout.astro';
 import MediaPlaceholder from '../../components/MediaPlaceholder.astro';
 
 export function getStaticPaths() {
-  return Object.values(works).map((work) => ({
+  return getAllWorks('id').map((work) => ({
     params: { slug: work.slug },
-    props: { work },
   }));
 }
 
-const { work } = Astro.props;
+const { lang, t, home } = locale(Astro.url);
+const work = getAllWorks(lang).find(item => item.slug === Astro.params.slug)!;
+
 ---
 
 <Layout title={`${work.title} | Fajar Adillah`}>
   <main class="portfolio-container portfolio-section">
-    <a href="/#karya" class="portfolio-button text-label">
-      <span aria-hidden="true">←</span> Kembali ke karya
-    </a>
+    <div class="detail-bar">
+      <a href={home + "#karya"} class="portfolio-button text-label">
+        <span aria-hidden="true">←</span> {t.backWork}
+      </a>
+      <LanguageSwitch />
+    </div>
     <h1 class="text-headline">{work.title}</h1>
+    <p class="text-body text-muted mt-4 max-w-prose">{work.description}</p>
     <div class="detail-layout">
       <MediaPlaceholder work={work} />
       <dl class="detail-meta">
         <div>
-          <dt class="text-label">Tahun</dt>
+          <dt class="text-label">{t.year}</dt>
           <dd class="text-body text-muted">{work.year}</dd>
         </div>
         <div>
-          <dt class="text-label">Peran</dt>
+          <dt class="text-label">{t.role}</dt>
           <dd class="text-body text-muted">{work.role}</dd>
         </div>
-        <div>
-          <dt class="text-label">Tools</dt>
+        {'tools' in work && <div>
+          <dt class="text-label">{t.tools}</dt>
           <dd class="text-body text-muted">{work.tools}</dd>
-        </div>
+        </div>}
       </dl>
     </div>
   </main>
 </Layout>
 
 <style>
+  .detail-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
   h1 {
     margin-top: 1.5rem;
     overflow-wrap: anywhere;
