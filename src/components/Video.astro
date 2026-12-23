@@ -1,0 +1,13 @@
+---
+import { works } from '../data/works';
+
+const work = works.video;
+---
+
+<section id="video">
+  <h2 class="text-title">Video</h2>
+  <div style={{ aspectRatio: work.aspectRatio }} class="grid w-full max-w-sm place-items-center rounded-md bg-surface">
+    <span>{work.mediaPlaceholder}</span>
+  </div>
+  <a href={`/works/${work.slug}/`} class="underline">{work.title}</a>
+</section>

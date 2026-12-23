@@ -1,0 +1,31 @@
+---
+import { works } from '../../data/works';
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return Object.values(works).map((work) => ({
+    params: { slug: work.slug },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+---
+
+<Layout title={`${work.title} | Fajar Adillah`}>
+  <main>
+    <a href="/" class="underline">Kembali ke beranda</a>
+    <h1 class="text-headline-mobile md:text-headline">{work.title}</h1>
+    <div style={{ aspectRatio: work.aspectRatio }} class="grid w-full max-w-sm place-items-center rounded-md bg-surface">
+      <span>{work.mediaPlaceholder}</span>
+    </div>
+    <dl>
+      <dt>Tahun</dt>
+      <dd>{work.year}</dd>
+      <dt>Peran</dt>
+      <dd>{work.role}</dd>
+      <dt>Tools</dt>
+      <dd>{work.tools}</dd>
+    </dl>
+  </main>
+</Layout>

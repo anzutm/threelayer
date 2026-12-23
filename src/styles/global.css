@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6045F4;
+  --color-secondary: #53E6D4;
+  --color-neutral: #EBEBED;
+  --color-background: #0F1417;
+  --color-surface: #171E22;
+
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --text-display: 7rem;
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 700;
+  --text-display-mobile: 3.5rem;
+  --text-display-mobile--line-height: 0.92;
+  --text-display-mobile--letter-spacing: -0.04em;
+  --text-display-mobile--font-weight: 700;
+
+  --text-headline: 3.5rem;
+  --text-headline--line-height: 1;
+  --text-headline--letter-spacing: -0.03em;
+  --text-headline--font-weight: 700;
+  --text-headline-mobile: 2.25rem;
+  --text-headline-mobile--line-height: 1;
+  --text-headline-mobile--letter-spacing: -0.03em;
+  --text-headline-mobile--font-weight: 700;
+
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.2;
+  --text-title--font-weight: 600;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.2;
+  --text-label--font-weight: 500;
+  --text-code: 0.875rem;
+  --text-code--line-height: 1.7;
+  --text-code--font-weight: 400;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+}

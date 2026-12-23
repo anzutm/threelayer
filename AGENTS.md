@@ -1,22 +1,33 @@
-## Development
+# AGENTS.md
 
-When starting the dev server, use background mode:
+## Proyek
+Website portofolio Fajar Adillah: Design, Video, dan Code.
+Stack: Astro, Tailwind CSS, GSAP, Lenis. Hosting: Cloudflare.
 
-```
-astro dev --background
-```
+## Dokumen acuan
+- `PLAN.md`: susunan halaman, isi, dan tahapan.
+- `DESIGN.md`: tampilan. Jika bertentangan soal tampilan, ikuti file ini.
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## Perintah
+- `npm run dev`: server lokal di http://localhost:4321
+- `npm run build`: cek hasil produksi
 
-## Documentation
+## Struktur
+- `src/components/`: satu komponen per section
+- `src/data/works.ts`: data semua karya
+- `src/assets/works/{design,video,code}/`: gambar, tampilkan dengan `<Image />`
+- `public/videos/`: cuplikan video pendek, maksimal 25 MB per file
 
-Full documentation: https://docs.astro.build
+## Aturan kerja
+- Tulis rencana singkat sebelum mengubah banyak file.
+- Kerjakan satu tahap, lalu tunggu persetujuan.
+- Jangan tes atau build setelah tiap perubahan kecil. Jalankan `npm run build` sekali di akhir satu batch.
+- Tanya dulu sebelum menambah library.
+- Jangan jalankan `npm audit fix --force`.
+- Commit atau push hanya jika diminta.
 
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+## Aturan konten
+- Jangan mengarang pengalaman, klien, angka, atau testimoni. Pakai `[ISI: ...]`.
+- Nama yang tampil "Fajar Adillah", tanpa "Anzu".
+- Karya berkarakter anime diberi label "fan art / personal project".
+- AniBase hanya ditampilkan sebagai screenshot antarmuka.
