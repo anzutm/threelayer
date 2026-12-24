@@ -1,9 +1,4 @@
----
-interface Props { cursor?: boolean }
-const { cursor = false } = Astro.props;
----
-
-<canvas class:list={['pixel-field', { 'click-ripple': cursor }]}
+<canvas class="pixel-field"
   width="640" height="420" aria-hidden="true"></canvas>
 
 <style>
@@ -14,23 +9,10 @@ const { cursor = false } = Astro.props;
     height: 100%;
     pointer-events: none;
   }
-  .click-ripple {
-    position: fixed;
-    inset: 0 auto auto 0;
-    z-index: 29;
-    width: 22rem;
-    height: 14.4375rem;
-    translate: -50% -50%;
-    opacity: 0;
-  }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    :global(html[data-custom-cursor]) .click-ripple { opacity: 1; }
-  }
 </style>
 
 <script>
   function mountField(canvas: HTMLCanvasElement) {
-    const cursor = canvas.classList.contains('click-ripple');
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -98,48 +80,6 @@ const { cursor = false } = Astro.props;
     }
 
     motion.addEventListener('change', reset);
-    if (cursor) {
-      const shades = [
-        `color-mix(in srgb, ${silver} 32%, ${colors.getPropertyValue('--color-background')})`,
-        ember,
-        `color-mix(in srgb, ${ember} 38%, ${silver})`,
-      ];
-      const duration = 420;
-
-      function drawClick(now: number) {
-        if (!ctx || !ripple) return;
-        const progress = Math.min(1, (now - ripple.start) / duration);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (progress === 1) {
-          reset();
-          return;
-        }
-        const radius = Math.floor(5 + (1 - (1 - progress) ** 2) * 13);
-        ctx.globalAlpha = (1 - progress) ** 1.4;
-        for (let y = Math.ceil(ripple.y - radius); y <= ripple.y + radius; y++) {
-          for (let x = Math.ceil(ripple.x - radius); x <= ripple.x + radius; x++) {
-            const band = Math.floor(radius - Math.hypot(x - ripple.x, y - ripple.y));
-            if (band < 0 || band >= shades.length) continue;
-            ctx.fillStyle = shades[band];
-            ctx.fillRect(x * 10 + 1, y * 10 + 1, 8, 8);
-          }
-        }
-        ctx.globalAlpha = 1;
-        frame = requestAnimationFrame(drawClick);
-      }
-
-      document.addEventListener('pointerdown', event => {
-        if (event.pointerType !== 'mouse' || event.button !== 0 || !motion.matches
-          || !document.documentElement.hasAttribute('data-custom-cursor')) return;
-        reset();
-        const scale = canvas.getBoundingClientRect().width / canvas.offsetWidth || 1;
-        canvas.style.transform = `translate3d(${event.clientX / scale}px, ${event.clientY / scale}px, 0)`;
-        ripple = { x: (columns - 1) / 2, y: (rows - 1) / 2, start: performance.now() };
-        frame = requestAnimationFrame(drawClick);
-      }, { passive: true });
-      return;
-    }
-
     const surface = canvas.closest('a');
     if (!surface) return;
 

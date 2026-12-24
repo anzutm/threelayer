@@ -1,0 +1,34 @@
+---
+import { fullName } from '../data/profile';
+import { locale } from '../data/i18n';
+import PixelArrow from './PixelArrow.astro';
+import NavLogo from './NavLogo.astro';
+interface Props { multimedia?: boolean }
+const { multimedia = false } = Astro.props;
+const { t, home } = locale(Astro.url);
+---
+<footer class:list={["portfolio-container text-label", { multimedia }]}>
+  {!multimedia && <>
+    <a href={home} aria-label={t.choosePortfolio}><NavLogo /></a>
+    <span class="text-muted">© {new Date().getFullYear()} {fullName}</span>
+  </>}
+  {multimedia && <a href="/documents/fajar-adillah-cv.pdf" download>{t.downloadCv}<PixelArrow direction="down" /></a>}
+  <a href={multimedia ? '#hero' : '#karya'}>{t.backTop}<PixelArrow direction="up" /></a>
+</footer>
+<style>
+  footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding-block: 1rem; border-top: 1px solid var(--portfolio-line); }
+  footer.multimedia {
+    min-height: var(--closing-footer);
+    padding-block: 0;
+    justify-content: space-between;
+    border: 0;
+    background: linear-gradient(var(--portfolio-line) 0 0) center top / calc(100% - 2 * var(--spacing-gutter)) 1px no-repeat;
+  }
+  span { margin-right: auto; }
+  a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+  a :global(svg) { color: var(--accent); }
+  @media (width < 36rem) {
+    footer { justify-content: space-between; gap: .5rem 1rem; }
+    span { flex: 1 0 calc(100% - 4rem); }
+  }
+</style>

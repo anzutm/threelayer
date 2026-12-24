@@ -1,54 +1,43 @@
 ---
 import { locale } from '../data/i18n';
 import { getProfile } from '../data/profile';
+import SectionHeading from './SectionHeading.astro';
+import PixelArrow from './PixelArrow.astro';
 const { lang, t } = locale(Astro.url);
 const profile = getProfile(lang);
 ---
 
 <section id="about" class="portfolio-container portfolio-section" aria-labelledby="about-title">
-  <div class="section-split about-layout">
-    <header>
-      <p class="section-eyebrow" aria-hidden="true">01</p>
-      <h2 id="about-title" class="two-tone-title">{t.aboutTitle}</h2>
-      <p class="pull">{t.editorial}</p>
-    </header>
+  <SectionHeading id="about-title" title={t.aboutTitle} />
+  <!-- Ruang foto profil dibiarkan kosong sampai foto tersedia. -->
+  <div class="profile">
+    <p class="intro">{t.aboutIntro}</p>
     <p class="text-body text-description">{t.bio}</p>
+    <dl>
+      <div><dt>{t.education}</dt><dd>{profile.education}<br />{profile.school}<br /><span class="font-mono text-meta">{profile.studyPeriod}</span></dd></div>
+      <div><dt>{t.focus}</dt><dd>{t.aboutFocus}</dd></div>
+    </dl>
+    <a href="#contact">{t.reachOut} <PixelArrow direction="forward" /></a>
   </div>
-  <dl class="spec text-label">
-    <div><dt>{t.education}</dt><dd>{profile.education}<br />{profile.school}<br /><span class="font-mono text-detail">{profile.studyPeriod}</span></dd></div>
-    <div><dt>{t.focus}</dt><dd>Video · Motion · Design</dd></div>
-    <div><dt>{t.availability}</dt><dd><a href="#contact">{t.reachOut} ↗</a></dd></div>
-  </dl>
 </section>
 
 <style>
+  #about { display: grid; gap: 2rem; }
+  .intro { font: 600 clamp(1.25rem, 2vw, 1.625rem)/1.15 var(--font-space); letter-spacing: -.035em; text-wrap: balance; margin-bottom: 1rem; }
+  dl { margin-block: 1.5rem .75rem; }
+  dl div { display: grid; grid-template-columns: 26% 1fr; gap: .75rem; padding-block: 1rem; border-block-start: 1px solid var(--portfolio-line); }
+  dt { font: 400 var(--text-detail)/2 var(--font-mono); color: var(--muted); }
+  dd { font-size: var(--text-label); }
+  a { display: inline-flex; gap: .75rem; align-items: center; min-height: 44px; font-weight: 500; }
+  a :global(svg) { color: var(--accent); }
   @media (width >= 52rem) {
-    #about { padding-top: max(.75rem, calc(var(--section-space) - 2.5rem + min(0px, 50svh - 450px))); }
+    #about { grid-template-columns: 1fr 1fr; column-gap: clamp(1.75rem, 4vw, 4rem); }
+    .profile { grid-area: 1 / 2; }
   }
-
-  .pull {
-    grid-column: 2;
-    margin-top: .55rem;
-    color: var(--color-muted);
-    font: italic clamp(2rem, 4.4vw, 3.75rem)/1.08 var(--font-editorial);
-    text-wrap: balance;
+  @media (width < 52rem) {
+    #about { gap: 1.5rem; --section-space: 3rem; }
   }
-
-  .about-layout { align-items: start; row-gap: 1.25rem; }
-  header { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(.65rem, 2vw, 2rem); align-items: baseline; }
-
-  .about-layout .text-body { font-size: clamp(1rem, 1.4vw, 1.3125rem); line-height: 1.55; }
-
-  .spec { display: grid; gap: 1rem; border-block: 1px solid var(--portfolio-line); padding: 1.5rem 0; margin-top: clamp(2rem, 4vw, 4rem); }
-  dt { color: var(--color-meta); }
-  dd { margin-top: .375rem; font: 400 1.125rem/1.45 var(--font-sans); }
-  @media (width < 48rem) {
-    .spec { grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem .75rem; }
-    .spec div:first-child { grid-column: 1 / -1; }
-    dd { font-size: 1rem; }
-  }
-  a { text-decoration: underline; text-underline-offset: .2em; }
-  @media (min-width: 48rem) {
-    .spec { grid-template-columns: 1.5fr 1fr auto; }
+  @media (width < 24rem) {
+    dl div { grid-template-columns: 1fr; gap: .25rem; }
   }
 </style>

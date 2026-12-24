@@ -1,45 +1,43 @@
 ---
-import logo from '../assets/threelayer-logo.png';
+interface Props { ember?: boolean }
+const { ember = false } = Astro.props;
 ---
-
-<div class="particle-stage" data-particle-stage data-logo={logo.src} aria-hidden="true">
-  <span class="signature" style={`--signature-image: url("${logo.src}")`}></span>
+<div class="particle-stage" data-particle-stage data-ember={ember || undefined} aria-hidden="true">
   <canvas></canvas>
 </div>
 
 <style>
   .particle-stage {
-    position: relative;
     width: 100%;
-    max-width: var(--spacing-content-max);
-    height: clamp(260px, 36vw, 440px);
-    margin-inline: auto;
-    overflow: hidden;
+    height: calc(clamp(210px, 29vw, 360px) - var(--trim, 0px));
+    background: url('/silk/desktop.svg') center / 100% 100% no-repeat;
+    mask-image: linear-gradient(transparent, black 13%, black 80%, transparent);
+  }
+
+  /* Shorten the canvas itself so its pixels never extend behind About. */
+  @media (width >= 52rem) and (height < 900px) {
+    .particle-stage { --trim: clamp(0px, 450px - 50svh, 4rem); }
+  }
+
+  .particle-stage[data-ember] { background-image: url('/silk/ember-desktop.svg'); }
+  @media (width < 600px) {
+    .particle-stage[data-ember] { background-image: url('/silk/ember-mobile.svg'); }
   }
 
   canvas {
-    position: absolute;
-    inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
-    opacity: 0;
-    mask-image: linear-gradient(to bottom, transparent, black 13%, black 84%, transparent);
+    visibility: hidden;
   }
 
-  .signature {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(34%, 190px);
-    aspect-ratio: 960 / 704;
-    background: var(--color-muted);
-    mask: var(--signature-image) center / contain no-repeat;
+  @media (width < 600px) {
+    .particle-stage { background-image: url('/silk/mobile.svg'); }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    [data-ready] canvas { opacity: .65; }
-    [data-ready] .signature { visibility: hidden; }
+    .particle-stage[data-ready] { background: none; }
+    [data-ready] canvas { visibility: visible; }
   }
 </style>
 

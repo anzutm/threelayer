@@ -1,4 +1,7 @@
 ---
+import { fullName } from '../data/profile';
+import ParticleSilk from '../components/ParticleSilk.astro';
+import PixelArrow from '../components/PixelArrow.astro';
 import Layout from '../layouts/Layout.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
 import NavLogo from '../components/NavLogo.astro';
@@ -9,13 +12,13 @@ const { t, home, lang } = locale(Astro.url);
 interface Props { study?: string }
 const { study } = Astro.props;
 const split = study === 'b';
-const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · Fajar Adillah` : `Fajar Adillah | ${t.portfolio}`;
+const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}` : `${fullName} | ${t.portfolio}`;
 ---
 <Layout title={title}>
   <main class:list={{ split, simple: !study }}>
     {study && <div class="stage" aria-hidden="true"><StudySheets split={split} interactive={false} /></div>}
     <header>
-      <h1>{!study && <NavLogo />}Fajar Adillah{!study && <span aria-hidden="true">.</span>}</h1>
+      <h1>{!study && <NavLogo />}<span>{fullName}{!study && <span aria-hidden="true">.</span>}</span></h1>
       {study && <NavLogo />}
       <LanguageSwitch inline />
     </header>
@@ -23,14 +26,15 @@ const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · Fajar Adill
       <a class="media" href={home+'multimedia/'}>
         <small aria-hidden="true">01</small>
         <strong>Multimedia <em>Designer</em></strong>
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true">{study ? "↗" : <PixelArrow />}</span>
       </a>
       <a class="code" href={home+'code/'}>
         <small aria-hidden="true">02</small>
         <strong>Code</strong>
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true">{study ? "↗" : <PixelArrow />}</span>
       </a>
     </nav>
+    {!study && <ParticleSilk />}
     <footer>
       <b>THREELAYER</b>
       {study && <div role="group" aria-label={lang==='id' ? 'Studi beranda' : 'Homepage study'}>
@@ -114,44 +118,47 @@ const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · Fajar Adill
   }
   .simple {
     min-height: 100svh; height: auto;
-    display: grid; grid-template-rows: auto 1fr;
-    padding: 0 5% clamp(2rem,5svh,5rem);
-    background:var(--color-background);
+    display: grid; grid-template-rows: auto 1fr auto;
+    overflow-wrap: anywhere;
+    background:transparent;
   }
   .simple::before, .simple::after { content:none; }
-  .simple header,.simple nav { width:100%; max-width:90rem; margin:auto; }
+  .simple header,.simple nav { width: calc(100% - 2 * var(--spacing-gutter)); max-width: calc(var(--spacing-content-max) - 2 * var(--spacing-gutter)); margin: auto; }
+  .simple nav { padding-block: clamp(2rem, 6svh, 6rem); }
+  .simple :global(.particle-stage) { height: clamp(10rem, min(26vw, 29svh), 19rem); }
+  .simple header { gap: 1rem; }
+  .simple h1 { min-width: 0; }
   .simple header { position:static; grid-template-columns:1fr auto; border-color:var(--portfolio-line); }
-  .simple h1 { display:flex; align-items:center; font-size:clamp(1.18rem,1.8vw,1.75rem); }
+  .simple h1 { display:flex; align-items:center; font-size:clamp(1.0625rem,1.5vw,1.375rem); }
   .simple h1 :global(.nav-logo) { width:1.32em; margin-right:.58em; }
-  .simple h1 span { color:var(--color-primary); }
+  .simple h1 span span { color:var(--color-primary); }
   .simple nav a {
-    position:static; grid-template-columns: auto 1fr auto; gap:clamp(1rem,3vw,3rem);
-    font-size:clamp(2rem,min(6.4vw,10svh),7rem);
-    line-height:1.03; font-weight:500; letter-spacing:-.065em;
+    position:static; grid-template-columns: auto minmax(0,1fr) auto; gap:clamp(1rem,3vw,3rem);
+    font-size:clamp(2rem,min(5vw,8svh),4.25rem);
+    line-height:1.03; font-weight:600; letter-spacing:-.055em;
     padding: .29em 0 .36em;
     border-top:1px solid var(--portfolio-line);
   }
   .simple nav a:last-child {border-bottom:1px solid var(--portfolio-line);}
-  .simple small {grid-column:auto; margin:0; color:var(--color-meta); font-size:clamp(.75rem,1vw,1rem);}
+  .simple small {grid-column:auto; margin:0; color:var(--color-meta); font-size:clamp(.75rem,1vw,.875rem);}
   .simple small::before,.simple footer {display:none;}
-  .simple nav em {
-    display:inline; font-size:1.13em; width:fit-content;
-    padding-right:.09em;
-    color:var(--color-neutral);
-  }
-  .simple nav a:is(:hover,:focus-visible) span {
-    color:color-mix(in srgb,var(--accent) 65%,var(--color-neutral));
-  }
-  @media(forced-colors:active) { .simple nav em {color:LinkText;} }
+  .simple nav em { display:inline; font: inherit; letter-spacing: inherit; }
+  .simple nav a:is(:hover,:focus-visible) small { color:var(--accent); }
   .simple nav span {align-self:center; margin:0; background:none; color:var(--accent); clip-path:none; font-weight:400; font-size:.72em;}
 
   @media(prefers-reduced-motion:no-preference) {
     .simple nav a:is(:hover,:focus-visible) span {transform:translate(.08em,-.08em);}
     .simple nav a:is(:hover,:focus-visible) strong {transform:translateX(.1em);}
-    .simple nav :is(strong,span) {transition:transform .45s var(--ease-out),color .3s;}
+    .simple nav :is(strong,span) {transition:transform var(--motion-standard) var(--ease-out),color var(--motion-standard);}
   }
   @media(width < 42rem) {
-    .simple nav a {font-size:clamp(2rem,10.4vw,4rem); gap:.35em; padding:.48em 0;}
+    .simple nav a {font-size:clamp(1.5rem,8.5vw,3.5rem); gap:.35em; padding:.48em 0;}
     .simple nav em {display:block;}
+  }
+  @media (width < 20rem) {
+    .simple header { display:flex; flex-wrap:wrap; justify-content:space-between; }
+    .simple nav a { font-size: 9vw; }
+    .simple small { font-size: 12px; }
+    .simple h1 { font-size: 1rem; }
   }
 </style>

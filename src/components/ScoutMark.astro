@@ -1,0 +1,14 @@
+---
+import { spriteRows } from './scoutSprite';
+const tones: Record<string, string> = {
+  O: 'var(--accent)', S: 'var(--silk-4)', D: 'var(--canvas)',
+  C: 'var(--silk-8)', F: 'var(--silk-8)', U: 'var(--text)', E: 'var(--text)', L: 'var(--text)',
+};
+const paths = Object.entries(tones).map(([tone, color]) => ({
+  color,
+  d: spriteRows.map((row, y) => [...row].map((pixel, x) => pixel === tone ? `M${x} ${y}h1v1h-1z` : '').join('')).join(''),
+}));
+---
+<svg viewBox="0 0 15 12" width="100%" aria-hidden="true" shape-rendering="crispEdges">
+  {paths.map(({ color, d }) => <path fill={color} d={d} />)}
+</svg>

@@ -6,10 +6,10 @@ Dokumen ini mencatat perilaku yang bermula di M1 dan masih digunakan di halaman 
 
 - Tautan lewati navigasi menuju `#main`. Logo navbar menuju beranda sesuai bahasa. Di Multimedia, tautan utama menuju `#about`, `#karya`, `#pengalaman` dan `#contact`.
 - [Navbar](../src/components/Navbar.astro) mengukur tinggi aktual untuk offset gulir. Menu berpindah ke baris kedua di bawah 58rem. Pada tinggi layar maksimal 28rem, navbar ikut bergulir.
-- [Multimedia](../src/pages/multimedia.astro) memperbarui garis progres dan `aria-current` pada tautan bagian aktif. [Pemilih bahasa](../src/components/LanguageSwitch.astro) mempertahankan jalur proyek.
+- [Multimedia](../src/pages/multimedia.astro) memperbarui `aria-current` pada tautan bagian aktif. [Pemilih bahasa](../src/components/LanguageSwitch.astro) mempertahankan jalur proyek.
 - [Hero](../src/components/Hero.astro) menampilkan sapaan dua baris dan deskripsi profesi dalam susunan rata kiri. Tindakannya adalah Lihat karya / View work, Unduh CV / Download CV, dan Email.
 - Navbar kedua jalur menampilkan logo, tautan pindah jalur, dan pemilih bahasa. Navbar Code menyediakan tautan kontak.
-- Ilustrasi tiga lembar graphite tampil pada studi beranda A/B di mode pengembangan melalui [StudySheets](../src/components/StudySheets.astro). [ParticleSilk](../src/components/ParticleSilk.astro) menampilkan morf logo ke pita partikel di bawah tombol Hero Multimedia dan sebelum Tentang. Kanvas berhenti di luar layar serta memakai logo statis saat pengurangan gerak aktif.
+- Ilustrasi tiga lembar graphite tampil pada studi beranda A/B di mode pengembangan melalui [StudySheets](../src/components/StudySheets.astro). [ParticleSilk](../src/components/ParticleSilk.astro) menampilkan gelombang piksel di bawah tombol Hero Multimedia dan sebelum Tentang. Sejak [M3](m3-PLAN.md), logo muncul sebagai tiga celah pada pita. Kanvas berhenti di luar layar dan SVG gelombang tampil saat pengurangan gerak aktif.
 
 ## Profil dan galeri
 

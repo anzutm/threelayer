@@ -1,4 +1,5 @@
 ---
+import { fullName } from '../data/profile';
 import CustomCursor from '../components/CustomCursor.astro';
 import { locale } from '../data/i18n';
 import '../styles/global.css';
@@ -7,7 +8,7 @@ interface Props {
   title?: string;
 }
 
-const { title = 'Fajar Adillah' } = Astro.props;
+const { title = fullName } = Astro.props;
 const { lang } = locale(Astro.url);
 ---
 
@@ -19,6 +20,7 @@ const { lang } = locale(Astro.url);
     <title>{title}</title>
   </head>
   <body class="bg-background font-sans text-neutral">
+    <div class="lighting" aria-hidden="true"><span></span></div>
     <slot />
     <CustomCursor />
   </body>
@@ -26,4 +28,53 @@ const { lang } = locale(Astro.url);
 
 <style>
   body { position: relative; }
+  @media screen and (forced-colors: none) {
+    .lighting {
+      position: absolute;
+      inset: 0;
+      isolation: isolate;
+      z-index: -1;
+      pointer-events: none;
+      overflow: clip;
+    }
+    .lighting::before, .lighting::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+    }
+    body:has(#hero) .lighting {
+      --ambient-wash: radial-gradient(ellipse 65% 78% at 97% 40%, rgb(255 125 58 / .06), transparent 90%);
+    }
+    .lighting::before {
+      background:
+        var(--ambient-wash, none),
+        radial-gradient(ellipse 52% 62% at 90% -4%, rgb(255 125 58 / .09), transparent 85%),
+        radial-gradient(ellipse 42% 68% at -9% 82%, rgb(105 124 158 / .12), transparent),
+        linear-gradient(120deg, var(--canvas) 15%, var(--color-hero) 63%, var(--canvas));
+    }
+    /* Keep the strongest light within the first viewport. */
+    .lighting::after {
+      background: url('../assets/hero-grain.png');
+      opacity: .03;
+    }
+    .lighting span {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 100svh;
+      background:
+        radial-gradient(ellipse 52% 62% at 87% -4%, rgb(255 125 58 / .1), transparent 85%),
+        conic-gradient(at 99% -28%, transparent 186deg, #ff773710 199deg,
+        transparent 204deg, #ff925835 214deg, #ffac721c 216deg, transparent 222deg,
+        #ff80402b 229deg, transparent 232deg, #ff92581c 236deg, transparent 251deg);
+      mask-image: radial-gradient(ellipse 59% 87% at 89% 0%, black, transparent 87%);
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .lighting span {
+        inset: 0 0 auto auto;
+        width: 150%;
+        height: 72svh;
+        opacity: .72;
+      }
+    }
+  }
 </style>

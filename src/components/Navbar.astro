@@ -1,4 +1,5 @@
 ---
+import PixelArrow from './PixelArrow.astro';
 import { locale } from '../data/i18n';
 import NavLogo from './NavLogo.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
@@ -20,12 +21,11 @@ const { t, home } = locale(Astro.url);
     <div class="switches">
       {code && <a href="#contact" class="nav-contact text-label">{t.contact}</a>}
       <a href={home + (code ? 'multimedia/' : 'code/')} class="route text-label">
-        {code ? 'Multimedia' : 'Code'} <span aria-hidden="true">↗</span>
+        {code ? 'Multimedia' : 'Code'} <span aria-hidden="true"><PixelArrow direction="out" /></span>
       </a>
       <LanguageSwitch inline />
     </div>
   </div>
-  {!code && <div class="progress" data-scroll-progress aria-hidden="true"></div>}
 </header>
 
 <style>
@@ -34,9 +34,22 @@ const { t, home } = locale(Astro.url);
     z-index: 10;
     top: 0;
 
-    padding-block: clamp(.25rem,1vw,.8rem);
+    padding-block: clamp(.25rem,.7vw,.625rem);
     border-bottom: 1px solid var(--portfolio-line);
     background: var(--color-background);
+  }
+
+  .portfolio-navbar[data-at-top] .nav-contact {
+    color: color-mix(in srgb, var(--color-primary), white 28%);
+  }
+  .portfolio-navbar[data-at-top] {
+    background-color: transparent;
+    border-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio-navbar {
+      transition: background-color var(--motion-standard), border-color var(--motion-standard);
+    }
   }
 
   .nav-layout,
@@ -70,19 +83,11 @@ const { t, home } = locale(Astro.url);
     text-underline-offset: 0.2em;
   }
 
-  .switches { display: flex; align-items: center; gap: .625rem; }
+  .switches { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; }
 
   .route { gap: .35rem; }
   .route span, .route:is(:hover, :focus-visible) { color: var(--color-primary); }
   .nav-layout > a:first-child { margin-inline-end: auto; }
-  .progress {
-    content: "";
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 1px;
-    background: var(--color-primary);
-
-  }
 
   nav a { position: relative; }
   nav a::after {
@@ -100,7 +105,7 @@ const { t, home } = locale(Astro.url);
     nav a::after { transition: transform var(--motion-standard) var(--ease-out); }
   }
   nav a {
-    font-size: 1rem;
+    font-size: var(--text-label);
     padding-inline: clamp(0.3rem, 1vw, 0.75rem);
   }
 
@@ -123,14 +128,14 @@ const { t, home } = locale(Astro.url);
   }
   @media (width < 30rem) {
     .nav-layout { column-gap: .625rem; row-gap: 0; }
-    nav a { padding-inline: .125rem; font-size: 1rem; }
+    nav a { padding-inline: .125rem; font-size: var(--text-label); }
     nav a::after { inset-inline: .125rem; }
   }
   @media (width < 32rem) {
     .nav-layout:has(.switches .nav-contact) { display: flex; }
     .switches { gap: .5rem; }
   }
-  @media (max-height: 28rem) {
+  @media (max-height: 28rem), (width < 18rem) {
     .portfolio-navbar { position: relative; }
   }
 </style>
@@ -138,8 +143,10 @@ const { t, home } = locale(Astro.url);
   const navbar = document.querySelector<HTMLElement>('#navbar');
   if (navbar) {
     const resize = () => {
-      const height = getComputedStyle(navbar).position === 'sticky' ? navbar.offsetHeight : 0;
-      document.documentElement.style.setProperty('--nav-height', height + 'px');
+      const height = navbar.getBoundingClientRect().height + 'px';
+      const style = document.documentElement.style;
+      style.setProperty('--navbar-size', height);
+      style.setProperty('--nav-height', getComputedStyle(navbar).position === 'sticky' ? height : '0px');
     };
     resize();
     new ResizeObserver(resize).observe(navbar);

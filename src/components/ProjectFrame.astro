@@ -1,0 +1,37 @@
+---
+import type { ComponentProps } from 'astro/types';
+import MediaPlaceholder from './MediaPlaceholder.astro';
+import PixelField from './PixelField.astro';
+
+type Props = Pick<ComponentProps<typeof MediaPlaceholder>, 'work' | 'gallery'>;
+const { work, gallery = false } = Astro.props;
+---
+<div class:list={['preview', { interactive: gallery }]}>
+  <MediaPlaceholder work={work} ratio={gallery ? '16 / 10' : work.aspectRatio} gallery={gallery} />
+  {gallery && <PixelField />}
+</div>
+<style>
+  .preview { position: relative; isolation: isolate; }
+  .interactive::before, .preview::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .interactive::before {
+    z-index: 1;
+    background: repeating-conic-gradient(var(--canvas) 0 25%, transparent 0 50%) 0 0 / 8px 8px;
+    opacity: .22;
+  }
+  .preview::after {
+    z-index: 2;
+    background: linear-gradient(currentColor 0 0) top left / 20px 4px,
+      linear-gradient(currentColor 0 0) top left / 4px 20px,
+      linear-gradient(currentColor 0 0) bottom right / 20px 4px,
+      linear-gradient(currentColor 0 0) bottom right / 4px 20px;
+    background-repeat: no-repeat;
+    color: var(--accent);
+  }
+  :global(a:focus-visible) .interactive::before { opacity: 0; }
+  @media (hover: hover) and (pointer: fine) {
+    :global(a:hover) .interactive::before { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .interactive::before { transition: opacity var(--motion-standard) steps(4); }
+  }
+</style>

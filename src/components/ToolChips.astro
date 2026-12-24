@@ -1,19 +1,71 @@
 ---
-interface Props { items: readonly string[] }
-const { items } = Astro.props;
+import ScoutMark from './ScoutMark.astro';
+import type { portfolioTools } from '../data/profile';
+type Tool = typeof portfolioTools[number];
+interface Props { items: readonly Tool[]; label: string }
+const { items, label } = Astro.props;
+const glyphs = {
+  P: ['11110','10001','10001','11110','10000','10000','10000'],
+  r: ['00000','00000','10111','11000','10000','10000','10000'],
+  A: ['01110','10001','10001','11111','10001','10001','10001'],
+  e: ['00000','00000','01110','10001','11111','10000','01111'],
+  s: ['00000','00000','01111','10000','01110','00001','11110'],
+};
+const adobe = {
+  'Adobe Premiere Pro': ['P','r'],
+  'Adobe After Effects': ['A','e'],
+  'Adobe Photoshop': ['P','s'],
+} as const;
 ---
-
-<ul class="chips font-mono" role="list">
-  {items.map(item => <li>{item}</li>)}
+<ul role="list" aria-label={label} tabindex="0">
+  {items.map(item => (
+    <li>
+      <span class="visitor"><ScoutMark /></span>
+      <svg viewBox="0 0 20 20" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+        {item === 'Figma' ? (
+          <g stroke="var(--canvas)" stroke-width=".5">
+            {['#f24e1e','#ff7262','#a259ff','#1abcfe','#0acf83'].map((color,i) =>
+              <path style={`--ink:${color}`} transform={`translate(${4 + i%2*6} ${1 + Math.floor(i/2)*6})`}
+                d={i===0 || i===2 ? 'M1 0h5v6H1V5H0V1h1z' : i===1 ? 'M0 0h5v1h1v4H5v1H0z' : 'M1 0h4v1h1v4H5v1H1V5H0V1h1z'} />)}
+          </g>
+        ) : item === 'CapCut' ? (
+          <path style="--ink: #fff" fill-rule="evenodd" d="M1 2h2v2h13V3h2V2h2v3h-2v2h-2v1h-2v1h-2v2h2v1h2v1h2v2h2v3h-2v-1h-2v-1H3v2H1v-5h2v-1h2v-1h2V9H5V8H3V7H1zM6 6v1h2v1h3V7h2V6zM6 14h7v-1h-2v-1H8v1H6z" />
+        ) : (
+          <g style={item === 'Adobe Photoshop' ? '--ink: #41aeff; --tile: #001e36' : '--ink: #adadff; --tile: #15154c'}>
+            <path class="tile" d="M2 0h16v1h1v1h1v16h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/>
+            {adobe[item].map((letter,i) => <path transform={`translate(${4+i*7} 6)`}
+              d={glyphs[letter].map((row,y) => [...row].map((bit,x) => bit==='1' ? `M${x} ${y}h1v1h-1z` : '').join('')).join('')}/>)}
+          </g>
+        )}
+      </svg>
+      {item}
+    </li>
+  ))}
 </ul>
-
 <style>
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-  li {
-    padding: .375rem .625rem;
-    border: 1px solid var(--portfolio-line);
-    border-radius: var(--radius-sm);
-    color: var(--color-muted);
-    font-size: var(--text-detail);
+  ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem .75rem; }
+  li { position: relative; display: grid; justify-items: center; align-content: start; text-align: center; gap: .875rem; font-size: var(--text-label); }
+  svg { width: 50px; color: var(--text); }
+  .visitor { position: absolute; width: 25px; top: -.75rem; left: calc(50% + 1rem); opacity: 0; pointer-events: none; }
+  ul:focus-visible li:first-child .visitor { opacity: 1; }
+  .tile { fill: var(--silk-0); }
+  @media (width >= 56rem) { ul:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  ul:focus-visible { outline: 2px solid var(--accent); outline-offset: .5rem; }
+  ul:focus-visible path { fill: var(--ink); }
+  ul:focus-visible .tile { fill: var(--tile); }
+  @media (hover:hover) and (pointer:fine) {
+    li:hover .visitor { opacity: 1; }
+    ul:has(li:hover) li:not(:hover) .visitor { opacity: 0; }
+    li:hover path { fill: var(--ink); }
+    li:hover .tile { fill: var(--tile); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .visitor { transition: opacity var(--motion-press) steps(3); }
+    path { transition: fill var(--motion-standard) steps(4); }
+  }
+  @media (width < 18rem) { ul { grid-template-columns: 1fr; } }
+  @media (width < 34rem) {
+    li { overflow-wrap: anywhere; font-size: .8125rem; text-wrap: balance; }
+    svg { width: 40px; }
   }
 </style>

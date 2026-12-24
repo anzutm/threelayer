@@ -1,117 +1,73 @@
 ---
-import PixelField from './PixelField.astro';
+import PixelArrow from './PixelArrow.astro';
+import ProjectFrame from './ProjectFrame.astro';
 import { locale } from '../data/i18n';
 import { getWorks, getMoreVideoWorks } from '../data/works';
-import MediaPlaceholder from './MediaPlaceholder.astro';
 
 const { lang, home } = locale(Astro.url);
 const works = getWorks(lang);
 
 interface Props {
+  layout?: 'lead' | 'standard' | 'closing';
   category: keyof typeof works | 'smartick' | 'afila-company-profile';
 }
 
-const { category } = Astro.props;
+const { category, layout = "standard" } = Astro.props;
 const related = getMoreVideoWorks(lang);
 const work = category === 'smartick' || category === 'afila-company-profile' ? related.find(project => project.slug === category)! : works[category];
 const titleId = 'work-title-' + category;
 
 ---
 
-<article id={category} class="work-card" aria-labelledby={titleId}>
-  <a href={home + 'works/' + work.slug + '/'} data-cursor-label="View" aria-labelledby={titleId}>
-    <h3 id={titleId} class="text-title">
-      {work.title}
-      <span aria-hidden="true">↗</span>
-    </h3>
+<article id={category} class:list={['work-card', layout]} aria-labelledby={titleId}>
+  <a href={home + 'works/' + work.slug + '/'} aria-labelledby={titleId}>
     <div class="preview">
-      <MediaPlaceholder work={work} ratio="16 / 10" gallery />
-      <PixelField />
+      <ProjectFrame work={work} gallery />
     </div>
-    <div>
-      <p class="work-meta font-mono text-detail text-meta">
-        <span class="index">{work.index}</span> / {work.category}
+    <div class="caption">
+      <p class="work-meta font-mono text-meta">
+        <span class="index">{work.index}</span> {work.category}
         <span class="year">{work.year}</span>
       </p>
-      <p class="text-body text-description mt-2">{work.role}</p>
-      {'tools' in work && <p class="font-mono text-code text-meta mt-2">{work.tools}</p>}
+      <h3 id={titleId}>{work.title}<PixelArrow /></h3>
+      {layout !== 'standard' && <p class="description text-body">{work.description}</p>}
+      <p class="role text-description">{work.role}</p>
+      {'tools' in work && <p class="text-description">{work.tools}</p>}
     </div>
   </a>
 </article>
 
 <style>
-  .work-card { min-width: 0; }
-  .index { color: var(--color-primary); }
-  h3 span {
-    position: relative;
-    padding-left: .7em;
-    color: var(--color-muted);
-  }
-  h3 span::before {
-    content: "";
-    position: absolute;
-    top: .42em;
-    left: .28em;
-    width: .075em;
-    height: .34em;
-    background: currentColor;
-    box-shadow: -.13em 0, -.26em 0;
-    opacity: 0;
-    transform: skewX(-21deg) translateX(-.15em);
-  }
-  a:is(:hover, :focus-visible, :active) h3 span {
-    color: var(--color-primary);
-  }
-  a:is(:hover, :focus-visible, :active) h3 span::before {
-    opacity: 1;
-    transform: skewX(-21deg);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    h3 span::before {
-      transition: transform var(--motion-standard) var(--ease-out),
-                  opacity var(--motion-standard) var(--ease-out);
-    }
-  }
-  .work-card .text-body { max-width: 55ch; }
-  .preview { position: relative; grid-row:1; overflow: hidden; border: 1px solid var(--portfolio-line); }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    h3 span { transition: transform var(--motion-standard) var(--ease-out); }
-
-    a:hover h3 span { transform: translate(.15rem, -.15rem); }
-  }
-
-  a {
-    display: grid;
-    padding-bottom: .5rem;
-  }
-
+  article { min-width: 0; overflow-wrap: anywhere; }
+  a { display: grid; align-items: center; gap: 1.25rem; color: var(--text); }
+  .work-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .index { color: var(--accent); }
+  .year { margin-left: auto; }
   h3 {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
-    margin-top:1.2rem;
+    gap: .75rem;
+    margin-top: .625rem;
     font-size: var(--text-work-title);
-    letter-spacing: -.043em;
+    letter-spacing: -.04em;
     overflow-wrap: anywhere;
   }
-
-  a:is(:hover, :focus-visible) h3 {
-    color: var(--color-primary);
+  h3 :global(svg) { flex: none; width: .8em; margin-top: .08em; }
+  .description { margin-top: 1rem; color: var(--muted); }
+  .role { margin-top: .625rem; }
+  .caption > .text-description { font-size: var(--text-label); }
+  .description + .role { margin-top: 1.25rem; color: var(--text); }
+  .lead h3 { font-size: var(--text-feature); }
+  a:focus-visible h3 { color: var(--accent); }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover h3 { color: var(--accent); }
   }
-
   @media (min-width: 48rem) {
-    .work-card:not(#code) {
-      display: grid;
-      grid-row: span 3;
-      grid-template-rows: subgrid;
-      row-gap: 0;
-    }
-    .work-card:not(#code) a {
-      display: grid;
-      grid-row: span 3;
-      grid-template-rows: subgrid;
-    }
+    .lead, .closing { grid-column: 1 / -1; }
+    .lead a, .closing a { gap: clamp(1.75rem, 4vw, 4rem); }
+    .lead a { grid-template-columns: 1.55fr 1fr; }
+    .closing a { grid-template-columns: 1fr 1.1fr; }
+    .closing .preview { grid-area: 1 / 2; }
+    .closing h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
   }
-  .work-meta { display: flex; align-items: baseline; gap: .625rem; margin-top:.72rem; }
-  .work-meta .index ~ .year { margin-left: auto; }
 </style>

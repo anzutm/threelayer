@@ -1,34 +1,19 @@
 ---
 import { locale } from '../data/i18n';
-import SectionHeading from './SectionHeading.astro';
 import { getProfile } from '../data/profile';
+import TimelineEntry from './TimelineEntry.astro';
+interface Props { kind: 'organization' | 'award' }
+const { kind } = Astro.props;
 const { lang, t } = locale(Astro.url);
 const profile = getProfile(lang);
 ---
 
-<section id="aktivitas" class="portfolio-container portfolio-section" aria-labelledby="activity-title">
-  <SectionHeading index="04" id="activity-title" title={t.activities} description={t.activitiesIntro} />
-  <div class="activities">
-  <article class="ledger-row">
-    <p class="font-mono text-detail text-meta">{profile.organizationPeriod}</p>
-    <div>
-      <h3 class="font-space text-title">{profile.organizationRole}</h3>
-      <p class="mt-2">{profile.organization}</p>
-    </div>
-    <p class="text-body text-description">{profile.organizationSummary}</p>
-  </article>
-  <article class="ledger-row">
-    <p class="font-mono text-detail text-meta">2024</p>
-    <h3 class="font-space text-title">{t.awards}</h3>
-    <p class="text-body">{profile.award}</p>
-  </article>
-  </div>
-</section>
-<style>
-  .activities { display: grid; gap: 0 1.5rem; }
-  .ledger-row { grid-template-columns: 1fr; align-content: start; padding-block: clamp(1.5rem, 3vw, 3rem); }
-  h3 { font-size: clamp(1.45rem,2.5vw,2rem); letter-spacing: -.03em; }
-  article:last-child .text-body { font: 500 var(--text-work-title)/1.22 var(--font-sans); letter-spacing: -.025em; text-wrap: balance; color: var(--color-neutral); }
-  article:last-child h3 { font-size: 1rem; letter-spacing: 0; color: var(--color-muted); font-family: var(--font-sans); }
-  @media(min-width:48rem) { .activities { grid-template-columns: 1.15fr 1fr; } }
-</style>
+{kind === 'organization' ? (
+<TimelineEntry id="aktivitas" period={profile.organizationPeriod} title={profile.organizationRole} subtitle={profile.organization}>
+  <p class="text-body">{profile.organizationSummary}</p>
+</TimelineEntry>
+) : (
+<TimelineEntry period={profile.awardYear} title={t.awards}>
+  <p class="text-body text-neutral">{profile.award}</p>
+</TimelineEntry>
+)}

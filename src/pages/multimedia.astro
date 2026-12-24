@@ -1,14 +1,14 @@
 ---
+import { fullName } from '../data/profile';
+import PageFooter from '../components/PageFooter.astro';
 import { locale } from '../data/i18n';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
-import PixelScout from '../components/PixelScout.astro';
 import Design from '../components/Design.astro';
 import Video from '../components/Video.astro';
 import WorkCard from '../components/WorkCard.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
-import Activities from '../components/Activities.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Tools from '../components/Tools.astro';
 import Contact from '../components/Contact.astro';
@@ -16,43 +16,38 @@ import Layout from '../layouts/Layout.astro';
 const { t } = locale(Astro.url);
 ---
 
-<Layout title={`Fajar Adillah | ${t.profession}`}>
+<Layout title={`${fullName} | ${t.profession}`}>
   <a class="skip" href="#main">{t.skip}</a>
   <Navbar />
-  <PixelScout />
   <main id="main" tabindex="-1">
     <Hero />
     <About />
     <section id="karya" class="portfolio-container portfolio-section" aria-labelledby="works-title">
-      <SectionHeading index="02" id="works-title" title={t.featured} description={t.intro} />
+      <SectionHeading id="works-title" title={t.featured} description={t.intro} />
       <div class="works-layout">
         <Design />
         <Video />
         <WorkCard category="smartick" />
-        <WorkCard category="afila-company-profile" />
+        <WorkCard category="afila-company-profile" layout="closing" />
       </div>
     </section>
     <Experience />
-    <Activities />
     <Tools />
-    <Contact />
+    <Contact multimedia />
   </main>
-  <footer class="portfolio-container portfolio-divider page-footer text-label">
-    <span class="text-muted">© {new Date().getFullYear()} Fajar Adillah</span>
-    <a href="/documents/fajar-adillah-cv.pdf" download>{t.downloadCv}</a>
-    <a href="#hero">{t.backTop} <span aria-hidden="true">↑</span></a>
-  </footer>
+  <PageFooter multimedia />
 </Layout>
 
 <script>
-  const progress = document.querySelector<HTMLElement>('[data-scroll-progress]');
+  const navbar = document.getElementById('navbar');
   const links = [...document.querySelectorAll<HTMLAnchorElement>('#navbar nav a')];
   const sections = links.map(link => document.querySelector(link.hash));
   let current = -1;
   let frame = 0;
-  function updateProgress() {
+  function updateActiveLink() {
+    navbar?.toggleAttribute('data-at-top', window.scrollY <= 8);
     const range = document.documentElement.scrollHeight - window.innerHeight;
-    const threshold = Math.max((progress?.parentElement?.offsetHeight ?? 0) + 48, window.innerHeight * .33);
+    const threshold = Math.max((navbar?.offsetHeight ?? 0) + 48, window.innerHeight * .33);
     const active = window.scrollY >= range - 1 ? links.length - 1 :
       sections.findLastIndex(section => section && section.getBoundingClientRect().top < threshold);
     if (active !== current) {
@@ -60,16 +55,15 @@ const { t } = locale(Astro.url);
       links[active]?.setAttribute('aria-current', 'location');
       current = active;
     }
-    progress?.style.setProperty('--progress', String(range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0));
     frame = 0;
   }
-  function scheduleProgress() {
-    if (!frame) frame = requestAnimationFrame(updateProgress);
+  function scheduleActiveLinkUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateActiveLink);
   }
-  addEventListener('scroll', scheduleProgress, { passive: true });
-  addEventListener('resize', scheduleProgress);
-  new ResizeObserver(scheduleProgress).observe(document.body);
-  updateProgress();
+  addEventListener('scroll', scheduleActiveLinkUpdate, { passive: true });
+  addEventListener('resize', scheduleActiveLinkUpdate);
+  new ResizeObserver(scheduleActiveLinkUpdate).observe(document.body);
+  updateActiveLink();
 
   if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
@@ -79,11 +73,15 @@ const { t } = locale(Astro.url);
         observer.unobserve(target);
       }
     }, { threshold: .2 });
-    document.querySelectorAll('.section-split, .work-card, .ledger-row').forEach(el => observer.observe(el));
+    document.querySelectorAll('.section-split, .work-card').forEach(el => observer.observe(el));
   }
 </script>
 
 <style>
+  :global(body:has(#hero)) {
+    --closing-footer: clamp(3.5rem, 9svh, 5rem);
+  }
+
   .skip {
     position: fixed;
     top: 1rem;
@@ -103,32 +101,6 @@ const { t } = locale(Astro.url);
     display: grid;
     gap: clamp(3rem,5vw,5rem) clamp(1.5rem,3vw,3rem);
     margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  }
-
-  .page-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    padding-block: 0.5rem 1rem;
-  }
-
-  .page-footer a {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .page-footer a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  @media (width < 36rem) {
-    .page-footer { padding-top: 1.5rem; }
-    .page-footer > span { flex-basis: 100%; }
   }
 
   @media (min-width: 48rem) {

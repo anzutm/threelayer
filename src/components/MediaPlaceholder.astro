@@ -1,5 +1,5 @@
 ---
-import { hasCoverIndex } from '../data/works';
+import { locale } from '../data/i18n';
 import ProjectCover from './ProjectCover.astro';
 interface Props {
   ratio?: string;
@@ -8,14 +8,14 @@ interface Props {
 }
 
 const { work, ratio = work.aspectRatio, gallery = false } = Astro.props;
+const { t } = locale(Astro.url);
 const sourceRatio = work.aspectRatio.replace(/\s*\/\s*/, ':');
 ---
 
 <div class="media-placeholder font-mono text-eyebrow" data-project={work.slug} style={{ aspectRatio: ratio }}>
   <ProjectCover slug={work.slug} />
-  {!gallery && hasCoverIndex(work.slug) &&
-    <div class="key"><span>{work.index}</span> / {work.category}</div>}
-  <p class:list={{ 'gallery-caption': gallery }}><span>{work.mediaLabel} {sourceRatio}{!gallery && ", "}</span>{!gallery && work.mediaStatus.toLowerCase()}</p>
+  {gallery ? <p class="gallery-caption">{t.placeholderCover}</p> :
+    <p><span>{work.mediaLabel} {sourceRatio}, </span>{work.mediaStatus.toLowerCase()}</p>}
 </div>
 
 <style>
@@ -45,15 +45,6 @@ const sourceRatio = work.aspectRatio.replace(/\s*\/\s*/, ':');
     background: url("../assets/hero-grain.png");
     opacity:.09; z-index:1; pointer-events:none;
   }
-  .key {
-    position: absolute;
-    top: .75rem;
-    left: .75rem;
-    padding: .25rem .5rem;
-    background: var(--color-background);
-    font-size: .8125rem;
-  }
-  .key span { color: var(--color-primary); }
   p {
     position: relative; z-index:2;
     background: var(--color-background);
@@ -64,6 +55,7 @@ const sourceRatio = work.aspectRatio.replace(/\s*\/\s*/, ':');
     text-align: left;
     overflow-wrap: anywhere;
   }
+  .gallery-caption { font-size: .6875rem; padding: .25rem .5rem; }
   @container (width < 20rem) {
     p:not(.gallery-caption) span { display: none; }
     p::first-letter { text-transform: uppercase; }

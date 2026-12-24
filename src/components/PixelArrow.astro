@@ -1,0 +1,10 @@
+---
+interface Props { direction?: 'out' | 'forward' | 'down' | 'up' | 'back' }
+const { direction = 'out' } = Astro.props;
+const vertical = direction !== 'out' && direction !== 'forward';
+---
+<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+  style={`vertical-align: middle; display: inline-block; transform: rotate(${direction === 'up' ? 180 : direction === 'forward' || direction === 'back' ? 90 : 0}deg)`}>
+  {vertical ? <path d="M7 1h2v10h2V9h2V7h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2v2h2v2h2z"/> :
+    <path d="M4 2h10v10h-2V6h-2v2H8v2H6v2H4v2H2v-2h2v-2h2V8h2V6h2V4H4z"/>}
+</svg>

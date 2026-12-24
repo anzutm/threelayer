@@ -75,7 +75,3 @@ export function getMoreVideoWorks(lang: Language) {
 export function getAllWorks(lang: Language) {
   return [...Object.values(getWorks(lang)), ...getMoreVideoWorks(lang)];
 }
-
-export function hasCoverIndex(slug: string) {
-  return slug === 'contoh-video' || slug === 'contoh-code';
-}

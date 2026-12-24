@@ -1,53 +1,121 @@
 ---
-import ParticleSilk from './ParticleSilk.astro';
+import PixelArrow from './PixelArrow.astro';
+import PixelStudio from './PixelStudio.astro';
 import { locale } from '../data/i18n';
 import { contact } from '../data/profile';
 const { t } = locale(Astro.url);
 ---
 
 <section id="hero" aria-labelledby="hero-title">
-  <div class="portfolio-container">
-    <h1 id="hero-title">
-      <span class="hero-greeting">{t.heroGreeting}</span>
-      <span>{t.heroIntroduction}<span class="accent-period">.</span></span>
-    </h1>
-    <p class="hero-subtitle text-body text-description">{t.heroSubtitle}</p>
-    <div class="hero-actions">
-      <a href="#karya" class="portfolio-button portfolio-button-primary"><span class="cta-label">{t.viewWork}</span><span class="cta-arrow" aria-hidden="true">↘</span></a>
-      <a href="/documents/fajar-adillah-cv.pdf" class="portfolio-button" download><span class="cta-label">{t.downloadCv}</span><span class="cta-arrow" aria-hidden="true">↓</span></a>
-      <a href={`mailto:${contact.email}`} class="portfolio-button"><span class="cta-label">Email</span><span class="cta-arrow" aria-hidden="true">↗</span></a>
+  <div class="portfolio-container hero-inner">
+    <div class="hero-main">
+      <div class="copy">
+        <p class="profession font-mono">{t.profession}</p>
+        <h1 id="hero-title">{t.heroIntroduction}<span class="accent-period">.</span></h1>
+        <p class="hero-subtitle text-body text-description">{t.heroSubtitle}</p>
+        <div class="hero-actions">
+          <a href="#karya" class="portfolio-button portfolio-button-primary"><span class="cta-label">{t.viewWork}</span><span class="cta-arrow" aria-hidden="true"><PixelArrow direction="forward" /></span></a>
+          <a href="/documents/fajar-adillah-cv.pdf" class="portfolio-button" download><span class="cta-label">{t.downloadCv}</span><span class="cta-arrow" aria-hidden="true"><PixelArrow direction="down" /></span></a>
+          <a href={`mailto:${contact.email}`} class="portfolio-button email-link"><span class="cta-label">Email</span><span class="cta-arrow" aria-hidden="true"><PixelArrow direction="out" /></span></a>
+        </div>
+      </div>
+      <PixelStudio />
+    </div>
+    <div class="hero-base text-label">
+      <span>
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges">
+          <path fill-rule="evenodd" d="M6 1h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H6v-1H4v-2H2v-2H1V6h1V4h2V2h2zM6 2v1H4v2H3v1H2v6h1v1h1v2h2v1h6v-1h2v-2h1v-1h1V6h-1V5h-1V3h-2V2z"/>
+          <path d="M2 8h14v1H2zM7 2h1v3H7v8h1v3H7v-2H6V4h1zM10 2h1v2h1v10h-1v2h-1v-3h1V5h-1z"/>
+        </svg>
+        {t.heroLocation}
+      </span>
+      <a href="#about">{t.aboutTitle}<PixelArrow direction="down" /></a>
     </div>
   </div>
-  <ParticleSilk />
 </section>
 
 <style>
   #hero {
     overflow: clip;
-    padding-top: clamp(3.25rem, 9svh, 6rem);
   }
-
+  .hero-inner {
+    display: grid;
+    min-height: calc(100dvh - var(--navbar-size, 4.5rem));
+    grid-template-rows: 1fr auto;
+    padding-bottom: clamp(.75rem, 3svh, 2rem);
+  }
+  .hero-main {
+    display: grid;
+    align-content: center;
+    align-items: center;
+    gap: clamp(1.5rem, 4svh, 3rem);
+    padding-block: clamp(2rem, 6svh, 5rem);
+  }
+  .copy { min-width: 0; overflow-wrap: anywhere; }
+  .profession { color: var(--muted); letter-spacing: .11em; }
   h1 {
-    color: var(--color-neutral);
-    font: 500 clamp(1.75rem, 8.4vw, 6rem)/1.04 var(--font-space);
-    letter-spacing: -.055em;
+    margin: .25em 0 0 -.045em;
+    color: var(--text);
+    font: 600 var(--text-hero)/.98 var(--font-space);
+    letter-spacing: -.065em;
+    text-wrap: wrap;
   }
-
-  h1 > span { display: block; }
-  .hero-greeting { font-size: .55em; }
-
-  .accent-period { color: var(--color-primary); }
-  .hero-subtitle { margin-top: .75rem; }
+  @supports (background-clip: text) {
+    @media (forced-colors: none) {
+      h1 {
+        background: linear-gradient(155deg, #fff 15%, #fff3e9 48%, #c8a899 94%);
+        background-clip: text;
+        color: transparent;
+      }
+    }
+  }
+  .accent-period { color: var(--accent); }
+  .hero-subtitle { max-width: 45ch; margin-top: 1.5rem; }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem;
-    margin-top: 1rem;
+    gap: .75rem 1rem;
+    margin-top: 1.75rem;
   }
+  .hero-base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    min-height: 4rem;
+    border-top: 1px solid var(--portfolio-line);
+    color: var(--muted);
+  }
+  .hero-base > * { display: inline-flex; align-items: center; gap: .625rem; }
+  .hero-base a { min-height: 44px; color: var(--text); }
+  .hero-base a :global(svg), .hero-base a:is(:hover, :focus-visible) { color: var(--accent); }
 
   .portfolio-button { border-radius: 0; font-size: var(--text-label); font-weight: 500; gap: .875rem; justify-content: space-between; }
-  .portfolio-button:not(.portfolio-button-primary) { border-color: var(--color-secondary); }
-  .portfolio-button:not(.portfolio-button-primary):is(:hover, :focus-visible) { border-color: var(--color-neutral); }
+  .portfolio-button-primary {
+    padding-inline: 1.25rem;
+    font-weight: 650;
+    background: var(--text);
+    border-color: transparent;
+    color: var(--canvas);
+  }
+  .portfolio-button-primary:focus-visible { border-color: var(--canvas); }
+  @media (hover: hover) {
+    .portfolio-button-primary:hover { background: var(--accent); }
+  }
+  .portfolio-button[download] {
+    background: transparent;
+    border-color: var(--silk-2);
+  }
+  .portfolio-button[download]:is(:hover, :focus-visible) { border-color: var(--text); }
+  .email-link {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+    padding-inline: .5rem;
+    gap: .5rem;
+  }
+  .email-link:is(:hover, :focus-visible) { border-color: transparent; color: var(--text); }
   .cta-label { position: relative; }
   .cta-label::after {
     content: "";
@@ -69,20 +137,38 @@ const { t } = locale(Astro.url);
     .cta-arrow, .cta-label::after { transition: transform var(--motion-standard) var(--ease-out); }
   }
 
-  @media (width >= 52rem) {
-    #hero {
-      /* Convert viewport height into the layout space of the 80% body zoom. */
-      min-height: calc(125svh - var(--nav-height, 4.5rem) - 17rem);
-      padding-top: clamp(2rem, calc(61svh - 450px), clamp(4rem, 11svh, 10rem));
-    }
+  @media (width >= 52rem), (width >= 42rem) and (height <= 28rem) {
+    .hero-main { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   }
-
-  /* Reclaim the empty space below the ribbon on shorter desktop windows. */
-  @media (width >= 52rem) and (height < 900px) {
-    #hero :global(.particle-stage) { margin-bottom: clamp(-4rem, calc(50svh - 450px), 0px); }
+  @media (width < 52rem) {
+    h1 { font-size: clamp(2.5rem, 13vw, 4.75rem); }
+    .hero-main { padding-block: 1.75rem; gap: 1.25rem; }
+    .hero-subtitle, .hero-actions { margin-top: 1rem; }
+    .hero-base { min-height: 3rem; font-size: .75rem; }
   }
-
-  @media (width < 34.375rem) {
-    .hero-actions .portfolio-button { padding-inline: .625rem; gap: .5rem; }
+  @media (height < 44rem), (width < 52rem) and (height < 49rem) {
+    .hero-inner { padding-bottom: 0; }
+    .hero-main { padding-block: 1rem; gap: .75rem; }
+    .hero-base { display: none; }
+    .hero-subtitle, .hero-actions { margin-top: .75rem; }
+    h1 { font-size: min(var(--text-hero), 10svh); }
+  }
+  @media (width < 42rem) and (height < 38rem) {
+    .hero-main { padding-block: .5rem; }
+    .hero-main :global(.studio) { max-width: 37svh; }
+  }
+  @media (height <= 28rem) and (width >= 42rem) {
+    .hero-main { grid-template-columns: 1.2fr 1fr; }
+    .hero-main :global(.studio) { max-width: 75svh; }
+    h1 { font-size: 4.8vw; }
+    .profession { font-size: .6875rem; }
+  }
+  @media (width < 34.375rem), (52rem <= width < 58rem), (height <= 28rem) {
+    .hero-actions { gap: .5rem; }
+    .hero-actions .portfolio-button { padding-inline: .5rem; gap: .375rem; }
+  }
+  @media (width < 24rem) {
+    .hero-actions { display: grid; grid-template-columns: 1.4fr 1fr; }
+    .portfolio-button-primary { grid-column: 1 / -1; }
   }
 </style>

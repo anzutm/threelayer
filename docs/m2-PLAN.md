@@ -5,7 +5,7 @@
 - Beranda ID/EN menampilkan nama, logo, pemilih bahasa, dan dua tautan jalur. Studi A/B dengan ilustrasi graphite tersedia pada server pengembangan melalui `/m25/a/`, `/m25/b/` dan padanan EN.
 - Multimedia memiliki hero editorial dan empat karya. Code menampilkan satu proyek web dengan peran koordinasi. Detail kembali ke galeri jalur asal. Semua karya masih memakai sampul sementara.
 - Tema aktif memakai aksen ember `#FF6B35` pada latar `#080808`. Tombol utama memakai latar `#F2F2F2` dan teks gelap. [Panduan visual](../DESIGN.md) mencatat token yang berlaku.
-- Hero Multimedia memakai sapaan dua baris dalam Space Grotesk, diikuti deskripsi profesi, tiga tombol, dan animasi logo ke pita partikel. Studi beranda memakai SVG statis.
+- Hero Multimedia memakai sapaan dua baris dalam Space Grotesk, diikuti deskripsi profesi, tiga tombol, dan [pita piksel Silk Flow](m3-PLAN.md) dengan tiga celah logo. Studi beranda memakai SVG statis.
 - M2.8 mencatat pemeriksaan lokal pada 23 Desember 2026. Publikasi masih menunggu instruksi terpisah.
 
 Bagian berikut menyimpan usulan, prototipe, dan hasil pemeriksaan tiap tahap. Warna emas dan pengujian Canvas yang tercatat merujuk pada versi yang diperiksa saat itu.

@@ -1,29 +1,31 @@
 ---
 import { locale } from '../data/i18n';
 import { getWorks } from '../data/works';
-import MediaPlaceholder from './MediaPlaceholder.astro';
+import ProjectFrame from './ProjectFrame.astro';
+import PixelArrow from './PixelArrow.astro';
 const { lang, home, t } = locale(Astro.url);
 const { code } = getWorks(lang);
 ---
-
 <article id="code">
-  <a href={home + 'works/' + code.slug + '/'} data-cursor-label="View" aria-labelledby="project-title project-action">
-    <p class="font-mono text-detail text-meta">{t.webProjects}</p>
-    <h2 id="project-title">{code.title}</h2>
-    <MediaPlaceholder work={code} />
-    <p class="period font-mono text-detail text-muted">{code.year}</p>
-    <p class="text-body text-description">{code.role}</p>
-    <span id="project-action" class="portfolio-button portfolio-button-primary text-label">
-      {t.viewProject} <span aria-hidden="true">↗</span>
-    </span>
+  <a href={home + 'works/' + code.slug + '/'} aria-labelledby="project-title project-action">
+    <ProjectFrame work={code} gallery />
+    <div>
+      <p class="meta font-mono text-meta"><span>{code.index}</span> {t.webProjects}<span>{code.year}</span></p>
+      <h2 id="project-title">{code.title}</h2>
+      <p class="text-body text-description">{code.description}</p>
+      <p class="role text-label">{code.role}</p>
+      <span id="project-action" class="portfolio-button portfolio-button-primary">{t.viewProject}<PixelArrow /></span>
+    </div>
   </a>
 </article>
-
 <style>
-  article { min-width: 0; }
-  a { display: block; }
-  h2 { margin-block: .5rem 1.25rem; font: 500 var(--text-work-title)/1.1 var(--font-space); }
-  .period { margin-block: 1rem .25rem; }
-  #project-action { margin-top: 1.25rem; gap: 1.5rem; }
-  a:is(:hover, :focus-visible) #project-action { background: var(--color-neutral); }
+  article { min-width: 0; overflow-wrap: anywhere; }
+  a { display: grid; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; color: var(--text); }
+  .meta { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .meta span:first-child { color: var(--accent); }
+  .meta span:last-child { margin-left: auto; }
+  h2 { margin-block: .75rem 1rem; font: 600 var(--text-feature)/1.1 var(--font-space); letter-spacing: -.04em; }
+  .role { margin-block: 1.25rem; }
+  a:is(:hover, :focus-visible) #project-action { background: var(--accent); }
+  @media (width >= 48rem) { a { grid-template-columns: 1.55fr 1fr; } }
 </style>

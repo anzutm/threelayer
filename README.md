@@ -39,7 +39,7 @@ Astro menghasilkan berkas statis di `dist/`. Untuk Cloudflare Pages, gunakan `np
 - [`src/pages/`](src/pages/) memuat rute pilihan jalur, halaman karier, dan detail karya untuk kedua bahasa.
 - [`src/components/`](src/components/) memuat komponen yang dipakai bersama.
 - [`DESIGN.md`](DESIGN.md) mendokumentasikan token dan tata letak Noir Ember.
-- [`docs/m0-PLAN.md`](docs/m0-PLAN.md) mencatat inventaris karya dan tahapan pengembangan. [Catatan M2](docs/m2-PLAN.md) menyimpan riwayat studi visual dan pemeriksaan lokal.
+- [`docs/m0-PLAN.md`](docs/m0-PLAN.md) mencatat inventaris karya dan tahapan pengembangan. [Catatan M2](docs/m2-PLAN.md) menyimpan riwayat studi visual dan pemeriksaan lokal. [Catatan M3](docs/m3-PLAN.md) menjelaskan gelombang piksel Multimedia, interaksi dan hasil uji performa.
 
 ## Hak cipta
 
