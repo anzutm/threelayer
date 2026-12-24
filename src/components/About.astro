@@ -22,6 +22,10 @@ const profile = getProfile(lang);
 </section>
 
 <style>
+  @media (width >= 52rem) {
+    #about { padding-top: max(.75rem, calc(var(--section-space) - 2.5rem + min(0px, 50svh - 450px))); }
+  }
+
   .pull {
     grid-column: 2;
     margin-top: .55rem;
@@ -33,7 +37,7 @@ const profile = getProfile(lang);
   .about-layout { align-items: start; row-gap: 1.25rem; }
   header { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(.65rem, 2vw, 2rem); align-items: baseline; }
 
-  .about-layout .text-body { font-size: clamp(1.125rem, 1.7vw, 1.625rem); line-height: 1.52; }
+  .about-layout .text-body { font-size: clamp(1rem, 1.4vw, 1.3125rem); line-height: 1.55; }
 
   .spec { display: grid; gap: 1rem; border-block: 1px solid var(--portfolio-line); padding: 1.5rem 0; margin-top: clamp(2rem, 4vw, 4rem); }
   dt { color: var(--color-meta); }

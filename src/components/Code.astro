@@ -7,7 +7,7 @@ const { code } = getWorks(lang);
 ---
 
 <article id="code">
-  <a href={home + 'works/' + code.slug + '/'} aria-labelledby="project-title project-action">
+  <a href={home + 'works/' + code.slug + '/'} data-cursor-label="View" aria-labelledby="project-title project-action">
     <p class="font-mono text-detail text-meta">{t.webProjects}</p>
     <h2 id="project-title">{code.title}</h2>
     <MediaPlaceholder work={code} />

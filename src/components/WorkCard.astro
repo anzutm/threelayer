@@ -1,4 +1,5 @@
 ---
+import PixelField from './PixelField.astro';
 import { locale } from '../data/i18n';
 import { getWorks, getMoreVideoWorks } from '../data/works';
 import MediaPlaceholder from './MediaPlaceholder.astro';
@@ -18,12 +19,15 @@ const titleId = 'work-title-' + category;
 ---
 
 <article id={category} class="work-card" aria-labelledby={titleId}>
-  <a href={home + 'works/' + work.slug + '/'} aria-labelledby={titleId}>
+  <a href={home + 'works/' + work.slug + '/'} data-cursor-label="View" aria-labelledby={titleId}>
     <h3 id={titleId} class="text-title">
       {work.title}
       <span aria-hidden="true">↗</span>
     </h3>
-    <div class="preview"><MediaPlaceholder work={work} ratio="16 / 10" gallery /></div>
+    <div class="preview">
+      <MediaPlaceholder work={work} ratio="16 / 10" gallery />
+      <PixelField />
+    </div>
     <div>
       <p class="work-meta font-mono text-detail text-meta">
         <span class="index">{work.index}</span> / {work.category}
@@ -69,7 +73,7 @@ const titleId = 'work-title-' + category;
     }
   }
   .work-card .text-body { max-width: 55ch; }
-  .preview { grid-row:1; overflow: hidden; border: 1px solid var(--portfolio-line); }
+  .preview { position: relative; grid-row:1; overflow: hidden; border: 1px solid var(--portfolio-line); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     h3 span { transition: transform var(--motion-standard) var(--ease-out); }
 

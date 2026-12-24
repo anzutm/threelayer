@@ -10,7 +10,6 @@ const { t, home } = locale(Astro.url);
 <header id="navbar" class="portfolio-navbar">
   <div class="portfolio-container nav-layout">
     <a href={home} aria-label={t.choosePortfolio}><NavLogo /></a>
-    <span class="nav-status text-label text-meta">Indonesia</span>
 
     {!code && <nav aria-label={t.navigation} class="text-label">
       <a href="#about">{t.about}</a>
@@ -75,7 +74,7 @@ const { t, home } = locale(Astro.url);
 
   .route { gap: .35rem; }
   .route span, .route:is(:hover, :focus-visible) { color: var(--color-primary); }
-  .nav-status { margin-inline-end: auto; }
+  .nav-layout > a:first-child { margin-inline-end: auto; }
   .progress {
     content: "";
     position: absolute;
@@ -112,7 +111,7 @@ const { t, home } = locale(Astro.url);
   @media (width < 58rem) {
     .nav-layout {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) auto;
     }
 
     nav {
@@ -123,14 +122,12 @@ const { t, home } = locale(Astro.url);
     }
   }
   @media (width < 30rem) {
-    .nav-status { font: 400 .9375rem/1.3 var(--font-sans); }
     .nav-layout { column-gap: .625rem; row-gap: 0; }
     nav a { padding-inline: .125rem; font-size: 1rem; }
     nav a::after { inset-inline: .125rem; }
   }
   @media (width < 32rem) {
     .nav-layout:has(.switches .nav-contact) { display: flex; }
-    .nav-layout:has(.switches .nav-contact) .nav-status { display: none; }
     .switches { gap: .5rem; }
   }
   @media (max-height: 28rem) {

@@ -1,10 +1,10 @@
 # Panduan kerja ThreeLayer
 
-ThreeLayer adalah portofolio statis Fajar Adillah, Multimedia Designer asal Makassar. Astro membangun halaman Indonesia dan Inggris dari komponen bersama. Tailwind CSS melalui Vite dan CSS komponen mengatur tampilan Noir Ember.
+ThreeLayer adalah portofolio statis Fajar Adillah, Multimedia Designer berbasis di Indonesia. Astro membangun halaman Indonesia dan Inggris dari komponen bersama. Tailwind CSS melalui Vite dan CSS komponen mengatur tampilan Noir Ember.
 
 ## Mulai bekerja
 
-1. Baca [rencana dan tahapan](docs/m0-PLAN.md), [panduan visual](DESIGN.md), serta [revisi beranda](docs/m1-REVISI.md).
+1. Baca [rencana dan tahapan](docs/m0-PLAN.md), [panduan visual](DESIGN.md), [catatan navigasi](docs/m1-REVISI.md), serta [keputusan M2](docs/m2-PLAN.md).
 2. Tulis rencana singkat sebelum mengubah banyak file. Kerjakan satu tahap per batch lalu tunggu persetujuan sebelum tahap berikutnya.
 3. Periksa perubahan lokal dan pertahankan pekerjaan pengguna. Tanya sebelum menambah library. Jangan menjalankan `npm audit fix --force`.
 4. Untuk perubahan token, sinkronkan [tema Tailwind](src/styles/global.css) dan [DESIGN.md](DESIGN.md) dalam batch yang sama.
@@ -18,7 +18,9 @@ Gunakan Node.js ≥22.23.4 sesuai [package.json](package.json). Jalankan `npm ci
 
 | Kebutuhan | Sumber |
 | --- | --- |
-| Urutan bagian dan progres gulir | [Beranda](src/pages/index.astro) dan [versi EN](src/pages/en/index.astro) |
+| Pilihan jalur | [Beranda](src/pages/index.astro) dan [rute EN](src/pages/en/index.astro) |
+| Urutan bagian dan progres gulir | [Multimedia](src/pages/multimedia.astro) dan [rute EN](src/pages/en/multimedia.astro) |
+| Proyek web dan kontak jalur Code | [Code](src/pages/code.astro) dan [rute EN](src/pages/en/code.astro) |
 | Bahasa, label tombol, judul dan bio | [i18n.ts](src/data/i18n.ts) |
 | Pendidikan, pengalaman, aktivitas, software dan kontak | [profile.ts](src/data/profile.ts) |
 | Deskripsi, tahun, peran, rasio dan slug proyek | [works.ts](src/data/works.ts) |
@@ -29,11 +31,11 @@ Gunakan Node.js ≥22.23.4 sesuai [package.json](package.json). Jalankan `npm ci
 
 - Tampilkan nama **Fajar Adillah** tanpa nama panggilan. Gunakan data yang dikonfirmasi pemilik. Tandai informasi yang belum tersedia dengan `[ISI: ...]`. Jangan mengarang pengalaman, klien, angka atau testimoni.
 - Perbarui ID dan EN bersama. Pertahankan slug yang sudah digunakan tautan publik.
-- Hero dan footer menggunakan [CV publik](public/documents/fajar-adillah-cv.pdf) yang sama. Simpan nomor HP dan alamat lengkap hanya di CV pribadi.
+- Hero dan footer Multimedia menggunakan [CV publik](public/documents/fajar-adillah-cv.pdf) yang sama. Simpan nomor HP dan alamat lengkap hanya di CV pribadi.
 - Simpan gambar di `src/assets/works/{design,video,code}/` dan tampilkan dengan `<Image />` dari Astro. Batas cuplikan di `public/videos/` adalah 25 MB per file.
 - Beri label `fan art / personal project` pada karya berkarakter anime. Tampilkan AniBase hanya melalui tangkapan layar antarmuka.
 - Gunakan zul-redesign.vercel.app sebatas acuan susunan dan ritme. Jangan menyalin nama, teks, logo atau aset visualnya.
 
 ## Pemeriksaan frontend
 
-Periksa navigasi keyboard, ID/EN, tautan seluruh kartu, unduhan CV, rincian pekerjaan dan salin email. Uji layar sempit dan desktop, terutama offset navbar, pemenggalan judul dan preferensi pengurangan gerak. CSS dan JavaScript bawaan browser menangani interaksi saat ini. GSAP dan Lenis terdaftar sebagai dependensi dan masih menunggu evaluasi.
+Periksa navigasi keyboard, pilihan jalur, perpindahan ID/EN, tautan seluruh kartu dan tujuan kembali dari detail, unduhan CV Multimedia, rincian pekerjaan, serta salin email di kedua jalur. Uji layar sempit dan desktop, terutama offset navbar, pemenggalan judul dan preferensi pengurangan gerak. CSS dan JavaScript bawaan browser menangani interaksi saat ini. GSAP dan Lenis terdaftar sebagai dependensi dan masih menunggu evaluasi.

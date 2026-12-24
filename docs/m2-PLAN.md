@@ -1,6 +1,14 @@
 # M2 · Identitas visual ThreeLayer
 
-**M2.8 selesai diperiksa lokal. Beranda ID/EN memakai kembali halaman pilihan jalur Multimedia atau Code.** Arah visual M2.7 tetap digunakan pada halaman karier. Publikasi masih menunggu instruksi terpisah.
+## Implementasi saat ini
+
+- Beranda ID/EN menampilkan nama, logo, pemilih bahasa, dan dua tautan jalur. Studi A/B dengan ilustrasi graphite tersedia pada server pengembangan melalui `/m25/a/`, `/m25/b/` dan padanan EN.
+- Multimedia memiliki hero editorial dan empat karya. Code menampilkan satu proyek web dengan peran koordinasi. Detail kembali ke galeri jalur asal. Semua karya masih memakai sampul sementara.
+- Tema aktif memakai aksen ember `#FF6B35` pada latar `#080808`. Tombol utama memakai latar `#F2F2F2` dan teks gelap. [Panduan visual](../DESIGN.md) mencatat token yang berlaku.
+- Hero Multimedia memakai sapaan dua baris dalam Space Grotesk, diikuti deskripsi profesi, tiga tombol, dan animasi logo ke pita partikel. Studi beranda memakai SVG statis.
+- M2.8 mencatat pemeriksaan lokal pada 23 Desember 2026. Publikasi masih menunggu instruksi terpisah.
+
+Bagian berikut menyimpan usulan, prototipe, dan hasil pemeriksaan tiap tahap. Warna emas dan pengujian Canvas yang tercatat merujuk pada versi yang diperiksa saat itu.
 
 ## Tujuan
 
@@ -112,7 +120,7 @@ Tahap pertama setelah persetujuan hanya menghasilkan rancangan diam beranda pada
 
 ### M2.6 · Prototipe lokal beranda terpilih
 
-Opsi A interaktif tersedia di `/` dan `/en/` pada server lokal. Studi statis tetap tersedia di `/m25/a/` dan `/m25/b/` saat pengembangan. Proyeksi SVG menggunakan titik yang sama untuk permukaan, garis konstruksi, dan penanda. Pilihan merespons kursor dan fokus keyboard. Satu ketukan langsung membuka jalur tujuan.
+Pada tahap M2.6, opsi A interaktif sempat memakai rute `/` dan `/en/` di server lokal. Studi statis A/B tersedia melalui rute pengembangan. Proyeksi SVG menggunakan titik yang sama untuk permukaan, garis konstruksi, dan penanda. Pilihan merespons kursor dan fokus keyboard. Satu ketukan langsung membuka jalur tujuan.
 
 | Keadaan | Respons yang diusulkan |
 | --- | --- |

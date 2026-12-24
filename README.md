@@ -1,6 +1,6 @@
 # ThreeLayer
 
-Portofolio Fajar Adillah, Multimedia Designer berbasis di Indonesia. Situs statis ini menampilkan karya desain visual, motion graphics, produksi video, dan web dalam bahasa Indonesia dan Inggris. ThreeLayer menggunakan Astro, Tailwind CSS, dan tema Noir Ember.
+Portofolio Fajar Adillah, Multimedia Designer berbasis di Indonesia. Situs statis ini menampilkan karya desain visual, motion graphics, produksi video, dan web dalam bahasa Indonesia dan Inggris. ThreeLayer menggunakan Astro, Tailwind CSS v4 melalui Vite, dan tema Noir Ember.
 
 ## Menjalankan secara lokal
 
@@ -11,7 +11,18 @@ npm ci
 npm run dev
 ```
 
-Buka [localhost:4321](http://localhost:4321). Beranda Indonesia berada di `/`, sedangkan versi Inggris berada di `/en/`.
+Buka [localhost:4321](http://localhost:4321). Beranda Indonesia (`/`) dan Inggris (`/en/`) menyediakan pilihan jalur Multimedia Designer dan Code.
+
+## Rute
+
+| Halaman | Indonesia | English |
+| --- | --- | --- |
+| Pilihan jalur | `/` | `/en/` |
+| Multimedia Designer | `/multimedia/` | `/en/multimedia/` |
+| Code | `/code/` | `/en/code/` |
+| Detail karya | `/works/{slug}/` | `/en/works/{slug}/` |
+
+Astro membangun 16 halaman statis, termasuk lima detail karya per bahasa. Studi beranda A/B di `/m25/a/`, `/m25/b/` dan padanan Inggris tersedia saat menjalankan server pengembangan.
 
 ## Build dan preview
 
@@ -25,10 +36,10 @@ Astro menghasilkan berkas statis di `dist/`. Untuk Cloudflare Pages, gunakan `np
 ## Struktur proyek
 
 - [`src/data/`](src/data/) memuat terjemahan, profil, dan data karya.
-- [`src/pages/`](src/pages/) memuat rute beranda dan detail karya untuk kedua bahasa.
+- [`src/pages/`](src/pages/) memuat rute pilihan jalur, halaman karier, dan detail karya untuk kedua bahasa.
 - [`src/components/`](src/components/) memuat komponen yang dipakai bersama.
 - [`DESIGN.md`](DESIGN.md) mendokumentasikan token dan tata letak Noir Ember.
-- [`docs/m0-PLAN.md`](docs/m0-PLAN.md) mencatat inventaris karya dan tahapan pengembangan.
+- [`docs/m0-PLAN.md`](docs/m0-PLAN.md) mencatat inventaris karya dan tahapan pengembangan. [Catatan M2](docs/m2-PLAN.md) menyimpan riwayat studi visual dan pemeriksaan lokal.
 
 ## Hak cipta
 
