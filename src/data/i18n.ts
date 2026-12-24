@@ -1,13 +1,15 @@
 import { fullName } from './profile';
 
 const id = {
+  watchOnYoutube: 'Tonton di YouTube',
+  portraitAlt: 'Potret Fajar Adillah Darwis dengan jejak cahaya yang berputar.',
+  aboutPortraitAlt: 'Fajar Adillah Darwis mengenakan kaus hitam di dataran luas berlatar pegunungan.',
   focus: 'Fokus',
   copyEmail: 'Salin email', copiedEmail: 'Email disalin', copyFailed: 'Gagal menyalin. Gunakan tautan email.',
   aboutIntro: 'Saya desainer multimedia berbasis di Indonesia.', aboutFocus: ['Video', 'Motion graphics', 'Desain visual'], motionTools: 'Video & motion', designTools: 'Desain visual & antarmuka',
   experienceIntro: 'Pekerjaan di agensi, kegiatan organisasi, dan penghargaan selama kuliah di PNUP.',
   toolsIntro: 'Perangkat yang saya gunakan untuk penyuntingan video, motion graphics, dan desain visual.',
   contactLead: 'Untuk membahas proyek dan kolaborasi, hubungi saya lewat email atau LinkedIn.',
-  spinScout: 'Putar robot piksel',
   portfolio: 'Portofolio', skip: 'Lewati navigasi',
   homeMultimedia: 'Desain visual, motion graphics, dan video',
   homeCode: 'Pengembangan web dan kontribusi proyek',
@@ -30,13 +32,15 @@ const id = {
 };
 
 const en: typeof id = {
+  watchOnYoutube: 'Watch on YouTube',
+  portraitAlt: 'Portrait of Fajar Adillah Darwis surrounded by swirling light trails.',
+  aboutPortraitAlt: 'Fajar Adillah Darwis in a black shirt on an open plain with mountains in the background.',
   focus: 'Focus',
   copyEmail: 'Copy email', copiedEmail: 'Email copied', copyFailed: 'Could not copy. Use the email link.',
   aboutIntro: 'I’m a multimedia designer based in Indonesia.', aboutFocus: ['Video', 'Motion graphics', 'Visual design'], motionTools: 'Video & motion', designTools: 'Visual & interface design',
   experienceIntro: 'Agency work, student leadership, and an award during my studies at PNUP.',
   toolsIntro: 'The software I use for video editing, motion graphics, and visual design.',
   contactLead: 'For project inquiries and collaborations, reach me by email or LinkedIn.',
-  spinScout: 'Spin the pixel robot',
   portfolio: 'Portfolio', skip: 'Skip navigation',
   homeMultimedia: 'Visual design, motion graphics, and video',
   homeCode: 'Web development and project contributions',

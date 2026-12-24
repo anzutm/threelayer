@@ -1,8 +1,4 @@
----
-interface Props { ember?: boolean }
-const { ember = false } = Astro.props;
----
-<div class="particle-stage" data-particle-stage data-ember={ember || undefined} aria-hidden="true">
+<div class="particle-stage" data-particle-stage aria-hidden="true">
   <canvas></canvas>
 </div>
 
@@ -14,14 +10,9 @@ const { ember = false } = Astro.props;
     mask-image: linear-gradient(transparent, black 13%, black 80%, transparent);
   }
 
-  /* Shorten the canvas itself so its pixels never extend behind About. */
+  /* Keep the homepage wave compact on short screens. */
   @media (width >= 52rem) and (height < 900px) {
     .particle-stage { --trim: clamp(0px, 450px - 50svh, 4rem); }
-  }
-
-  .particle-stage[data-ember] { background-image: url('/silk/ember-desktop.svg'); }
-  @media (width < 600px) {
-    .particle-stage[data-ember] { background-image: url('/silk/ember-mobile.svg'); }
   }
 
   canvas {

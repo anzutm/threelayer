@@ -1,0 +1,12 @@
+<!-- Opt in only on Multimedia and its project pages. Other routes keep native navigation. -->
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    .work-card a:is(:hover, :focus) .frame-reveal,
+    .visual .project-frame { view-transition-name: var(--cover-name); }
+    ::view-transition-group(*) {
+      animation-duration: .36s;
+      animation-timing-function: cubic-bezier(.22, .68, .28, 1);
+    }
+  }
+</style>

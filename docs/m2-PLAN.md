@@ -3,14 +3,16 @@
 ## Implementasi saat ini
 
 - Beranda ID/EN menampilkan nama, logo, pemilih bahasa, dan dua tautan jalur. Studi A/B dengan ilustrasi graphite tersedia pada server pengembangan melalui `/m25/a/`, `/m25/b/` dan padanan EN.
-- Multimedia memiliki hero editorial dan empat karya. Code menampilkan satu proyek web dengan peran koordinasi. Detail kembali ke galeri jalur asal. Semua karya masih memakai sampul sementara.
-- Tema aktif memakai aksen ember `#FF5A1F` pada latar `#070708`. Tombol utama memakai latar `#F3F3F5` dan teks gelap. [Panduan visual](../DESIGN.md) mencatat token yang berlaku.
-- Hero Multimedia memakai nama lengkap dalam Space Grotesk, deskripsi profesi, tiga tindakan, dan meja kerja piksel. [Silk Flow](m3-PLAN.md) tampil di beranda serta Kontak Multimedia. Studi beranda memakai SVG statis.
+- Multimedia memiliki hero editorial dan empat karya. Code menampilkan satu proyek web dengan peran koordinasi. Detail kembali ke galeri jalur asal. Galeri Multimedia memadukan poster pendamping Afila, frame Legaltag dan dua sampul video YouTube. HIMATIK masih memakai sampul sementara.
+- Tema dasar beranda, Code dan detail memakai aksen ember `#FF5A1F` pada latar `#070708`. Tombol utama memakai latar `#F3F3F5` dan teks gelap. [Panduan visual](../DESIGN.md) mencatat kedua palet. Multimedia memakai latar `#100F0D`, teks `#FAF3E6`, aksen `#FF723C` dan kisi 12 kolom.
+- Hero Multimedia memakai nama lengkap dalam Neue Montreal, deskripsi profesi, tiga tindakan, dan potret asli. [Silk Flow](m3-PLAN.md) tampil di beranda. Kontak kedua jalur memakai [ember.svg](../src/assets/ember.svg). Studi beranda memakai SVG statis.
 - M2.8 mencatat pemeriksaan lokal pada 23 Desember 2026. Publikasi masih menunggu instruksi terpisah.
 
 Bagian berikut adalah arsip usulan, prototipe, dan pengujian M2. Susunan, ukuran, dan warna yang tercatat di bagian arsip merujuk pada versi yang diuji saat itu.
 
-## Tujuan
+## Arsip M2
+
+### Tujuan
 
 Fajar menyukai grafis GRYPHLINK dan *Arknights: Endfield*. Terapkan selera itu pada cara pengunjung memilih jalur karier, mengenali tindakan utama, dan melihat karya. Orang yang menerima tautan langsung ke salah satu jalur tetap perlu mengenali Fajar, bidangnya, dan cara menghubunginya.
 
@@ -158,4 +160,6 @@ Tinjau dua hero dan dua contoh tersebut sebelum menerapkan pola galeri ke karya 
 - Pengaturan simulasi `prefers-reduced-motion` tidak tersedia di browser pemeriksaan, sehingga keadaan itu dan berhentinya animasi saat keluar layar ditinjau pada implementasi, bukan diuji langsung di browser. Uji sentuhan memakai target tautan pada viewport sempit, bukan perangkat fisik.
 - M2.4 tercatat di dokumen ini, tetapi tidak memiliki checkpoint kode atau tangkapan layar tersimpan. Karena itu pemeriksaan membandingkan hasil dengan kriteria M2.4, bukan perbandingan screenshot berdampingan.
 
-**Keputusan:** pemeriksaan M2.8 tidak mengubah token warna. Setelahnya, Fajar menegaskan beranda utama tetap berupa halaman pilihan jalur Multimedia atau Code. Halaman Multimedia dan Code M2.7 tetap dipertahankan. Aset sampul proyek masih berstatus sementara. Publikasi menunggu instruksi terpisah.
+**Keputusan pada tahap M2.8**
+
+Pemeriksaan M2.8 tidak mengubah token warna. Setelahnya, Fajar menegaskan beranda utama tetap berupa halaman pilihan jalur Multimedia atau Code. Halaman Multimedia dan Code M2.7 tetap dipertahankan. Aset sampul proyek masih berstatus sementara. Publikasi menunggu instruksi terpisah.

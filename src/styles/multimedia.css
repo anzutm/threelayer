@@ -1,0 +1,198 @@
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('../assets/fonts/neue-montreal/NeueMontreal-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('../assets/fonts/neue-montreal/NeueMontreal-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* One grid and type scale for the Multimedia route, including its dialog. */
+.multimedia-page {
+  --canvas: #100f0d;
+  --text: #faf3e6;
+  --muted: #c1b5a9;
+  --accent: #ff723c;
+  --color-primary: var(--accent);
+  --color-meta: var(--muted);
+  --color-description: var(--muted);
+  --color-muted: var(--muted);
+  --color-neutral: var(--text);
+  --portfolio-line: #493d34;
+  --display: 'Neue Montreal', var(--font-sans);
+  --inset: clamp(1.25rem, 4vw, 5rem);
+  --gap: clamp(.65rem, 1.6vw, 2rem);
+  --columns: repeat(12, minmax(0, 1fr));
+  --measure: 112rem;
+  --breath: clamp(4.5rem, 10vw, 12rem);
+  --copy-size: clamp(1.0625rem, 1.32vw, 1.3125rem);
+  --label-size: clamp(.8125rem, 1.04vw, .9375rem);
+  --mast: clamp(4rem, 6vw, 6rem);
+  --nav-height: var(--mast);
+  --closing-footer: 4.75rem;
+  --headline: clamp(2.375rem, 6.75vw, 7.5rem);
+  background: var(--canvas);
+  color: var(--text);
+  font: 400 var(--copy-size)/1.38 var(--display);
+  overflow-wrap: anywhere;
+}
+.multimedia-page .sheet {
+  width: min(100%, var(--measure));
+  margin-inline: auto;
+  padding-inline: var(--inset);
+}
+.multimedia-page .columns {
+  display: grid;
+  grid-template-columns: var(--columns);
+  column-gap: var(--gap);
+}
+.multimedia-page :is(.folio, .portfolio-meta, .font-mono) {
+  font: 600 var(--label-size)/1.35 var(--font-space);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+.multimedia-page .text-body {
+  font: inherit;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.multimedia-page .chapter { padding-block: 0 var(--breath); counter-increment: chapter; }
+.multimedia-page #about { padding-top: calc(.65 * var(--breath)); }
+.multimedia-page .chapter[data-current-chapter], .multimedia-page #contact[data-current-chapter] {
+  --section-ink: var(--accent);
+}
+.multimedia-page a:focus-visible,
+.multimedia-page button:focus-visible,
+.multimedia-page summary:focus-visible { outline-color: var(--accent); }
+.multimedia-page .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .8em;
+  min-height: 2.75rem;
+  width: fit-content;
+  font-weight: 500;
+}
+.multimedia-page .text-link svg { width: 1em; height: 1em; }
+.multimedia-page .text-link:is(:hover, :focus-visible) { color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .multimedia-page :is(.text-link, .folio, h3) { transition: color var(--motion-standard); }
+  @supports (animation-timeline: view()) {
+    .multimedia-page :where(.chapter header, .frame-reveal, .contact-layout) {
+      /* Keep the view timeline separate from the animation shorthand in production. */
+      animation-name: editorial-rise;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    .multimedia-page .frame-reveal {
+      animation-name: editorial-crop;
+      animation-range: entry 0% entry 72%;
+    }
+  }
+}
+@keyframes editorial-rise {
+  from { opacity: .7; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes editorial-crop {
+  from { clip-path: inset(0 5% 26% 0); }
+  to { clip-path: inset(0); }
+}
+
+/* The closing block and footer use the same actions as the Code route. */
+.multimedia-page #contact.multimedia {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  scroll-margin-top: 0;
+  padding-top: 1rem;
+  min-height: calc(100dvh - var(--mast) - var(--closing-footer));
+}
+@media (height < 44rem), (width < 42rem) and (height < 49rem) {
+  .multimedia-page #contact.multimedia { padding-top: .5rem; }
+}
+.multimedia-page #contact .contact-layout,
+.multimedia-page footer.multimedia {
+  max-width: var(--measure);
+  padding-inline: var(--inset);
+}
+.multimedia-page #contact .contact-layout {
+  align-content: center;
+  grid-template-columns: var(--columns);
+  gap: clamp(1.75rem, min(5vw, 6svh), 6rem) var(--gap);
+  padding-block: clamp(2rem, min(4vw, 5svh), 5rem) 0;
+}
+.multimedia-page #contact .contact-layout::before {
+  inset-inline: var(--inset);
+  color: var(--section-ink, var(--muted));
+  font: 600 .875rem/1 var(--font-space);
+  background: linear-gradient(var(--portfolio-line) 0 0) right center / calc(100% - 3rem) 1px no-repeat;
+}
+.multimedia-page #contact-title {
+  grid-column: 1 / -1;
+  font: 500 min(11.6vw, 12.75rem)/.89 var(--display);
+  letter-spacing: -.035em;
+  word-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-left: calc((100% + var(--gap)) / 4);
+  text-indent: calc((100% + var(--gap)) / -3);
+}
+.multimedia-page #contact-title::first-line { color: var(--text); }
+.multimedia-page #contact .channels {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: .5rem;
+  align-items: center;
+}
+.multimedia-page #contact .channels p { font-size: var(--copy-size); }
+.multimedia-page #contact .channels > p { grid-column: 1 / 4; }
+.multimedia-page #contact .email {
+  grid-column: 4 / 10;
+  margin: 0;
+  font: 400 clamp(1.125rem, 3vw, 3.375rem)/1.2 var(--display);
+  text-decoration-thickness: 1px;
+}
+.multimedia-page #contact .actions {
+  grid-column: 10 / -1;
+  gap: 0 var(--gap);
+  justify-content: end;
+}
+.multimedia-page #contact .portfolio-button {
+  border: 0;
+  padding: 0;
+  gap: .55rem;
+  font: 500 1rem/1 var(--display);
+}
+.multimedia-page #contact .portfolio-button:is(:hover, :focus-visible) { color: var(--accent); }
+.multimedia-page #contact .copy-status { position: absolute; top: 100%; text-align: right; }
+.multimedia-page #contact .closing-wave {
+  max-height: clamp(7rem, 26svh, 26rem);
+  align-self: end;
+  background-size: 100% min(53.333vw, 145%);
+  background-position: center 85%;
+  mask-image: linear-gradient(transparent, black 22% 85%, transparent);
+}
+.multimedia-page footer.multimedia {
+  background-size: calc(100% - 2 * var(--inset)) 1px;
+  font: 500 .9375rem/1.25 var(--display);
+}
+@media (width < 64rem) {
+  .multimedia-page #contact .channels > p,
+  .multimedia-page #contact .email,
+  .multimedia-page #contact .actions { grid-column: 4 / -1; }
+  .multimedia-page #contact .actions { justify-content: start; gap: 1.5rem; }
+  .multimedia-page #contact .copy-status { text-align: left; }
+}
+@media (width < 40rem) {
+  .multimedia-page #contact .channels > p,
+  .multimedia-page #contact .email,
+  .multimedia-page #contact .actions { grid-column: 1 / -1; }
+  .multimedia-page #contact .email { font-size: 5.6vw; }
+}

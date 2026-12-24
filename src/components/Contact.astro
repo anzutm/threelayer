@@ -1,6 +1,4 @@
 ---
-import ParticleSilk from './ParticleSilk.astro';
-import PixelScout from './PixelScout.astro';
 import PixelArrow from './PixelArrow.astro';
 import { locale } from '../data/i18n';
 import { contact } from '../data/profile';
@@ -28,10 +26,7 @@ const { t } = locale(Astro.url);
       </div>
     </div>
   </div>
-  <div class="closing-wave">
-    {multimedia && <ParticleSilk ember />}
-    <PixelScout />
-  </div>
+  <div class="closing-wave" aria-hidden="true"></div>
 </section>
 
 <script>
@@ -69,7 +64,6 @@ const { t } = locale(Astro.url);
     overflow-wrap: anywhere;
   }
   h2 { font: 600 clamp(1.875rem, 9vw, 4rem)/1.02 var(--font-space); letter-spacing: -.055em; }
-  .email :global(svg) { color: var(--accent); }
   .channels { min-width: 0; }
   .email {
     display: flex;
@@ -84,62 +78,23 @@ const { t } = locale(Astro.url);
     text-decoration-color: var(--silk-2);
     text-underline-offset: .25em;
   }
-  .email :global(svg) { flex: none; width: .8em; }
+  .email :global(svg) { color: var(--accent); flex: none; width: .8em; }
   .actions { display: flex; flex-wrap: wrap; gap: .625rem; position: relative; }
   .actions .portfolio-button { background: transparent; border-color: var(--silk-1); }
   .actions .portfolio-button:is(:hover, :focus-visible) { border-color: var(--accent); }
   .actions button { cursor: pointer; }
   .actions button[hidden] { display: none; }
   .copy-status { flex-basis: 100%; color: var(--color-meta); min-height: 1.5em; }
-  .closing-wave { position: relative; margin-top: 1.25rem; height: clamp(8rem, 16vw, 14rem); overflow: clip; }
-  :where(section:not(.multimedia)) .closing-wave::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url('/silk/desktop.svg') center / 100% 100% no-repeat;
-    opacity: .65;
-    mask-image: linear-gradient(transparent, black 28% 65%, transparent);
-  }
-  #contact.multimedia {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    min-height: calc(100dvh - var(--nav-height, 4.5rem) - var(--closing-footer));
-    padding-top: 1rem;
-    scroll-margin-top: 0;
-  }
-  .multimedia .contact-layout { align-content: center; padding-bottom: 1rem; }
-  .multimedia .closing-wave {
-    margin: 0;
-    height: clamp(7rem, min(33svh, 23vw + 5rem), 24rem);
-  }
-  .closing-wave :global(.particle-stage) {
-    height: 100%;
-    mask-image: linear-gradient(transparent, black 20% 80%, transparent),
-      linear-gradient(to right, transparent, black 17% 83%, transparent);
-    mask-composite: intersect;
-  }
-  @media (width >= 56rem) {
-    .multimedia h2 { font-size: clamp(3rem, 5.6vw, 5rem); }
-  }
-  @media (height < 44rem), (width < 42rem) and (height < 49rem) {
-    #contact.multimedia { padding-top: .5rem; }
-    .multimedia .contact-layout { gap: 1rem; padding-block: 2rem 0; }
-    .multimedia .email { margin-block: .375rem; }
-    .multimedia .closing-wave { height: clamp(5rem, 22svh, 9rem); }
-    .multimedia h2 { font-size: clamp(2rem, 8svh, 3rem); }
-  }
-  @media (width < 42rem) and (height < 49rem) {
-    .multimedia h2 { font-size: clamp(1.875rem, 9.5vw, 2.75rem); }
-    .multimedia .contact-layout { gap: .75rem; }
-    .multimedia .closing-wave { height: 17svh; }
-  }
-  @media (42rem <= width < 56rem) and (height < 58rem), (width >= 56rem) and (height <= 28rem) {
-    .multimedia h2 { font-size: clamp(2rem, 5vw, 3rem); }
-    .multimedia .contact-layout { grid-template-columns: 1fr 1.2fr; }
-    .multimedia .email { font-size: 1rem; }
+  .closing-wave {
+    /* Match the 1200 × 640 artwork until the available screen height limits it. */
+    aspect-ratio: 1200 / 640;
+    width: 100%;
+    max-height: clamp(14rem, 44svh, 32rem);
+    background: url('../assets/ember.svg') center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    pointer-events: none;
   }
   @media (width < 38rem) {
-    .closing-wave::before { background-image: url('/silk/mobile.svg'); }
     .actions .portfolio-button { padding-inline: .75rem; gap: .5rem; }
   }
   @media (width >= 56rem) {

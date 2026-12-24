@@ -1,9 +1,12 @@
 ---
+import { getWorks } from '../data/works';
 import { fullName } from '../data/profile';
 import PageFooter from '../components/PageFooter.astro';
 import { locale } from '../data/i18n';
-import Navbar from '../components/Navbar.astro';
+import MultimediaNav from '../components/MultimediaNav.astro';
+import '../styles/multimedia.css';
 import Hero from '../components/Hero.astro';
+import WorkTransition from '../components/WorkTransition.astro';
 import WorkCard from '../components/WorkCard.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
@@ -11,36 +14,36 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Tools from '../components/Tools.astro';
 import Contact from '../components/Contact.astro';
 import Layout from '../layouts/Layout.astro';
-const { t } = locale(Astro.url);
+
+const { lang, t } = locale(Astro.url);
+const { multimedia } = getWorks(lang);
 ---
 
 <Layout title={`${fullName} | ${t.profession}`}>
-  <Navbar />
-  <main id="main" tabindex="-1">
-    <Hero />
-    <About />
-    <section id="karya" class="portfolio-container portfolio-section" aria-labelledby="works-title">
-      <SectionHeading id="works-title" title={t.featured} description={t.intro} />
-      <div class="works-layout">
-        <WorkCard category="design" layout="lead" />
-        <WorkCard category="video" />
-        <WorkCard category="smartick" />
-        <WorkCard category="afila-company-profile" layout="closing" />
-      </div>
-    </section>
-    <Experience />
-    <Tools />
-    <Contact multimedia />
-  </main>
-  <PageFooter multimedia />
+  <WorkTransition />
+  <div class="multimedia-page">
+    <MultimediaNav />
+    <main id="main" tabindex="-1">
+      <Hero />
+      <About />
+      <section id="karya" class="sheet chapter" aria-labelledby="works-title">
+        <SectionHeading id="works-title" title={t.featured} description={t.intro} />
+        <div class="works-layout columns">
+          {multimedia.map(work => <WorkCard work={work} />)}
+        </div>
+      </section>
+      <Experience />
+      <Tools />
+      <Contact multimedia />
+    </main>
+    <PageFooter multimedia />
+  </div>
 </Layout>
 
 <script>
   const navbar = document.getElementById('navbar');
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('#navbar nav a')];
-  const sections = links.map(link => document.querySelector(link.hash));
-  const chapters = [...document.querySelectorAll('main > section:is(#about, #karya, #pengalaman, #tools, #contact)')];
-  let currentChapter: Element | undefined;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#directory nav a[href^="#"]')];
+  const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
   let current = -1;
   let frame = 0;
   function updateActiveLink() {
@@ -48,18 +51,13 @@ const { t } = locale(Astro.url);
     const range = document.documentElement.scrollHeight - window.innerHeight;
     const threshold = Math.max((navbar?.offsetHeight ?? 0) + 48, window.innerHeight * .33);
     const active = window.scrollY >= range - 1 ? links.length - 1 :
-      sections.findLastIndex(section => section && section.getBoundingClientRect().top < threshold);
+      chapters.findLastIndex(section => section !== null && section.getBoundingClientRect().top < threshold);
     if (active !== current) {
+      chapters[current]?.removeAttribute('data-current-chapter');
+      chapters[active]?.setAttribute('data-current-chapter', '');
       links[current]?.removeAttribute('aria-current');
       links[active]?.setAttribute('aria-current', 'location');
       current = active;
-    }
-    const chapter = window.scrollY >= range - 1 ? chapters.at(-1) :
-      chapters.findLast(section => section.getBoundingClientRect().top < threshold);
-    if (chapter !== currentChapter) {
-      currentChapter?.removeAttribute('data-current-chapter');
-      chapter?.setAttribute('data-current-chapter', '');
-      currentChapter = chapter;
     }
     frame = 0;
   }
@@ -73,19 +71,8 @@ const { t } = locale(Astro.url);
 </script>
 
 <style>
-  :global(body:has(#hero)) {
-    --closing-footer: clamp(3.5rem, 9svh, 5rem);
+  :global(html:has(.multimedia-page)) {
+    scroll-padding-top: clamp(4rem, 6vw, 6rem);
   }
-
-  .works-layout {
-    display: grid;
-    gap: clamp(3rem,5vw,5rem) clamp(1.5rem,3vw,3rem);
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  }
-
-  @media (min-width: 48rem) {
-    .works-layout {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
+  .works-layout { align-items: start; row-gap: calc(.7 * var(--breath)); }
 </style>

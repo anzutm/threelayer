@@ -8,9 +8,9 @@ interface Props {
 }
 const { id, period, title, subtitle, location } = Astro.props;
 ---
-<article id={id}>
+<article id={id} class="columns">
   <p class="period portfolio-meta">{period}</p>
-  <div>
+  <div class="position">
     <h3>{title}</h3>
     {subtitle && <p class="subtitle">{subtitle}</p>}
     {location && <p class="location text-meta text-label">{location}</p>}
@@ -20,40 +20,29 @@ const { id, period, title, subtitle, location } = Astro.props;
 
 <style>
   article {
-    overflow-wrap: anywhere;
-    position: relative;
-    padding: 0 0 3.5rem 2rem;
-    display: grid;
-    gap: .875rem;
+    padding-block: clamp(1.5rem, 3vw, 3.5rem);
+    border-top: 1px solid var(--portfolio-line);
+    align-items: baseline;
   }
   article:last-child { padding-bottom: 0; }
-  article[id] { scroll-margin-top: 1.5rem; }
-  article::before {
-    content: "";
-    position: absolute;
-    top: .5rem;
-    bottom: -.5rem;
-    left: 4px;
-    width: 4px;
-    background: repeating-linear-gradient(var(--silk-1) 0 4px, transparent 4px 10px);
+  .period { grid-column: 1 / 4; padding-left: 2.25rem; }
+  .position { grid-column: 4 / 8; }
+  h3 {
+    font: 500 clamp(1.5rem, 2.55vw, 3rem)/1.05 var(--display);
+    letter-spacing: -.04em;
+    text-wrap: pretty;
   }
-  article:last-child::before { display: none; }
-  article::after {
-    content: "";
-    position: absolute;
-    top: .375rem;
-    left: 0;
-    width: 12px;
-    height: 12px;
-    background: var(--accent);
-    box-shadow: 0 0 0 5px var(--canvas);
+  .subtitle { margin-top: .7rem; line-height: 1.25; }
+  .location { font-size: .9375rem; margin-top: .35rem; }
+  .notes { grid-column: 9 / -1; color: var(--muted); }
+  .subtitle, .notes { font-size: var(--copy-size); }
+  @media (width < 52rem) {
+    article { row-gap: 1rem; }
+    .period { grid-column: 1 / -1; }
+    .position { grid-column: 2 / 7; }
+    .notes { grid-column: 7 / -1; }
   }
-  .period { line-height: 1.5rem; }
-  h3 { font-size: clamp(1.25rem, 1.9vw, 1.625rem); letter-spacing: -.035em; }
-  .subtitle { margin-top: .5rem; font-size: var(--text-label); }
-  .location { margin-top: .25rem; }
-  .notes { min-width: 0; color: var(--muted); }
-  @media (min-width: 56rem) {
-    article { grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1.25rem, 2.3vw, 2rem); padding-bottom: 3.5rem; }
+  @media (width < 38rem) {
+    .position, .notes { grid-column: 2 / -1; }
   }
 </style>

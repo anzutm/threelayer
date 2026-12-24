@@ -9,13 +9,10 @@ export function mountParticleSilk(stage: HTMLElement) {
 
   const context = drawingContext;
   const colors = getComputedStyle(stage);
-  const closing = stage.hasAttribute('data-ember');
-  const appearance = silkAppearance(closing);
-  const palette = appearance.map(({ color }) => colors.getPropertyValue(color).trim());
+  const palette = silkAppearance.map(({ color }) => colors.getPropertyValue(color).trim());
   let grid: ReturnType<typeof createSilkGrid>;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(any-hover: hover) and (any-pointer: fine)');
-  const scout = stage.parentElement?.querySelector<HTMLElement>('.scout');
   let burst: { x: number; y: number; start: number } | undefined;
   const pointer = { clientX: 0, clientY: 0, active: false, strength: 0 };
   let width = 0;
@@ -62,7 +59,7 @@ export function mountParticleSilk(stage: HTMLElement) {
       const x = i % columns * cell;
       const y = Math.floor(i / columns) * cell;
       const fade = scroll ? clamp(1 - scroll * (1 + y / height)) : 1;
-      const base = tone < 0 ? 0 : appearance[tone].opacity * clamp(density[i]);
+      const base = tone < 0 ? 0 : silkAppearance[tone].opacity * clamp(density[i]);
       const opacity = fade * mix(base, 1, energy);
       const inset = tone < 0 ? (cell - 1) * (1 - energy) / 2 : 0;
       const size = cell - 1 - 2 * inset;
@@ -91,18 +88,12 @@ export function mountParticleSilk(stage: HTMLElement) {
       const delta = Math.min(interval / 1000, .045);
       previousFrame = now;
       const bounds = canvas.getBoundingClientRect();
-      const scroll = closing ? 0 : clamp(-bounds.top / (bounds.height * .85));
+      const scroll = clamp(-bounds.top / (bounds.height * .85));
       const pointerX = (pointer.clientX - bounds.left) * width / bounds.width;
       const pointerY = (pointer.clientY - bounds.top) * height / bounds.height;
       const inside = pointer.active && pointerX >= 0 && pointerX <= width
         && pointerY >= 0 && pointerY <= height;
       pointer.strength = mix(pointer.strength, Number(inside), Math.min(1, delta * (inside ? 18 : 9)));
-      const robot = scout?.getBoundingClientRect();
-      if (robot && robot.width && robot.bottom > bounds.top && robot.top < bounds.bottom
-        && robot.right > bounds.left && robot.left < bounds.right) {
-        paint((robot.left + robot.width / 2 - bounds.left) * width / bounds.width,
-          (robot.top + robot.height / 2 - bounds.top) * height / bounds.height, 6, .85);
-      }
       draw(elapsed, scroll, pointerX, pointerY, delta);
       if (!stage.hasAttribute('data-ready')) stage.dataset.ready = '';
       elapsed += delta;
@@ -136,7 +127,7 @@ export function mountParticleSilk(stage: HTMLElement) {
     width = nextWidth;
     height = nextHeight;
     pixelRatio = ratio;
-    grid = createSilkGrid(width, height, closing);
+    grid = createSilkGrid(width, height);
     stage.removeAttribute('data-ready');
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);

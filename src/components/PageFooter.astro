@@ -1,5 +1,5 @@
 ---
-import { fullName } from '../data/profile';
+import { fullName, publicCv } from '../data/profile';
 import { locale } from '../data/i18n';
 import PixelArrow from './PixelArrow.astro';
 import NavLogo from './NavLogo.astro';
@@ -12,7 +12,7 @@ const { t, home } = locale(Astro.url);
     <a href={home} aria-label={t.choosePortfolio}><NavLogo /></a>
     <span class="text-muted">© {new Date().getFullYear()} {fullName}</span>
   </>}
-  {multimedia && <a href="/documents/fajar-adillah-cv.pdf" download>{t.downloadCv}<PixelArrow direction="down" /></a>}
+  {multimedia && <a href={publicCv} download>{t.downloadCv}<PixelArrow direction="down" /></a>}
   <a href={multimedia ? '#hero' : '#karya'}>{t.backTop}<PixelArrow direction="up" /></a>
 </footer>
 <style>

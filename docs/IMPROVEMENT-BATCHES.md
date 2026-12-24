@@ -1,10 +1,14 @@
 # Batch penyempurnaan ThreeLayer
 
-**Status** — B0–B6 selesai secara lokal. [Baseline B0](baseline/B0.md) tersedia.
+**Status** — B0–B6 tersimpan di commit `66ae9b2`. Catatan dan tangkapan layar berikut mendokumentasikan versi sebelum penyempurnaan fotografi. [Baseline B0](baseline/B0.md) tersedia.
 
-Cakupan meliputi beranda, Multimedia, Code, dan detail karya dalam bahasa Indonesia dan Inggris. Landasan kerja berasal dari [audit terakhir](../.unslop-anything/visits/audit-threelayer.md), [panduan visual](../DESIGN.md), dan [panduan kerja](../AGENTS.md).
+Cakupan meliputi beranda, Multimedia, Code, dan detail karya dalam bahasa Indonesia dan Inggris. Landasan kerja berasal dari [audit awal](../.unslop-anything/visits/audit-threelayer.md), [panduan visual](../DESIGN.md), dan [panduan kerja](../AGENTS.md).
 
-## Arah
+## Kondisi setelah B6
+
+Multimedia memakai grid Swiss Editorial, menu layar penuh, potret Hero, potret Fajar dan empat sampul lokal. Nama software menjadi elemen utama pada kisi perangkat kerja. Daftar karya, kelompok software serta URL CV berasal dari [data proyek](../src/data/). [Panduan visual](../DESIGN.md) dan [daftar pemeriksaan](m1-REVISI.md#pemeriksaan-versi-aktif) menjadi acuan perubahan baru.
+
+## Arah awal B0–B6
 
 Pertahankan identitas Noir Ember, skala konten yang ringkas, aksen piksel, rute publik, dan isi yang telah dikonfirmasi. Prioritaskan galeri karena sampul sementara masih menyembunyikan karakter karya Fajar. Pertahankan divider aktif dan robot linimasa. Konten mengikuti gulir bawaan, dengan posisi dan opasitas stabil.
 
@@ -84,5 +88,3 @@ Desktop beranda relatif sama. Sampel kontak desktop lebih cepat dan sampel konta
 - Enter membuka kedua karya percontohan dan kembali ke galeri asal. Rincian Experience, salin email pada empat kombinasi jalur dan bahasa, serta kasus salin gagal dan klik berulang diuji ulang. Area sentuh bahasa 44 × 44 px dan indikator fokus diuji di layar 320 px. Footer Multimedia tetap masuk layar pada delapan viewport yang diuji.
 - Pengurangan gerak dapat diaktifkan saat halaman terbuka. Canvas berganti ke SVG, animasi meja berhenti, dan robot linimasa menjadi statis. Cadangan SVG beranda juga tampil saat JavaScript dinonaktifkan.
 - README, panduan visual, catatan batch, dan rujukan M3 disinkronkan. Tautan Markdown lokal diperiksa. Zoom 200% disimulasikan dengan viewport efektif, sedangkan zoom antarmuka browser, perangkat fisik, pembaca layar, dan status tautan eksternal belum diuji. Build diuji di Chromium lokal. Publikasi dan commit belum dilakukan.
-
-Foto profil lokal ada di `public/photos/fajar-adillah-darwis.jpg`. Komponen About belum merujuk berkas ini.

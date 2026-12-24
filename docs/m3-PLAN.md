@@ -2,13 +2,17 @@
 
 ## Implementasi saat ini
 
-- Beranda utama ID dan EN menampilkan gelombang di bawah pilihan jalur. Kontak Multimedia memakai pita bara yang lebih ramping, dengan ujung memudar dan robot interaktif. Kontak Code memakai SVG gelombang asli sebagai latar dekoratif.
-- [ParticleSilk](../src/components/ParticleSilk.astro) memilih palet sesuai lokasi. [Grid](../src/components/silkGrid.ts) dipakai bersama oleh [renderer canvas](../src/components/particleSilk.ts) dan [rute SVG](../src/pages/silk/%5Bsize%5D.svg.ts). Build menghasilkan varian desktop dan ponsel untuk palet dasar dan bara.
-- Kursor menghangatkan piksel di bidang gelombang dan klik memicu riak. Gerak gelombang kontak berjalan dengan waktu sendiri. Di beranda, gulir juga mengurai bentuk gelombang. [PixelField](../src/components/PixelField.astro) terpasang di bingkai galeri dan memberi umpan balik pada hover serta fokus.
+- Beranda utama ID dan EN menampilkan gelombang di bawah pilihan jalur. Kontak Multimedia dan Code memakai [ember.svg](../src/assets/ember.svg) sebagai latar statis pada [Contact](../src/components/Contact.astro). Robot dekoratif tetap tersedia pada linimasa dan perangkat kerja.
+- [ParticleSilk](../src/components/ParticleSilk.astro) menampilkan gelombang di beranda. [Grid](../src/components/silkGrid.ts) dipakai bersama oleh [renderer canvas](../src/components/particleSilk.ts) dan [rute SVG](../src/pages/silk/%5Bsize%5D.svg.ts). Build menghasilkan varian desktop dan ponsel untuk beranda di `/silk/desktop.svg` dan `/silk/mobile.svg`.
+- Kursor menghangatkan piksel di bidang gelombang dan klik memicu riak. Di beranda, gulir juga mengurai bentuk gelombang. [PixelField](../src/components/PixelField.astro) terpasang di bingkai galeri dan memberi umpan balik pada hover serta fokus.
 - Renderer menargetkan 60 fps mulai lebar 600 px dan 30 fps di bawahnya. Batas rasio piksel masing-masing 1,75 dan 1,25. Canvas berhenti saat keluar layar, tab tersembunyi, atau pengurangan gerak aktif. SVG tetap tersedia untuk pengurangan gerak dan JavaScript nonaktif.
-- Hero Multimedia menampilkan meja kerja piksel. Konten Multimedia mengikuti gulir bawaan tanpa paralaks. Divider menandai bagian aktif dan robot dekoratif mengikuti linimasa saat gerak diizinkan.
+- Hero Multimedia menampilkan potret asli dengan animasi masuk bertahap. Konten Multimedia mengikuti gulir bawaan tanpa paralaks. Divider menandai bagian aktif dan robot dekoratif mengikuti linimasa saat gerak diizinkan.
 
-Pengukuran sesudah penyempurnaan terbaru dicatat di [hasil B5](IMPROVEMENT-BATCHES.md#hasil-b5--gerak-dan-performa).
+## Gerak editorial Multimedia
+
+[Hero](../src/components/Hero.astro) mengatur animasi masuk foto dan teks. [CSS Multimedia](../src/styles/multimedia.css) mengatur kemunculan judul dan gambar mengikuti posisi di layar. [Transisi proyek](../src/components/WorkTransition.astro) berlaku untuk galeri Multimedia dan detailnya. Seluruh navigasi tetap memakai tautan HTML. Lihat [panduan visual](../DESIGN.md) untuk durasi dan perilaku pengurangan gerak.
+
+[Hasil B5](IMPROVEMENT-BATCHES.md#hasil-b5--gerak-dan-performa) mencatat pengukuran sebelum perubahan Hero ke fotografi. Angka tersebut hanya mencerminkan versi yang diuji.
 
 ## Hasil historis M3.4
 

@@ -4,8 +4,9 @@ import { locale } from '../../data/i18n';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
 import PixelArrow from '../../components/PixelArrow.astro';
 import NavLogo from '../../components/NavLogo.astro';
-import { getAllWorks, getWorks } from '../../data/works';
+import { getAllWorks } from '../../data/works';
 import Layout from '../../layouts/Layout.astro';
+import WorkTransition from '../../components/WorkTransition.astro';
 import ProjectFrame from '../../components/ProjectFrame.astro';
 
 export function getStaticPaths() {
@@ -13,12 +14,14 @@ export function getStaticPaths() {
 }
 
 const { lang, t, home } = locale(Astro.url);
-const work = getAllWorks(lang).find(item => item.slug === Astro.params.slug)!;
-const portfolio = work.slug === getWorks(lang).code.slug ? 'code' : 'multimedia';
+const work = getAllWorks(lang).find(item => item.slug === Astro.params.slug);
+if (!work) throw new Error(`Unknown project: ${Astro.params.slug}`);
+const portfolio = work.category === 'Code' ? 'code' : 'multimedia';
 const gallery = home + portfolio + '/#karya';
 ---
 
 <Layout title={`${work.title} | ${fullName}`}>
+  {portfolio === 'multimedia' && <WorkTransition />}
   <header>
     <div class="portfolio-container detail-bar">
       <a href={home} aria-label={t.choosePortfolio}><NavLogo /></a>
@@ -29,14 +32,20 @@ const gallery = home + portfolio + '/#karya';
   <main id="main" tabindex="-1" class="portfolio-container">
     <p class="portfolio-meta"><span>{work.index}</span> / {work.category}</p>
     <h1 class="font-space text-headline">{work.title}<span>.</span></h1>
-    <div class="detail-layout">
-      <div class="visual"><ProjectFrame work={work} /></div>
+    <div class:list={['detail-layout', { 'portrait-layout': 'caption' in work }]}>
+      <div class="visual" style={portfolio === 'multimedia' ? `--cover-name: cover-${work.slug}` : undefined}>
+        <ProjectFrame work={work} />
+      </div>
       <div class="notes">
         <section aria-labelledby="contribution">
           <h2 id="contribution" class="portfolio-meta">{t.contribution}</h2>
           <p class="text-body">{work.description}</p>
         </section>
         <dl>
+          {portfolio === 'multimedia' && <div>
+            <dt class="portfolio-meta">{work.mediaLabel}</dt>
+            <dd>{work.aspectRatio.replace(/\s*\/\s*/, ':')}</dd>
+          </div>}
           <div>
             <dt class="portfolio-meta">{t.year}</dt>
             <dd class="font-mono">{work.year}</dd>
@@ -93,6 +102,7 @@ const gallery = home + portfolio + '/#karya';
   h2::before { content: ""; width: .5rem; height: .5rem; background: var(--accent); }
   @media (min-width: 48rem) {
     .detail-layout { grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); }
+    .portrait-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
     .notes { position: sticky; top: 1.5rem; }
   }
 </style>

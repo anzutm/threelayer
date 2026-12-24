@@ -14,7 +14,7 @@ const timeline = [
 ].sort((a, b) => b.end.localeCompare(a.end));
 ---
 
-<section id="pengalaman" class="portfolio-container portfolio-section" aria-labelledby="experience-title">
+<section id="pengalaman" class="sheet chapter" aria-labelledby="experience-title">
   <SectionHeading id="experience-title" title={t.experience} description={t.experienceIntro} />
   <div class="timeline">
     <div class="guide" aria-hidden="true"><span><ScoutMark /></span></div>
@@ -33,17 +33,20 @@ const timeline = [
 </section>
 
 <style>
-  .timeline { position: relative; margin-top: clamp(2rem, 4vw, 4rem); }
-  .guide { position: absolute; inset: 0 auto 0 -9px; z-index: 1; width: 30px; pointer-events: none; }
-  .guide span { display: block; background: var(--canvas); }
+  .timeline { position: relative; margin-top: clamp(1.5rem, 3vw, 3rem); }
+  .guide { position: absolute; inset: 1.5rem auto 0 -4px; z-index: 1; width: 30px; pointer-events: none; }
+  .guide span { display: block; width: 24px; }
   @media (prefers-reduced-motion: no-preference) {
-    .guide span { position: sticky; top: max(32svh, var(--nav-height, 0px)); }
+    .guide span { position: sticky; top: max(32svh, var(--mast)); }
   }
   summary { color: var(--text); cursor: pointer; min-height: var(--spacing-control); display: flex; align-items: center; gap: .875rem; list-style: none; }
   summary::-webkit-details-marker { display:none; }
   summary::before { order: 1; content: "+"; font-size: 1.5rem; line-height: 1; color: var(--color-primary); }
-  summary { justify-content: space-between; font-weight: 500; font-size: var(--text-label); border-top: 1px solid var(--portfolio-line); }
+  summary { justify-content: space-between; font-weight: 500; font-size: 1rem; border-top: 1px solid var(--portfolio-line); }
   details[open] summary::before { content: "−"; }
   summary:is(:hover, :focus-visible) { color: var(--color-primary); }
   li + li { margin-top: .5rem; }
+  @media (width < 52rem) {
+    .guide { inset-block-start: 1.25rem; }
+  }
 </style>

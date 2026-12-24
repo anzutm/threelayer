@@ -1,3 +1,8 @@
+import afila from '../assets/works/video/afila-company-profile.jpg';
+import smartick from '../assets/works/video/smartick.jpg';
+import maritime from '../assets/works/design/Snapinst.app_456387700_18040311634998815_545609381838470830_n_1080.jpg';
+import legaltag from '../assets/works/video/legaltag-frame.jpg';
+import legaltagVideo from '../assets/works/video/Legaltag Horizontal 1.5x.mp4?url';
 import type { Language } from './i18n';
 
 const content = {
@@ -13,7 +18,10 @@ const content = {
     motion: 'Motion graphics dan produksi video explainer',
     production: 'Pengambilan gambar dan pascaproduksi',
     visualization: 'Visualisasi produk 3D',
-    frame: 'Frame video', visual: 'Pratinjau desain', screen: 'Tangkapan layar',
+    designAlt: 'Desain Hari Maritim Nasional untuk Afila dengan ilustrasi kapal layar.',
+    designCaption: 'Karya terkait · Media sosial Afila',
+    motionAlt: 'Rangkaian tampilan aplikasi Legaltag dalam video pengenalan fitur.',
+    frame: 'Video', visual: 'Format desain', screen: 'Tangkapan layar',
   },
   en: {
     design: 'Web & App Visual Assets',
@@ -27,51 +35,64 @@ const content = {
     motion: 'Motion graphics and explainer production',
     production: 'Filming and post-production',
     visualization: '3D product visualization',
-    frame: 'Video frame', visual: 'Design preview', screen: 'Screenshot',
+    designAlt: 'Afila’s National Maritime Day design featuring a sailing ship.',
+    designCaption: 'Related work · Afila social media',
+    motionAlt: 'Legaltag app screens from the feature explainer.',
+    frame: 'Video', visual: 'Design format', screen: 'Screenshot',
   },
 };
 
 export function getWorks(lang: Language) {
   const t = content[lang];
-  return {
-    design: {
+  const media = { aspectRatio: '16 / 9', mediaLabel: t.frame };
+
+  // Gallery order also determines the order of the Multimedia detail routes.
+  const multimedia = [
+    {
+      id: 'design',
       slug: 'contoh-design', index: '01', category: lang === 'id' ? 'Desain' : 'Design',
       title: t.design, description: t.designDescription,
       aspectRatio: '2 / 3', mediaLabel: t.visual,
+      cover: maritime, alt: t.designAlt, caption: t.designCaption,
       year: '2024–2025', role: 'Multimedia Designer Intern', tools: 'Figma, Adobe Photoshop',
     },
-    video: {
+    {
+      id: 'video', ...media,
       slug: 'contoh-video', index: '02', category: 'Video',
       title: 'Legaltag App Motion', description: t.motionDescription,
-      aspectRatio: '16 / 9', mediaLabel: t.frame,
+      cover: legaltag, alt: t.motionAlt, video: legaltagVideo,
       year: '2025', role: t.motion,
     },
-    code: {
-      slug: 'contoh-code', index: '01', category: 'Code',
-      title: t.website, description: t.websiteDescription,
-      aspectRatio: '16 / 10', mediaLabel: t.screen,
-      year: '2024–2025', role: t.coordinator,
-    },
-  };
-}
-
-export function getMoreVideoWorks(lang: Language) {
-  const t = content[lang];
-  const media = { aspectRatio: '16 / 9', mediaLabel: t.frame };
-  return [
     {
-      ...media, slug: 'afila-company-profile', index: '04', category: 'Video',
-      title: 'Afila Media Karya Company Profile',
-      description: t.companyDescription, year: '2024', role: t.production,
-    },
-    {
-      ...media, slug: 'smartick', index: '03', category: 'Video',
+      id: 'smartick', ...media,
+      slug: 'smartick', index: '03', category: 'Video',
       title: 'Smartick',
+      cover: smartick, youtubeId: 'gIXTi7bg1xs', alt: '',
       description: t.smartickDescription, year: '2023', role: t.visualization,
     },
-  ];
+    {
+      id: 'afila-company-profile', ...media,
+      slug: 'afila-company-profile', index: '04', category: 'Video',
+      title: 'Afila Media Karya Company Profile',
+      cover: afila, youtubeId: 'NBtu-0s3R_s', alt: '',
+      description: t.companyDescription, year: '2024', role: t.production,
+    },
+  ] as const;
+
+  const code = {
+    slug: 'contoh-code', index: '01', category: 'Code',
+    title: t.website, description: t.websiteDescription,
+    aspectRatio: '16 / 10', mediaLabel: t.screen,
+    year: '2024–2025', role: t.coordinator,
+  } as const;
+
+  return { multimedia, code };
 }
 
 export function getAllWorks(lang: Language) {
-  return [...Object.values(getWorks(lang)), ...getMoreVideoWorks(lang)];
+  const { multimedia, code } = getWorks(lang);
+  return [...multimedia, code];
 }
+
+export type MultimediaWork = ReturnType<typeof getWorks>['multimedia'][number];
+export type Work = ReturnType<typeof getAllWorks>[number];

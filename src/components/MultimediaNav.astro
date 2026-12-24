@@ -1,0 +1,127 @@
+---
+import LanguageSwitch from './LanguageSwitch.astro';
+import NavLogo from './NavLogo.astro';
+import { locale } from '../data/i18n';
+
+const { lang, t, home } = locale(Astro.url);
+const sections = [
+  ['about', t.aboutTitle], ['karya', t.featured], ['pengalaman', t.experience],
+  ['tools', t.software], ['contact', t.contact],
+];
+---
+<header id="navbar" data-at-top>
+  <div class="sheet bar">
+    <a class="brand" href={home} aria-label={t.choosePortfolio}><NavLogo /></a>
+    <LanguageSwitch inline />
+    <button class="toggle folio" aria-haspopup="dialog" aria-controls="directory" aria-expanded="false">
+      Menu <span aria-hidden="true"></span>
+    </button>
+  </div>
+  <dialog id="directory" aria-label={t.navigation}>
+    <div class="sheet">
+      <div class="bar">
+        <a class="brand" href={home} aria-label={t.choosePortfolio}><NavLogo /></a>
+        <LanguageSwitch inline />
+        <form method="dialog">
+          <button class="toggle folio" autofocus>{lang === 'id' ? 'Tutup' : 'Close'} <span aria-hidden="true"></span></button>
+        </form>
+      </div>
+      <nav aria-label={t.navigation}>
+        {sections.map(([id, label], i) => (
+          <a href={'#'+id}><span class="folio" aria-hidden="true">0{i+1}</span>{label}</a>
+        ))}
+      </nav>
+      <a class="text-link" href={home+'code/'}>Code ↗</a>
+    </div>
+  </dialog>
+  <noscript>
+    <style is:inline>#navbar .toggle {display:none} #navbar {position:absolute}</style>
+    <nav class="sheet fallback">{sections.map(([id,label]) => <a href={'#'+id}>{label}</a>)}<a href={home+'code/'}>Code ↗</a></nav>
+  </noscript>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#directory')!;
+  const trigger = document.querySelector<HTMLButtonElement>('[aria-controls="directory"]')!;
+  trigger.addEventListener('click', () => {
+    menu.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+  });
+  menu.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => menu.close()));
+</script>
+<style>
+  #navbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    color: var(--text);
+    background: var(--canvas);
+  }
+  #navbar[data-at-top] { background: transparent; }
+  .bar { display: flex; align-items: center; height: var(--mast); gap: clamp(.5rem, 4vw, 5rem); }
+  .brand { display: flex; align-items: center; margin-right: auto; width: 44px; height: 44px; }
+  .brand :global(.nav-logo) { width: 2rem; }
+  .bar :global(.languages) { border: 0; padding: 0; font-family: var(--font-space); }
+  .bar :global(.languages a) { color: var(--text); }
+  .bar :global(.languages a), .bar .toggle { font-size: clamp(.875rem, 1.1vw, 1rem); }
+  .bar :global(a[aria-current]) { text-decoration-color: var(--accent); }
+  .bar .toggle { cursor: pointer; display: flex; align-items: center; gap: 1rem; min-height: 44px; }
+  .toggle span { display: grid; gap: 6px; width: 1.875rem; }
+  .toggle span::before, .toggle span::after { content: ''; height: 1px; background: currentColor; }
+  form span::before { transform: translateY(3.5px) rotate(45deg); }
+  form span::after { transform: translateY(-3.5px) rotate(-45deg); }
+  .toggle:is(:hover,:focus-visible), nav a:is(:hover,:focus-visible,[aria-current]) { color: var(--accent); }
+  :global(html:has(#directory[open])) { overflow: hidden; }
+  dialog {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    background: var(--canvas);
+    color: var(--text);
+    border: 0;
+    padding: 0;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: transparent; }
+  dialog .sheet { display: grid; min-height: 100%; grid-template-rows: auto 1fr auto; padding-bottom: 2rem; }
+  dialog nav { align-self: center; padding-block: 2rem; }
+  dialog nav a {
+    display: flex;
+    gap: 3vw;
+    align-items: baseline;
+    font-size: min(8.5vw, 11svh, 9rem);
+    letter-spacing: -.035em;
+    word-spacing: .04em;
+    line-height: 1;
+    border-top: 1px solid var(--portfolio-line);
+    text-transform: uppercase;
+    padding-block: .07em;
+    min-height: 44px;
+  }
+  nav .folio { flex-basis: 14%; color: var(--muted); }
+  dialog .text-link { justify-self: end; }
+  .fallback { display: flex; flex-wrap: wrap; gap: 1rem; background: var(--canvas); }
+  @media (width < 48rem) {
+    nav .folio { flex-basis: 6%; }
+    dialog nav a { font-size: min(9.2vw, 8svh); padding-block: .3em; }
+  }
+  @media (height < 40rem) {
+    dialog .sheet { padding-bottom: .25rem; }
+    dialog nav { padding-block: .5rem; }
+    dialog nav a { font-size: min(8vw, 10svh); padding-block: .08em; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #navbar, nav a { transition: color var(--motion-standard), background-color var(--motion-standard); }
+    dialog {
+      transition: opacity 240ms var(--ease-out), transform 280ms var(--ease-out),
+        display 280ms allow-discrete, overlay 280ms allow-discrete;
+    }
+    dialog:not([open]) { opacity: 0; transform: translateY(-2rem); }
+    @starting-style {
+      dialog[open] { opacity: 0; transform: translateY(-2rem); }
+    }
+  }
+</style>

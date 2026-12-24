@@ -1,27 +1,64 @@
 ---
+import { Image, getImage } from 'astro:assets';
+import type { Work } from '../data/works';
 import { locale } from '../data/i18n';
 import MediaPlaceholder from './MediaPlaceholder.astro';
 import PixelField from './PixelField.astro';
 
 interface Props {
-  work: { slug: string; aspectRatio: string; mediaLabel: string };
+  work: Work;
   gallery?: boolean;
 }
 const { work, gallery = false } = Astro.props;
 const { t } = locale(Astro.url);
+const poster = !gallery && 'video' in work
+  ? await getImage({ src: work.cover, width: 1200, format: 'webp' })
+  : undefined;
 ---
 
-<figure class="project-frame">
-  <div class:list={['preview', { interactive: gallery }]}>
-    <MediaPlaceholder slug={work.slug} />
-    {gallery && <PixelField />}
-  </div>
-  <figcaption class="portfolio-meta">
-    <span>{t.placeholderCover}</span>
-    {!gallery && <span>{work.mediaLabel} · {work.aspectRatio.replace(/\s*\/\s*/, ':')}</span>}
-  </figcaption>
-</figure>
+{!gallery && 'youtubeId' in work ? (
+  <figure class="project-frame">
+    <iframe src={'https://www.youtube-nocookie.com/embed/' + work.youtubeId}
+      title={work.title} allow="encrypted-media; picture-in-picture; fullscreen"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <figcaption>
+      <a href={'https://youtu.be/' + work.youtubeId} target="_blank" rel="noopener noreferrer">
+        {t.watchOnYoutube} ↗
+      </a>
+    </figcaption>
+  </figure>
+) : 'cover' in work ? (
+  <figure class="project-frame">
+    <div class="preview original">
+      {poster && 'video' in work ? (
+        <video src={work.video} controls playsinline preload="none" poster={poster.src}
+          width={work.cover.width} height={work.cover.height} aria-label={work.title}></video>
+      ) : (
+        <Image src={work.cover} alt={work.alt}
+          widths={[400, 720, 1080, 1440].filter(width => width <= work.cover.width)}
+          sizes={gallery && 'caption' in work
+            ? '(min-width: 81rem) 420px, (min-width: 48rem) 34vw, 90vw'
+            : '(min-width: 81rem) 744px, (min-width: 48rem) 58vw, 90vw'} />
+      )}
+      {gallery && <PixelField />}
+    </div>
+    {'caption' in work && <figcaption class="portfolio-meta">{work.caption}</figcaption>}
+  </figure>
+) : work.category === 'Code' && (
+  <figure class="project-frame placeholder">
+    <div class:list={['preview', { interactive: gallery }]}>
+      <MediaPlaceholder slug={work.slug} />
+      {gallery && <PixelField />}
+    </div>
+    <figcaption class="portfolio-meta">
+      <span>{t.placeholderCover}</span>
+      {!gallery && <span>{work.mediaLabel} · {work.aspectRatio.replace(/\s*\/\s*/, ':')}</span>}
+    </figcaption>
+  </figure>
+)}
 <style>
+  iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  figcaption a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
   .project-frame { min-width: 0; }
   figcaption {
     display: flex;
@@ -31,13 +68,20 @@ const { t } = locale(Astro.url);
     margin-top: .625rem;
   }
   .preview { position: relative; isolation: isolate; }
-  .interactive::before, .preview::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .original { overflow: hidden; }
+  .original img, video { width: 100%; height: auto; }
+  .original :global(canvas) { opacity: .35; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .original img { transition: transform .65s var(--ease-out); }
+    :global(a:is(:hover, :focus-visible)) .original img { transform: scale(1.018); }
+  }
+  .interactive::before, .placeholder .preview::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
   .interactive::before {
     z-index: 1;
     background: repeating-conic-gradient(var(--canvas) 0 25%, transparent 0 50%) 0 0 / 8px 8px;
     opacity: .22;
   }
-  .preview::after {
+  .placeholder .preview::after {
     z-index: 2;
     background: linear-gradient(currentColor 0 0) top left / 20px 4px,
       linear-gradient(currentColor 0 0) top left / 4px 20px,

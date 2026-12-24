@@ -2,9 +2,14 @@ import type { Language } from './i18n';
 
 export const fullName = 'Fajar Adillah Darwis';
 
-export const portfolioTools = [
-  'Adobe Premiere Pro', 'Adobe After Effects', 'Adobe Photoshop', 'Figma', 'CapCut',
-] as const;
+export const publicCv = '/documents/fajar-adillah-cv.pdf';
+
+export const portfolioTools = {
+  motion: ['Adobe Premiere Pro', 'Adobe After Effects', 'CapCut'],
+  design: ['Adobe Photoshop', 'Figma'],
+} as const;
+
+export type Tool = typeof portfolioTools[keyof typeof portfolioTools][number];
 
 export const contact = {
   email: 'fajaradillahdarwis@gmail.com',

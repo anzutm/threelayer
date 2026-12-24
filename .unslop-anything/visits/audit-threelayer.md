@@ -2,7 +2,11 @@
 
 Audit mencakup beranda, kedua jalur karier, lima detail karya, versi ID/EN, empat SVG gelombang, dan dokumen proyek. Pemeriksaan visual dilakukan di Chromium lokal menggunakan preview produksi.
 
-## Temuan dan perbaikan
+## Status setelah audit
+
+Catatan di bawah mendokumentasikan pemeriksaan awal sebelum B0. Versi sekarang memakai potret Hero, potret Fajar, empat sampul Multimedia dan transisi ke detail. Sampul HIMATIK masih sementara. Lihat [inventaris](../../docs/m0-PLAN.md) dan [panduan visual](../../DESIGN.md).
+
+## Temuan dan perbaikan awal
 
 | Temuan | Perbaikan |
 | --- | --- |
@@ -22,6 +26,6 @@ Detektor melaporkan 11 kandidat. Gradasi nama, kilau robot, hover lokal, label m
 - Clipboard menampilkan pesan berhasil pada Multimedia dan Code dalam ID dan EN. Rincian Experience terbuka. Monitor menuju Karya lewat klik, keyboard, dan sentuhan emulasi. Divider Multimedia menandai lima bagian.
 - Tangkapan layar diperiksa pada empat templat produksi. Pemeriksaan DOM dijalankan dengan pengurangan gerak aktif. Tautan relatif pada Markdown proyek diperiksa.
 
-## Batas audit dan tindak lanjut
+## Batas pemeriksaan saat audit awal
 
 Performa belum diprofilkan ulang. Perangkat fisik, pembaca layar, browser selain Chromium, pembesaran browser 200%, dan status tautan eksternal belum diuji. Aset karya masih memakai sampul sementara. Foto Tentang dan media asli menunggu bahan yang disetujui pemilik. Paket skill lokal dan dokumentasi vendor berada di luar dokumentasi produk.
