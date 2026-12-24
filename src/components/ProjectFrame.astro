@@ -1,16 +1,35 @@
 ---
-import type { ComponentProps } from 'astro/types';
+import { locale } from '../data/i18n';
 import MediaPlaceholder from './MediaPlaceholder.astro';
 import PixelField from './PixelField.astro';
 
-type Props = Pick<ComponentProps<typeof MediaPlaceholder>, 'work' | 'gallery'>;
+interface Props {
+  work: { slug: string; aspectRatio: string; mediaLabel: string };
+  gallery?: boolean;
+}
 const { work, gallery = false } = Astro.props;
+const { t } = locale(Astro.url);
 ---
-<div class:list={['preview', { interactive: gallery }]}>
-  <MediaPlaceholder work={work} ratio={gallery ? '16 / 10' : work.aspectRatio} gallery={gallery} />
-  {gallery && <PixelField />}
-</div>
+
+<figure class="project-frame">
+  <div class:list={['preview', { interactive: gallery }]}>
+    <MediaPlaceholder slug={work.slug} />
+    {gallery && <PixelField />}
+  </div>
+  <figcaption class="portfolio-meta">
+    <span>{t.placeholderCover}</span>
+    {!gallery && <span>{work.mediaLabel} · {work.aspectRatio.replace(/\s*\/\s*/, ':')}</span>}
+  </figcaption>
+</figure>
 <style>
+  .project-frame { min-width: 0; }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    margin-top: .625rem;
+  }
   .preview { position: relative; isolation: isolate; }
   .interactive::before, .preview::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
   .interactive::before {

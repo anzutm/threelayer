@@ -4,7 +4,7 @@ const { slug } = Astro.props;
 const metal = `metal-${slug}`;
 const series = (length: number) => Array.from({length}, (_, i) => i);
 ---
-<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" fill="none">
   <defs>
     <linearGradient id={metal} x1="0%" y1="0%" x2="100%" y2="35%">
       <stop stop-color="var(--color-secondary)" />
@@ -21,7 +21,7 @@ const series = (length: number) => Array.from({length}, (_, i) => i);
     </radialGradient>
   </defs>
   {slug === 'contoh-design' ? (
-    <g transform="translate(300 200) rotate(-30) scale(1.06) translate(-300 -200)">
+    <g transform="translate(300 200) rotate(-30) scale(.88) translate(-300 -200)">
       {series(7).map(i => (
         <g transform={`translate(0 ${i*35-105})`}>
           <path d="M185 130H340L415 200H260Z" fill={`url(#${metal})`} stroke="var(--color-background)" stroke-width="1" />

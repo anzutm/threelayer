@@ -10,22 +10,23 @@ const { code } = getWorks(lang);
   <a href={home + 'works/' + code.slug + '/'} aria-labelledby="project-title project-action">
     <ProjectFrame work={code} gallery />
     <div>
-      <p class="meta font-mono text-meta"><span>{code.index}</span> {t.webProjects}<span>{code.year}</span></p>
+      <p class="meta portfolio-meta"><span>{code.index}</span> {t.webProjects}<span>{code.year}</span></p>
       <h2 id="project-title">{code.title}</h2>
       <p class="text-body text-description">{code.description}</p>
-      <p class="role text-label">{code.role}</p>
+      <p class="role text-label"><span class="portfolio-meta">{t.role}</span>{code.role}</p>
       <span id="project-action" class="portfolio-button portfolio-button-primary">{t.viewProject}<PixelArrow /></span>
     </div>
   </a>
 </article>
 <style>
   article { min-width: 0; overflow-wrap: anywhere; }
-  a { display: grid; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; color: var(--text); }
+  a { display: grid; gap: var(--portfolio-column-gap); align-items: center; color: var(--text); }
   .meta { display: flex; gap: .75rem; flex-wrap: wrap; }
   .meta span:first-child { color: var(--accent); }
   .meta span:last-child { margin-left: auto; }
   h2 { margin-block: .75rem 1rem; font: 600 var(--text-feature)/1.1 var(--font-space); letter-spacing: -.04em; }
   .role { margin-block: 1.25rem; }
+  .role .portfolio-meta { display: block; margin-bottom: .25rem; }
   a:is(:hover, :focus-visible) #project-action { background: var(--accent); }
   @media (width >= 48rem) { a { grid-template-columns: 1.55fr 1fr; } }
 </style>

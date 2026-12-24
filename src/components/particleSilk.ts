@@ -20,6 +20,7 @@ export function mountParticleSilk(stage: HTMLElement) {
   const pointer = { clientX: 0, clientY: 0, active: false, strength: 0 };
   let width = 0;
   let height = 0;
+  let pixelRatio = 0;
   let visible = false;
   let elapsed = 0;
   let previousFrame = 0;
@@ -50,7 +51,7 @@ export function mountParticleSilk(stage: HTMLElement) {
     const decay = Math.exp(-delta / .32);
     if (burst && time - burst.start > 1) burst = undefined;
     grid.project(time, { scroll, pointerX, pointerY, strength: pointer.strength, burst });
-    let lastColor = -1;
+    let lastColor: string | undefined;
     let lastOpacity = 1;
     for (let i = 0; i < heat.length; i++) {
       heat[i] = heat[i] > .001 ? heat[i] * decay : 0;
@@ -60,18 +61,18 @@ export function mountParticleSilk(stage: HTMLElement) {
       if (tone < 0 && energy < .04) continue;
       const x = i % columns * cell;
       const y = Math.floor(i / columns) * cell;
-      const fade = clamp(1 - scroll * (1 + y / height));
+      const fade = scroll ? clamp(1 - scroll * (1 + y / height)) : 1;
       const base = tone < 0 ? 0 : appearance[tone].opacity * clamp(density[i]);
-      const opacity = mix(base, 1, energy);
+      const opacity = fade * mix(base, 1, energy);
       const inset = tone < 0 ? (cell - 1) * (1 - energy) / 2 : 0;
       const size = cell - 1 - 2 * inset;
-      const color = energy > .14 || tone < 0 ? 6 : tone;
+      const color = palette[energy > .14 || tone < 0 ? 6 : tone];
       if (lastColor !== color) {
-        context.fillStyle = palette[color];
+        context.fillStyle = color;
         lastColor = color;
       }
-      if (lastOpacity !== fade * opacity) {
-        lastOpacity = fade * opacity;
+      if (lastOpacity !== opacity) {
+        lastOpacity = opacity;
         context.globalAlpha = lastOpacity;
       }
       context.fillRect(x + inset, y + inset, size, size);
@@ -90,7 +91,7 @@ export function mountParticleSilk(stage: HTMLElement) {
       const delta = Math.min(interval / 1000, .045);
       previousFrame = now;
       const bounds = canvas.getBoundingClientRect();
-      const scroll = clamp(-bounds.top / (bounds.height * .85));
+      const scroll = closing ? 0 : clamp(-bounds.top / (bounds.height * .85));
       const pointerX = (pointer.clientX - bounds.left) * width / bounds.width;
       const pointerY = (pointer.clientY - bounds.top) * height / bounds.height;
       const inside = pointer.active && pointerX >= 0 && pointerX <= width
@@ -124,12 +125,19 @@ export function mountParticleSilk(stage: HTMLElement) {
   }
 
   new ResizeObserver(() => {
-    // Use the same on-screen units as pointer events, including the site's body zoom.
+    // Match the canvas geometry to pointer coordinates in CSS pixels.
     const bounds = canvas.getBoundingClientRect();
-    width = Math.round(bounds.width);
-    height = Math.round(bounds.height);
+    const nextWidth = Math.round(bounds.width);
+    const nextHeight = Math.round(bounds.height);
+    if (!nextWidth || !nextHeight) return;
+    const ratio = Math.min(devicePixelRatio || 1, nextWidth < 600 ? 1.25 : 1.75);
+    if (nextWidth === width && nextHeight === height && ratio === pixelRatio) return;
+
+    width = nextWidth;
+    height = nextHeight;
+    pixelRatio = ratio;
     grid = createSilkGrid(width, height, closing);
-    const ratio = Math.min(devicePixelRatio || 1, width < 600 ? 1.25 : 1.75);
+    stage.removeAttribute('data-ready');
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);

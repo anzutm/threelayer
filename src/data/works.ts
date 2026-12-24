@@ -13,7 +13,7 @@ const content = {
     motion: 'Motion graphics dan produksi video explainer',
     production: 'Pengambilan gambar dan pascaproduksi',
     visualization: 'Visualisasi produk 3D',
-    frame: 'Frame video', visual: 'Pratinjau desain', screen: 'Tangkapan layar', awaiting: 'Menunggu aset',
+    frame: 'Frame video', visual: 'Pratinjau desain', screen: 'Tangkapan layar',
   },
   en: {
     design: 'Web & App Visual Assets',
@@ -27,7 +27,7 @@ const content = {
     motion: 'Motion graphics and explainer production',
     production: 'Filming and post-production',
     visualization: '3D product visualization',
-    frame: 'Video frame', visual: 'Design preview', screen: 'Screenshot', awaiting: 'Awaiting asset',
+    frame: 'Video frame', visual: 'Design preview', screen: 'Screenshot',
   },
 };
 
@@ -37,19 +37,19 @@ export function getWorks(lang: Language) {
     design: {
       slug: 'contoh-design', index: '01', category: lang === 'id' ? 'Desain' : 'Design',
       title: t.design, description: t.designDescription,
-      aspectRatio: '2 / 3', mediaLabel: t.visual, mediaStatus: t.awaiting,
+      aspectRatio: '2 / 3', mediaLabel: t.visual,
       year: '2024–2025', role: 'Multimedia Designer Intern', tools: 'Figma, Adobe Photoshop',
     },
     video: {
       slug: 'contoh-video', index: '02', category: 'Video',
       title: 'Legaltag App Motion', description: t.motionDescription,
-      aspectRatio: '16 / 9', mediaLabel: t.frame, mediaStatus: t.awaiting,
+      aspectRatio: '16 / 9', mediaLabel: t.frame,
       year: '2025', role: t.motion,
     },
     code: {
       slug: 'contoh-code', index: '01', category: 'Code',
       title: t.website, description: t.websiteDescription,
-      aspectRatio: '16 / 10', mediaLabel: t.screen, mediaStatus: t.awaiting,
+      aspectRatio: '16 / 10', mediaLabel: t.screen,
       year: '2024–2025', role: t.coordinator,
     },
   };
@@ -57,7 +57,7 @@ export function getWorks(lang: Language) {
 
 export function getMoreVideoWorks(lang: Language) {
   const t = content[lang];
-  const media = { aspectRatio: '16 / 9', mediaLabel: t.frame, mediaStatus: t.awaiting };
+  const media = { aspectRatio: '16 / 9', mediaLabel: t.frame };
   return [
     {
       ...media, slug: 'afila-company-profile', index: '04', category: 'Video',

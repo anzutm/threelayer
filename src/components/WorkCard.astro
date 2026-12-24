@@ -4,7 +4,7 @@ import ProjectFrame from './ProjectFrame.astro';
 import { locale } from '../data/i18n';
 import { getWorks, getMoreVideoWorks } from '../data/works';
 
-const { lang, home } = locale(Astro.url);
+const { lang, home, t } = locale(Astro.url);
 const works = getWorks(lang);
 
 interface Props {
@@ -25,13 +25,16 @@ const titleId = 'work-title-' + category;
       <ProjectFrame work={work} gallery />
     </div>
     <div class="caption">
-      <p class="work-meta font-mono text-meta">
+      <p class="work-meta portfolio-meta">
         <span class="index">{work.index}</span> {work.category}
         <span class="year">{work.year}</span>
       </p>
       <h3 id={titleId}>{work.title}<PixelArrow /></h3>
       {layout !== 'standard' && <p class="description text-body">{work.description}</p>}
-      <p class="role text-description">{work.role}</p>
+      <p class="role text-description">
+        {layout === 'lead' && <span class="portfolio-meta">{t.role}</span>}
+        {work.role}
+      </p>
       {'tools' in work && <p class="text-description">{work.tools}</p>}
     </div>
   </a>
@@ -55,6 +58,7 @@ const titleId = 'work-title-' + category;
   h3 :global(svg) { flex: none; width: .8em; margin-top: .08em; }
   .description { margin-top: 1rem; color: var(--muted); }
   .role { margin-top: .625rem; }
+  .role .portfolio-meta { display: block; margin-bottom: .25rem; }
   .caption > .text-description { font-size: var(--text-label); }
   .description + .role { margin-top: 1.25rem; color: var(--text); }
   .lead h3 { font-size: var(--text-feature); }
@@ -64,7 +68,7 @@ const titleId = 'work-title-' + category;
   }
   @media (min-width: 48rem) {
     .lead, .closing { grid-column: 1 / -1; }
-    .lead a, .closing a { gap: clamp(1.75rem, 4vw, 4rem); }
+    .lead a, .closing a { gap: var(--portfolio-column-gap); }
     .lead a { grid-template-columns: 1.55fr 1fr; }
     .closing a { grid-template-columns: 1fr 1.1fr; }
     .closing .preview { grid-area: 1 / 2; }

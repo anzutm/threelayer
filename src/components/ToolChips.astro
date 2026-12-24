@@ -49,7 +49,7 @@ const adobe = {
   .visitor { position: absolute; width: 25px; top: -.75rem; left: calc(50% + 1rem); opacity: 0; pointer-events: none; }
   ul:focus-visible li:first-child .visitor { opacity: 1; }
   .tile { fill: var(--silk-0); }
-  @media (width >= 56rem) { ul:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  ul:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
   ul:focus-visible { outline: 2px solid var(--accent); outline-offset: .5rem; }
   ul:focus-visible path { fill: var(--ink); }
   ul:focus-visible .tile { fill: var(--tile); }
@@ -63,7 +63,7 @@ const adobe = {
     .visitor { transition: opacity var(--motion-press) steps(3); }
     path { transition: fill var(--motion-standard) steps(4); }
   }
-  @media (width < 18rem) { ul { grid-template-columns: 1fr; } }
+  @media (width < 18rem) { ul, ul:has(> li:nth-child(2):last-child) { grid-template-columns: 1fr; } }
   @media (width < 34rem) {
     li { overflow-wrap: anywhere; font-size: .8125rem; text-wrap: balance; }
     svg { width: 40px; }

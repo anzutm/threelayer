@@ -1,6 +1,6 @@
 # ThreeLayer
 
-Portofolio Fajar Adillah, Multimedia Designer berbasis di Indonesia. Situs statis ini menampilkan karya desain visual, motion graphics, produksi video, dan web dalam bahasa Indonesia dan Inggris. ThreeLayer menggunakan Astro, Tailwind CSS v4 melalui Vite, dan tema Noir Ember.
+Portofolio Fajar Adillah Darwis, Multimedia Designer berbasis di Indonesia. Situs statis ini menampilkan karya desain visual, motion graphics, produksi video, dan web dalam bahasa Indonesia dan Inggris. ThreeLayer menggunakan Astro, Tailwind CSS v4 melalui Vite, dan tema Noir Ember.
 
 ## Menjalankan secara lokal
 
@@ -22,7 +22,11 @@ Buka [localhost:4321](http://localhost:4321). Beranda Indonesia (`/`) dan Inggri
 | Code | `/code/` | `/en/code/` |
 | Detail karya | `/works/{slug}/` | `/en/works/{slug}/` |
 
-Astro membangun 16 halaman statis, termasuk lima detail karya per bahasa. Studi beranda A/B di `/m25/a/`, `/m25/b/` dan padanan Inggris tersedia saat menjalankan server pengembangan.
+Astro membangun 16 halaman statis, termasuk lima detail karya per bahasa, serta empat SVG gelombang. Studi beranda A/B di `/m25/a/`, `/m25/b/` dan padanan Inggris tersedia saat menjalankan server pengembangan.
+
+## Interaksi
+
+Multimedia menandai divider bagian aktif selama halaman digulir. Robot dekoratif mengikuti linimasa Experience jika pengurangan gerak dinonaktifkan. Animasi meja kerja dan gelombang berhenti saat keluar dari area tampilan. Palet gelombang kontak memiliki SVG statis untuk mode pengurangan gerak. Interaksi menggunakan CSS dan JavaScript browser. [Catatan B5 dan B6](docs/IMPROVEMENT-BATCHES.md#hasil-b5--gerak-dan-performa) memuat hasil pengukuran dan pemeriksaan lokal.
 
 ## Build dan preview
 
@@ -39,7 +43,7 @@ Astro menghasilkan berkas statis di `dist/`. Untuk Cloudflare Pages, gunakan `np
 - [`src/pages/`](src/pages/) memuat rute pilihan jalur, halaman karier, dan detail karya untuk kedua bahasa.
 - [`src/components/`](src/components/) memuat komponen yang dipakai bersama.
 - [`DESIGN.md`](DESIGN.md) mendokumentasikan token dan tata letak Noir Ember.
-- [`docs/m0-PLAN.md`](docs/m0-PLAN.md) mencatat inventaris karya dan tahapan pengembangan. [Catatan M2](docs/m2-PLAN.md) menyimpan riwayat studi visual dan pemeriksaan lokal. [Catatan M3](docs/m3-PLAN.md) menjelaskan gelombang piksel Multimedia, interaksi dan hasil uji performa.
+- [`docs/m0-PLAN.md`](docs/m0-PLAN.md) mencatat inventaris karya dan tahapan pengembangan. [Catatan M2](docs/m2-PLAN.md) menyimpan riwayat studi visual dan pemeriksaan lokal. [Catatan M3](docs/m3-PLAN.md) menjelaskan gelombang piksel di beranda dan kontak Multimedia, interaksi, serta hasil uji historis.
 
 ## Hak cipta
 

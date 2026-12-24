@@ -15,7 +15,7 @@ const split = study === 'b';
 const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}` : `${fullName} | ${t.portfolio}`;
 ---
 <Layout title={title}>
-  <main class:list={{ split, simple: !study }}>
+  <main id="main" tabindex="-1" class:list={{ split, simple: !study }}>
     {study && <div class="stage" aria-hidden="true"><StudySheets split={split} interactive={false} /></div>}
     <header>
       <h1>{!study && <NavLogo />}<span>{fullName}{!study && <span aria-hidden="true">.</span>}</span></h1>
@@ -25,12 +25,22 @@ const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}
     <nav aria-label={t.choosePortfolio}>
       <a class="media" href={home+'multimedia/'}>
         <small aria-hidden="true">01</small>
-        <strong>Multimedia <em>Designer</em></strong>
+        {study ? <strong>Multimedia <em>Designer</em></strong> : (
+          <div class="route-copy">
+            <strong>Multimedia <em>Designer</em></strong>
+            <p>{t.homeMultimedia}</p>
+          </div>
+        )}
         <span aria-hidden="true">{study ? "↗" : <PixelArrow />}</span>
       </a>
       <a class="code" href={home+'code/'}>
         <small aria-hidden="true">02</small>
-        <strong>Code</strong>
+        {study ? <strong>Code</strong> : (
+          <div class="route-copy">
+            <strong>Code</strong>
+            <p>{t.homeCode}</p>
+          </div>
+        )}
         <span aria-hidden="true">{study ? "↗" : <PixelArrow />}</span>
       </a>
     </nav>
@@ -130,17 +140,26 @@ const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}
   .simple h1 { min-width: 0; }
   .simple header { position:static; grid-template-columns:1fr auto; border-color:var(--portfolio-line); }
   .simple h1 { display:flex; align-items:center; font-size:clamp(1.0625rem,1.5vw,1.375rem); }
-  .simple h1 :global(.nav-logo) { width:1.32em; margin-right:.58em; }
+  .simple h1 :global(.nav-logo) { width: 1.5rem; margin-inline-end: .625rem; }
   .simple h1 span span { color:var(--color-primary); }
   .simple nav a {
     position:static; grid-template-columns: auto minmax(0,1fr) auto; gap:clamp(1rem,3vw,3rem);
     font-size:clamp(2rem,min(5vw,8svh),4.25rem);
     line-height:1.03; font-weight:600; letter-spacing:-.055em;
-    padding: .29em 0 .36em;
+    padding: .32em 0 .36em;
     border-top:1px solid var(--portfolio-line);
   }
+  .simple .route-copy { min-width: 0; }
+  .simple .route-copy strong { display: block; }
+  .simple .route-copy p {
+    margin-top: .5rem;
+    color: var(--color-meta);
+    font: 400 var(--text-label)/var(--text-label--line-height) var(--font-sans);
+    letter-spacing: 0;
+    text-wrap: pretty;
+  }
   .simple nav a:last-child {border-bottom:1px solid var(--portfolio-line);}
-  .simple small {grid-column:auto; margin:0; color:var(--color-meta); font-size:clamp(.75rem,1vw,.875rem);}
+  .simple small {grid-column:auto; margin:0; color:var(--color-meta); font-size:var(--text-detail);}
   .simple small::before,.simple footer {display:none;}
   .simple nav em { display:inline; font: inherit; letter-spacing: inherit; }
   .simple nav a:is(:hover,:focus-visible) small { color:var(--accent); }
@@ -148,8 +167,7 @@ const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}
 
   @media(prefers-reduced-motion:no-preference) {
     .simple nav a:is(:hover,:focus-visible) span {transform:translate(.08em,-.08em);}
-    .simple nav a:is(:hover,:focus-visible) strong {transform:translateX(.1em);}
-    .simple nav :is(strong,span) {transition:transform var(--motion-standard) var(--ease-out),color var(--motion-standard);}
+    .simple nav a > span {transition:transform var(--motion-standard) var(--ease-out);}
   }
   @media(width < 42rem) {
     .simple nav a {font-size:clamp(1.5rem,8.5vw,3.5rem); gap:.35em; padding:.48em 0;}
@@ -158,7 +176,6 @@ const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}
   @media (width < 20rem) {
     .simple header { display:flex; flex-wrap:wrap; justify-content:space-between; }
     .simple nav a { font-size: 9vw; }
-    .simple small { font-size: 12px; }
     .simple h1 { font-size: 1rem; }
   }
 </style>

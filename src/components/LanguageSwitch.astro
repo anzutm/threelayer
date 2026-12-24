@@ -23,8 +23,8 @@ const path = Astro.url.pathname.replace(/^\/en(?:\/|$)/, '/');
   a {
     display: grid;
     place-items: center;
-    min-width: 2rem;
-    min-height: 1.875rem;
+    min-inline-size: var(--spacing-control);
+    min-block-size: var(--spacing-control);
     color: var(--color-meta);
     border-radius: var(--radius-full);
   }
@@ -32,6 +32,8 @@ const path = Astro.url.pathname.replace(/^\/en(?:\/|$)/, '/');
   a:is(:hover, :focus-visible) {
     color: var(--color-neutral);
   }
+
+  a:focus-visible { outline-offset: -3px; }
 
   a[aria-current] {
     background: var(--color-neutral);
@@ -54,10 +56,4 @@ const path = Astro.url.pathname.replace(/^\/en(?:\/|$)/, '/');
     text-underline-offset: .35em;
   }
 
-  @media (max-width: 23rem) {
-    a {
-      min-width: 1.625rem;
-      font-size: .875rem;
-    }
-  }
 </style>

@@ -16,14 +16,14 @@ const { t } = locale(Astro.url);
       <p class="text-body text-muted">{t.contactLead}</p>
       <a class="email" href={`mailto:${contact.email}`}>{contact.email}<PixelArrow /></a>
       <div class="actions">
-        <button class="portfolio-button portfolio-button-primary" type="button" hidden data-copy-email={contact.email}
+        <button class="portfolio-button" type="button" hidden data-copy-email={contact.email}
           data-success={t.copiedEmail} data-error={t.copyFailed}>
           {t.copyEmail}
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M1 1h10v3H9V3H3v6h1v2H1zM5 5h10v10H5zM7 7v6h6V7z"/>
           </svg>
         </button>
-        <a class="portfolio-button" href={contact.linkedin}>LinkedIn <PixelArrow /></a>
+        <a class="portfolio-button" href={contact.linkedin}>LinkedIn <PixelArrow direction="out" /></a>
         <p class="copy-status text-label" role="status"></p>
       </div>
     </div>
@@ -37,17 +37,25 @@ const { t } = locale(Astro.url);
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach(button => {
     const status = button.parentElement?.querySelector<HTMLElement>('[role="status"]');
-    if (!navigator.clipboard || !status) return;
+    const address = button.dataset.copyEmail;
+    if (!navigator.clipboard || !status || !address) return;
+
     button.hidden = false;
     let timer: ReturnType<typeof setTimeout>;
+    let latestRequest = 0;
+
     button.addEventListener('click', async () => {
+      const request = ++latestRequest;
       clearTimeout(timer);
+      status.textContent = '';
+      let message = button.dataset.success ?? '';
       try {
-        await navigator.clipboard.writeText(button.dataset.copyEmail ?? '');
-        status.textContent = button.dataset.success ?? '';
+        await navigator.clipboard.writeText(address);
       } catch {
-        status.textContent = button.dataset.error ?? '';
+        message = button.dataset.error ?? '';
       }
+      if (request !== latestRequest) return;
+      status.textContent = message;
       timer = setTimeout(() => { status.textContent = ''; }, 4000);
     });
   });
@@ -68,15 +76,21 @@ const { t } = locale(Astro.url);
     align-items: center;
     gap: .5em;
     width: fit-content;
+    min-height: var(--spacing-control);
     font: 600 clamp(1rem, 4.8vw, 1.375rem)/1.3 var(--font-space);
     letter-spacing: -.035em;
-    margin-block: 1.25rem;
+    margin-block: .75rem;
+    text-decoration: underline;
+    text-decoration-color: var(--silk-2);
+    text-underline-offset: .25em;
   }
   .email :global(svg) { flex: none; width: .8em; }
   .actions { display: flex; flex-wrap: wrap; gap: .625rem; position: relative; }
+  .actions .portfolio-button { background: transparent; border-color: var(--silk-1); }
+  .actions .portfolio-button:is(:hover, :focus-visible) { border-color: var(--accent); }
   .actions button { cursor: pointer; }
   .actions button[hidden] { display: none; }
-  .copy-status { flex-basis: 100%; color: var(--muted); min-height: 1.5em; }
+  .copy-status { flex-basis: 100%; color: var(--color-meta); min-height: 1.5em; }
   .closing-wave { position: relative; margin-top: 1.25rem; height: clamp(8rem, 16vw, 14rem); overflow: clip; }
   :where(section:not(.multimedia)) .closing-wave::before {
     content: "";
@@ -110,7 +124,7 @@ const { t } = locale(Astro.url);
   @media (height < 44rem), (width < 42rem) and (height < 49rem) {
     #contact.multimedia { padding-top: .5rem; }
     .multimedia .contact-layout { gap: 1rem; padding-block: 2rem 0; }
-    .multimedia .email { margin-block: .75rem; }
+    .multimedia .email { margin-block: .375rem; }
     .multimedia .closing-wave { height: clamp(5rem, 22svh, 9rem); }
     .multimedia h2 { font-size: clamp(2rem, 8svh, 3rem); }
   }

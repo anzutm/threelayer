@@ -9,11 +9,11 @@ interface Props {
 const { id, period, title, subtitle, location } = Astro.props;
 ---
 <article id={id}>
-  <p class="period font-mono">{period}</p>
+  <p class="period portfolio-meta">{period}</p>
   <div>
     <h3>{title}</h3>
     {subtitle && <p class="subtitle">{subtitle}</p>}
-    {location && <p class="text-meta text-label">{location}</p>}
+    {location && <p class="location text-meta text-label">{location}</p>}
   </div>
   <div class="notes"><slot /></div>
 </article>
@@ -48,23 +48,12 @@ const { id, period, title, subtitle, location } = Astro.props;
     background: var(--accent);
     box-shadow: 0 0 0 5px var(--canvas);
   }
-  .period { color: var(--muted); line-height: 1.5rem; }
+  .period { line-height: 1.5rem; }
   h3 { font-size: clamp(1.25rem, 1.9vw, 1.625rem); letter-spacing: -.035em; }
   .subtitle { margin-top: .5rem; font-size: var(--text-label); }
-  .notes { color: var(--muted); }
+  .location { margin-top: .25rem; }
+  .notes { min-width: 0; color: var(--muted); }
   @media (min-width: 56rem) {
-    article { grid-template-columns: 10rem 1fr 1.35fr; gap: 2rem; padding-bottom: 3.5rem; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      article::after {
-        animation-name: light;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 30%;
-      }
-      @keyframes light { from { opacity: .25; } to { opacity: 1; } }
-    }
+    article { grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1.25rem, 2.3vw, 2rem); padding-bottom: 3.5rem; }
   }
 </style>

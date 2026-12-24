@@ -22,7 +22,7 @@ const timeline = [
       <TimelineEntry period={job.period} title={job.company} subtitle={job.role} location={job.location}>
         <p class="text-body">{job.highlights[0]}</p>
         <details class="mt-3">
-          <summary>{t.contributions}</summary>
+          <summary aria-label={`${t.contributions} · ${job.company}`}>{t.contributions}</summary>
           <ul class="list-disc ps-5 mt-2 text-body text-description">
             {job.highlights.slice(1).map(highlight => <li>{highlight}</li>)}
           </ul>
@@ -35,9 +35,11 @@ const timeline = [
 <style>
   .timeline { position: relative; margin-top: clamp(2rem, 4vw, 4rem); }
   .guide { position: absolute; inset: 0 auto 0 -9px; z-index: 1; width: 30px; pointer-events: none; }
-  .guide span { display: block; position: sticky; top: max(32svh, var(--nav-height)); background: var(--canvas); }
-  @media (prefers-reduced-motion: reduce) { .guide { display: none; } }
-  summary { color: var(--text); cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; gap: .875rem; }
+  .guide span { display: block; background: var(--canvas); }
+  @media (prefers-reduced-motion: no-preference) {
+    .guide span { position: sticky; top: max(32svh, var(--nav-height, 0px)); }
+  }
+  summary { color: var(--text); cursor: pointer; min-height: var(--spacing-control); display: flex; align-items: center; gap: .875rem; list-style: none; }
   summary::-webkit-details-marker { display:none; }
   summary::before { order: 1; content: "+"; font-size: 1.5rem; line-height: 1; color: var(--color-primary); }
   summary { justify-content: space-between; font-weight: 500; font-size: var(--text-label); border-top: 1px solid var(--portfolio-line); }

@@ -14,8 +14,22 @@ const profile = getProfile(lang);
     <p class="intro">{t.aboutIntro}</p>
     <p class="text-body text-description">{t.bio}</p>
     <dl>
-      <div><dt>{t.education}</dt><dd>{profile.education}<br />{profile.school}<br /><span class="font-mono text-meta">{profile.studyPeriod}</span></dd></div>
-      <div><dt>{t.focus}</dt><dd>{t.aboutFocus}</dd></div>
+      <div>
+        <dt class="portfolio-meta">{t.education}</dt>
+        <dd class="education">
+          <strong>{profile.education}</strong>
+          <span>{profile.school}</span>
+          <span class="portfolio-meta">{profile.studyPeriod}</span>
+        </dd>
+      </div>
+      <div>
+        <dt class="portfolio-meta">{t.focus}</dt>
+        <dd>
+          <ul class="focus-list" role="list">
+            {t.aboutFocus.map(focus => <li>{focus}</li>)}
+          </ul>
+        </dd>
+      </div>
     </dl>
     <a href="#contact">{t.reachOut} <PixelArrow direction="forward" /></a>
   </div>
@@ -26,12 +40,19 @@ const profile = getProfile(lang);
   .intro { font: 600 clamp(1.25rem, 2vw, 1.625rem)/1.15 var(--font-space); letter-spacing: -.035em; text-wrap: balance; margin-bottom: 1rem; }
   dl { margin-block: 1.5rem .75rem; }
   dl div { display: grid; grid-template-columns: 26% 1fr; gap: .75rem; padding-block: 1rem; border-block-start: 1px solid var(--portfolio-line); }
-  dt { font: 400 var(--text-detail)/2 var(--font-mono); color: var(--muted); }
-  dd { font-size: var(--text-label); }
-  a { display: inline-flex; gap: .75rem; align-items: center; min-height: 44px; font-weight: 500; }
+  dd { min-width: 0; font-size: var(--text-label); }
+  .education { display: grid; gap: .25rem; }
+  .education strong { font-weight: 600; }
+  .focus-list { display: flex; flex-wrap: wrap; gap: .25rem .625rem; }
+  .focus-list li:not(:last-child)::after {
+    content: "·" / "";
+    margin-inline-start: .625rem;
+    color: var(--color-meta);
+  }
+  a { display: inline-flex; gap: .75rem; align-items: center; min-height: var(--spacing-control); font-weight: 500; }
   a :global(svg) { color: var(--accent); }
   @media (width >= 52rem) {
-    #about { grid-template-columns: 1fr 1fr; column-gap: clamp(1.75rem, 4vw, 4rem); }
+    #about { grid-template-columns: 1fr 1fr; column-gap: var(--portfolio-column-gap); }
     .profile { grid-area: 1 / 2; }
   }
   @media (width < 52rem) {

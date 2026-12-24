@@ -25,7 +25,7 @@ const { t, home } = locale(Astro.url);
     background: linear-gradient(var(--portfolio-line) 0 0) center top / calc(100% - 2 * var(--spacing-gutter)) 1px no-repeat;
   }
   span { margin-right: auto; }
-  a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+  a { display: inline-flex; align-items: center; gap: .5rem; min-height: var(--spacing-control); }
   a :global(svg) { color: var(--accent); }
   @media (width < 36rem) {
     footer { justify-content: space-between; gap: .5rem 1rem; }

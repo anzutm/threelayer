@@ -19,7 +19,7 @@ const { t } = locale(Astro.url);
           <a href={`mailto:${contact.email}`} class="portfolio-button email-link"><span class="cta-label">Email</span><span class="cta-arrow" aria-hidden="true"><PixelArrow direction="out" /></span></a>
         </div>
       </div>
-      <PixelStudio />
+      <div class="hero-studio"><PixelStudio /></div>
     </div>
     <div class="hero-base text-label">
       <span>
@@ -36,6 +36,8 @@ const { t } = locale(Astro.url);
 
 <style>
   #hero {
+    position: relative;
+    isolation: isolate;
     overflow: clip;
   }
   .hero-inner {
@@ -51,8 +53,9 @@ const { t } = locale(Astro.url);
     gap: clamp(1.5rem, 4svh, 3rem);
     padding-block: clamp(2rem, 6svh, 5rem);
   }
+  .hero-studio { min-width: 0; }
   .copy { min-width: 0; overflow-wrap: anywhere; }
-  .profession { color: var(--muted); letter-spacing: .11em; }
+  .profession { color: var(--color-meta); letter-spacing: .11em; }
   h1 {
     margin: .25em 0 0 -.045em;
     color: var(--text);
@@ -70,7 +73,7 @@ const { t } = locale(Astro.url);
     }
   }
   .accent-period { color: var(--accent); }
-  .hero-subtitle { max-width: 45ch; margin-top: 1.5rem; }
+  .hero-subtitle { max-width: 43ch; margin-top: 1.5rem; }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -88,7 +91,7 @@ const { t } = locale(Astro.url);
     color: var(--muted);
   }
   .hero-base > * { display: inline-flex; align-items: center; gap: .625rem; }
-  .hero-base a { min-height: 44px; color: var(--text); }
+  .hero-base a { min-height: var(--spacing-control); color: var(--text); }
   .hero-base a :global(svg), .hero-base a:is(:hover, :focus-visible) { color: var(--accent); }
 
   .portfolio-button { border-radius: 0; font-size: var(--text-label); font-weight: 500; gap: .875rem; justify-content: space-between; }
@@ -139,6 +142,9 @@ const { t } = locale(Astro.url);
 
   @media (width >= 52rem), (width >= 42rem) and (height <= 28rem) {
     .hero-main { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  }
+  @media (width >= 64rem) {
+    .hero-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
   }
   @media (width < 52rem) {
     h1 { font-size: clamp(2.5rem, 13vw, 4.75rem); }

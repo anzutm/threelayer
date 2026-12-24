@@ -63,9 +63,8 @@ const { t } = locale(Astro.url);
   [data-boost] .sprite [data-tone="B"] { opacity: 1; }
   .sprite [data-tone="F"] {
     background: var(--cream);
-    animation: pulse var(--motion-standard) steps(2) infinite alternate;
   }
-  @keyframes pulse { to { opacity: .35; } }
+  [data-boost] .sprite [data-tone="F"] { opacity: .65; }
 </style>
 
 <script>

@@ -1,34 +1,21 @@
 ---
-import { locale } from '../data/i18n';
 import ProjectCover from './ProjectCover.astro';
-interface Props {
-  ratio?: string;
-  gallery?: boolean;
-  work: { slug: string; index: string; category: string; aspectRatio: string; mediaLabel: string; mediaStatus: string };
-}
 
-const { work, ratio = work.aspectRatio, gallery = false } = Astro.props;
-const { t } = locale(Astro.url);
-const sourceRatio = work.aspectRatio.replace(/\s*\/\s*/, ':');
+interface Props { slug: string }
+const { slug } = Astro.props;
 ---
 
-<div class="media-placeholder font-mono text-eyebrow" data-project={work.slug} style={{ aspectRatio: ratio }}>
-  <ProjectCover slug={work.slug} />
-  {gallery ? <p class="gallery-caption">{t.placeholderCover}</p> :
-    <p><span>{work.mediaLabel} {sourceRatio}, </span>{work.mediaStatus.toLowerCase()}</p>}
+<div class="media-placeholder" data-project={slug} aria-hidden="true">
+  <ProjectCover slug={slug} />
 </div>
 
 <style>
   .media-placeholder {
-    display: grid;
-    container-type: inline-size;
+    aspect-ratio: 16 / 10;
     width: 100%;
-    position: relative; overflow: hidden; place-items: end start;
-    padding: .75rem;
+    position: relative;
+    overflow: hidden;
     background: var(--color-surface);
-    color: var(--color-muted);
-    text-align: center;
-    text-transform: none;
   }
 
   [data-project="smartick"] { background:var(--color-muted); }
@@ -44,20 +31,5 @@ const sourceRatio = work.aspectRatio.replace(/\s*\/\s*/, ':');
     inset: 0;
     background: url("../assets/hero-grain.png");
     opacity:.09; z-index:1; pointer-events:none;
-  }
-  p {
-    position: relative; z-index:2;
-    background: var(--color-background);
-    color: var(--color-muted);
-    padding: .4rem .65rem;
-    font-size: .875rem;
-    letter-spacing: .02em;
-    text-align: left;
-    overflow-wrap: anywhere;
-  }
-  .gallery-caption { font-size: .6875rem; padding: .25rem .5rem; }
-  @container (width < 20rem) {
-    p:not(.gallery-caption) span { display: none; }
-    p::first-letter { text-transform: uppercase; }
   }
 </style>

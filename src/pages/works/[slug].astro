@@ -26,30 +26,30 @@ const gallery = home + portfolio + '/#karya';
       <LanguageSwitch inline />
     </div>
   </header>
-  <main class="portfolio-container">
-    <p class="category font-mono text-label"><span>{work.index}</span> / {work.category}</p>
+  <main id="main" tabindex="-1" class="portfolio-container">
+    <p class="portfolio-meta"><span>{work.index}</span> / {work.category}</p>
     <h1 class="font-space text-headline">{work.title}<span>.</span></h1>
     <div class="detail-layout">
       <div class="visual"><ProjectFrame work={work} /></div>
       <div class="notes">
+        <section aria-labelledby="contribution">
+          <h2 id="contribution" class="portfolio-meta">{t.contribution}</h2>
+          <p class="text-body">{work.description}</p>
+        </section>
         <dl>
           <div>
-            <dt>{t.year}</dt>
+            <dt class="portfolio-meta">{t.year}</dt>
             <dd class="font-mono">{work.year}</dd>
           </div>
           <div>
-            <dt>{t.role}</dt>
+            <dt class="portfolio-meta">{t.role}</dt>
             <dd>{work.role}</dd>
           </div>
           {'tools' in work && <div>
-            <dt>{t.tools}</dt>
+            <dt class="portfolio-meta">{t.tools}</dt>
             <dd>{work.tools}</dd>
           </div>}
         </dl>
-        <section aria-labelledby="contribution">
-          <h2 id="contribution">{t.contribution}</h2>
-          <p class="text-body text-muted">{work.description}</p>
-        </section>
       </div>
     </div>
   </main>
@@ -59,22 +59,21 @@ const gallery = home + portfolio + '/#karya';
   header { border-bottom: 1px solid var(--portfolio-line); }
   .detail-bar, a { display: flex; align-items: center; }
   .detail-bar { gap: clamp(.5rem, 2vw, 2rem); padding-block:  .75rem; }
-  a { min-height: 2.75rem; }
+  a { min-height: var(--spacing-control); }
   .back { margin-left: auto; gap: .5rem; }
   span, .back:is(:hover, :focus-visible) { color: var(--color-primary); }
   .back :global(svg) { color: var(--accent); flex: none; }
   main { padding-block: clamp(2rem, 4vw, 4rem) var(--section-space); }
-  .category { color: var(--color-muted); }
   h1 {
     margin-block: .75rem clamp(1.75rem, 3vw, 3rem);
-    font-weight:500; line-height: 1.05;
+    font-weight: var(--text-headline--font-weight); line-height: var(--text-headline--line-height);
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
   .detail-layout {
     display: grid;
     align-items: start;
-    gap: clamp(1.5rem, 4vw, 4rem);
+    gap: var(--portfolio-column-gap);
   }
   .visual { min-width: 0; }
   main, .detail-bar { overflow-wrap: anywhere; }
@@ -87,13 +86,7 @@ const gallery = home + portfolio + '/#karya';
     padding-block: 1rem;
     border-top: 1px solid var(--portfolio-line);
   }
-  dt, h2 {
-    font: 400 .75rem/1.5 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    color: var(--color-meta);
-    margin-bottom: .375rem;
-  }
+  dt, h2 { margin-bottom: .375rem; }
   dd { font-size: 1rem; line-height: 1.35; }
   .notes { min-width: 0; }
   h2 { display: flex; align-items: center; gap: .625rem; }

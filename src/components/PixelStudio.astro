@@ -69,9 +69,11 @@ const { t } = locale(Astro.url);
   <path class="playhead" fill="var(--text)" d="M66 49h1v8h-1zM65 48h3v2h-3z"/>
   <rect x="44" y="70" width="47" height="4" fill="url(#keys)"/>
   <path fill="var(--silk-2)" d="M96 71h6v1h2v2H94v-2h2z"/>
+  <path fill="var(--silk-5)" d="M32 73h12v1H32zM91 73h3v1h-3z"/>
   <!-- Articulated lamp -->
   <path fill="var(--silk-2)" d="M8 72h17v1H8zM14 71v-7h-2v-7h-2v-7H8v-7h2v6h2v7h2v7h2v8zM9 42v-5h3v-5h3v-5h3v-5h3v6h-3v5h-3v5h-3v4z"/>
   <path fill="var(--silk-1)" d="M7 41h6v5H7zM19 21h5v-3h10v3h4v4H22v-2h-3z"/>
+  <path fill="var(--silk-3)" d="M24 18h10v1H24zM9 71h14v1H9z"/>
   <path class="light" fill="var(--silk-4)" d="M23 26h8v33H14v-6h2v-7h2v-7h2v-7h3z" opacity=".45"/>
   <path fill="url(#grain)" d="M14 26h17v33H14z"/>
   <path class="light" fill="var(--accent)" d="M22 25h16v2H22zM14 73h18v1H14z"/>
@@ -102,18 +104,6 @@ const { t } = locale(Astro.url);
     background: radial-gradient(var(--silk-1) 1px, transparent 1.3px) center / 16px 16px;
     mask-image: radial-gradient(ellipse, black 10%, transparent 72%);
     pointer-events: none;
-  }
-  .studio::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 91% -8% -11%;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 12% 8% at 16% 46%, #000 18%, transparent),
-      radial-gradient(ellipse 12% 8% at 84% 46%, #000 18%, transparent),
-      radial-gradient(ellipse 40% 28% at 46% 52%, #000 15%, transparent),
-      radial-gradient(ellipse 50% 46% at 54% 48%, rgb(255 124 56 / .16), transparent);
   }
   .dust { opacity: .42; }
   @media (width < 52rem), (height < 44rem) {
@@ -157,7 +147,7 @@ const { t } = locale(Astro.url);
     .clouds { animation: drift 12s steps(8) infinite alternate; }
     .reflection { animation: shimmer 3s steps(3) infinite alternate; }
     .playhead { animation: scrub 12s steps(68) infinite; }
-    .light { animation: flicker 12s steps(1) infinite; }
+    .light { animation: lamp-glow 12s ease-in-out infinite; }
     .leaf { transform-origin: 123px 61px; animation: sway 4s ease-in-out infinite alternate; }
     .left { animation-delay: -1s; }
     .right { animation-delay: -2s; }
@@ -175,10 +165,9 @@ const { t } = locale(Astro.url);
   @keyframes shimmer { from { opacity: .45; } to { opacity: .95; } }
   @keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
   @keyframes scrub { from { transform: translateX(-30px); } to { transform: translateX(38px); } }
-  @keyframes flicker {
-    0%, 18%, 21%, 63%, 100% { opacity: .85; }
-    16%, 62% { opacity: .16; }
-    20% { opacity: .35; }
+  @keyframes lamp-glow {
+    0%, 28%, 38%, 100% { opacity: .85; }
+    33% { opacity: .66; }
   }
   @keyframes rise {
     from { transform: translateY(1px); opacity: 0; }

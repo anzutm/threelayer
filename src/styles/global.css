@@ -30,12 +30,11 @@
   --color-primary: var(--accent);
   --color-neutral: var(--text);
   --color-background: var(--canvas);
-  --color-hero: #0D0A08;
   --color-surface: var(--surface);
   --color-border: var(--border);
   --color-muted: var(--muted);
   --color-description: var(--muted);
-  --color-meta: var(--muted);
+  --color-meta: color-mix(in srgb, var(--muted) 76%, var(--text));
   --color-secondary: var(--muted);
   --font-sans: Inter, system-ui, sans-serif;
   --font-space: "Space Grotesk", var(--font-sans);
@@ -61,6 +60,7 @@
   --text-code: var(--text-detail);
   --spacing-content-max: 1296px;
   --spacing-pixel: 4px;
+  --spacing-control: 2.75rem;
   --spacing-gutter: 24px;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --motion-press: 160ms;
@@ -72,6 +72,7 @@
   :root {
     --section-space: clamp(45px, 4.8vw, 64px);
     --portfolio-line: var(--border);
+    --portfolio-column-gap: clamp(1.5rem, 4vw, 4rem);
     scroll-padding-top: var(--nav-height, 4.5rem);
   }
   @media (width > 760px) {
@@ -122,18 +123,19 @@
     font: 500 .75rem/1rem var(--font-mono);
     letter-spacing: .06em;
     background:
-      linear-gradient(var(--silk-2) 0 0) right center / 9px 1px no-repeat,
-      linear-gradient(var(--silk-2) 0 0) calc(100% - 4px) center / 1px 9px no-repeat,
+      linear-gradient(var(--divider-plus, var(--silk-2)) 0 0) right center / 9px 1px no-repeat,
+      linear-gradient(var(--divider-plus, var(--silk-2)) 0 0) calc(100% - 4px) center / 1px 9px no-repeat,
       linear-gradient(var(--silk-0) 0 0) right center / calc(100% - 2ch - 1rem) 1px no-repeat;
   }
   .two-tone-title { @apply text-headline; overflow-wrap: anywhere; }
   .text-body { max-width: 58ch; text-wrap: pretty; }
-  .font-mono, .metadata {
+  .font-mono, .metadata, .portfolio-meta {
     font: 400 var(--text-detail)/1.6 var(--font-mono);
     letter-spacing: .06em;
     text-transform: uppercase;
     font-variant-numeric: tabular-nums;
   }
+  .portfolio-meta { color: var(--color-meta); }
   .section-split {
     display: grid;
     gap: 1.25rem var(--spacing-gutter);
@@ -145,7 +147,7 @@
   }
   .portfolio-button {
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: var(--spacing-control);
     align-items: center;
     justify-content: center;
     gap: .875rem;
@@ -153,7 +155,7 @@
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
-    font: 500 var(--text-label)/1.4 var(--font-sans);
+    font: var(--text-label--font-weight) var(--text-label)/var(--text-label--line-height) var(--font-sans);
   }
   .portfolio-button-primary { background: var(--text); color: var(--canvas); }
   .portfolio-button:is(:hover,:focus-visible) { border-color: var(--accent); }
@@ -162,14 +164,27 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  [data-revealed] { animation: editorial-enter var(--motion-wave-return) var(--ease-out) both; }
-  @keyframes editorial-enter {
-    from { opacity: .75; transform: translateY(.625rem); }
-    to { opacity: 1; transform: translateY(0); }
-  }
   .portfolio-button, [data-copy-email] {
     transition: transform .3s var(--ease-out), background-color .24s, color .24s, border-color .24s;
   }
   .portfolio-button:active, [data-copy-email]:active { transform: scale(.97); }
   .portfolio-navbar a, .work-card h3, .contact-email a { transition: color .24s; }
+}
+
+main:has(> #hero) > .portfolio-section::before,
+main:has(> #hero) > #contact .portfolio-divider::before {
+  color: var(--muted);
+}
+
+main:has(> #hero) > .portfolio-section[data-current-chapter]::before,
+main:has(> #hero) > #contact[data-current-chapter] .portfolio-divider::before {
+  --divider-plus: var(--accent);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main:has(> #hero) > .portfolio-section::before,
+  main:has(> #hero) > #contact .portfolio-divider::before {
+    transition: color var(--motion-standard) var(--ease-out);
+  }
 }

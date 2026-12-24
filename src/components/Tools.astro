@@ -23,9 +23,10 @@ const [premiere, afterEffects, photoshop, figma, capcut] = portfolioTools;
 <style>
   #tools { padding-bottom: calc(var(--section-space) * .5); }
   .tool-groups { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
-  h3 { font: 600 1rem/1.4 var(--font-space); margin-bottom: 1.75rem; }
+  .tool-groups > div { min-width: 0; border-top: 1px solid var(--portfolio-line); }
+  h3 { font: 600 1rem/1.4 var(--font-space); margin-block: .75rem 1.25rem; }
   @media (width >= 56rem) {
-    .tool-groups { grid-template-columns: 3fr 2fr; gap: 4rem; }
+    .tool-groups { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--portfolio-column-gap); }
     h3 { text-align: center; }
   }
   @media (width < 56rem) {

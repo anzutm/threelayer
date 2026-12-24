@@ -30,6 +30,10 @@ export function createSilkGrid(width: number, height: number, closing = false) {
   const light = new Float32Array(density.length);
   const heat = new Float32Array(density.length);
   const across = columns * 2;
+  const sections = Array.from({ length: across }, (_, i) => {
+    const u = (i + .5) * 2 / across - 1;
+    return { u, envelope: (1 - u * u) ** .36, rest: .23 * Math.sin(u * 4.7) };
+  });
   // Cache the transverse wave for the lifetime of the grid.
   const slices = Array.from({ length: rows }, (_, j) => {
     const v = (j + .5) * 2 / rows - 1;
@@ -51,20 +55,26 @@ export function createSilkGrid(width: number, height: number, closing = false) {
     density.fill(0);
     light.fill(0);
     const phase = time * Math.PI * 2 / 12;
+    const phaseShift = .55 * Math.sin(phase);
+    const rotation = .75 * Math.sin(phase);
+    const scroll = motion?.scroll ?? 0;
+    const pointerX = motion?.pointerX ?? 0;
+    const pointerY = motion?.pointerY ?? 0;
+    const pointerStrength = motion?.strength ?? 0;
+    const pointerForce = pointerStrength * (closing ? .45 : 1.35);
     const burst = motion?.burst;
     const age = burst ? time - burst.start : 0;
     const wave = age * Math.min(336, width * .65);
     for (let i = 0; i < across; i++) {
-      const u = (i + .5) * 2 / across - 1;
       // Silk Flow surface and time constants from src/references/particle-hero.html.
-      const envelope = Math.pow(1 - u * u, .36);
-      const theta = 3.7 * u + .75 * Math.sin(phase) + .32 * Math.sin(u * 5 + phase);
+      const { u, envelope, rest } = sections[i];
+      const theta = 3.7 * u + rotation + .32 * Math.sin(u * 5 + phase);
       const twist = envelope * (.48 + .16 * Math.cos(u * 5 - phase));
       // Move the inner folds while keeping the ends steady.
       const travelingFold = u * 5.2 - phase;
       const center = closing
-        ? .23 * Math.sin(u * 4.7) + envelope * (.085 * Math.sin(travelingFold) + .025 * Math.sin(2 * travelingFold))
-        : .24 * Math.sin(u * 4.7 + .55 * Math.sin(phase)) + .11 * u;
+        ? rest + envelope * (.085 * Math.sin(travelingFold) + .025 * Math.sin(2 * travelingFold))
+        : .24 * Math.sin(u * 4.7 + phaseShift) + .11 * u;
       const depth = .14 * Math.cos(u * 5 + phase);
       const band = .36 + .22 * Math.sin(u * 4 + phase);
       const foldWidth = closing ? .46 + .14 * Math.cos(travelingFold) : 1;
@@ -83,19 +93,19 @@ export function createSilkGrid(width: number, height: number, closing = false) {
         let px = width * .5 + x * length * perspective;
         let py = height * .52 + y * amplitude * perspective;
 
-        if (motion?.scroll) {
+        if (scroll) {
           // Stable offsets keep the fold from shimmering while it disperses on scroll.
           const seed = Math.imul(i * rows + j, 2654435761);
-          px += ((seed & 255) / 255 - .5) * motion.scroll * 64;
-          py += ((seed >>> 16 & 255) / 255 - .5) * motion.scroll * 56;
+          px += ((seed & 255) / 255 - .5) * scroll * 64;
+          py += ((seed >>> 16 & 255) / 255 - .5) * scroll * 56;
         }
-        if (motion && motion.strength > .001) {
-          const dx = px - motion.pointerX;
-          const dy = py - motion.pointerY;
+        if (pointerStrength > .001) {
+          const dx = px - pointerX;
+          const dy = py - pointerY;
           const squared = dx * dx + dy * dy;
           if (squared < radius * radius) {
             const distance = Math.sqrt(squared);
-            const force = motion.strength * (closing ? .45 : 1.35) * (1 - distance / radius) ** 2;
+            const force = pointerForce * (1 - distance / radius) ** 2;
             px += dx * force;
             py += dy * force;
           }

@@ -4,8 +4,6 @@ import PageFooter from '../components/PageFooter.astro';
 import { locale } from '../data/i18n';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
-import Design from '../components/Design.astro';
-import Video from '../components/Video.astro';
 import WorkCard from '../components/WorkCard.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
@@ -17,7 +15,6 @@ const { t } = locale(Astro.url);
 ---
 
 <Layout title={`${fullName} | ${t.profession}`}>
-  <a class="skip" href="#main">{t.skip}</a>
   <Navbar />
   <main id="main" tabindex="-1">
     <Hero />
@@ -25,8 +22,8 @@ const { t } = locale(Astro.url);
     <section id="karya" class="portfolio-container portfolio-section" aria-labelledby="works-title">
       <SectionHeading id="works-title" title={t.featured} description={t.intro} />
       <div class="works-layout">
-        <Design />
-        <Video />
+        <WorkCard category="design" layout="lead" />
+        <WorkCard category="video" />
         <WorkCard category="smartick" />
         <WorkCard category="afila-company-profile" layout="closing" />
       </div>
@@ -42,6 +39,8 @@ const { t } = locale(Astro.url);
   const navbar = document.getElementById('navbar');
   const links = [...document.querySelectorAll<HTMLAnchorElement>('#navbar nav a')];
   const sections = links.map(link => document.querySelector(link.hash));
+  const chapters = [...document.querySelectorAll('main > section:is(#about, #karya, #pengalaman, #tools, #contact)')];
+  let currentChapter: Element | undefined;
   let current = -1;
   let frame = 0;
   function updateActiveLink() {
@@ -55,6 +54,13 @@ const { t } = locale(Astro.url);
       links[active]?.setAttribute('aria-current', 'location');
       current = active;
     }
+    const chapter = window.scrollY >= range - 1 ? chapters.at(-1) :
+      chapters.findLast(section => section.getBoundingClientRect().top < threshold);
+    if (chapter !== currentChapter) {
+      currentChapter?.removeAttribute('data-current-chapter');
+      chapter?.setAttribute('data-current-chapter', '');
+      currentChapter = chapter;
+    }
     frame = 0;
   }
   function scheduleActiveLinkUpdate() {
@@ -64,37 +70,11 @@ const { t } = locale(Astro.url);
   addEventListener('resize', scheduleActiveLinkUpdate);
   new ResizeObserver(scheduleActiveLinkUpdate).observe(document.body);
   updateActiveLink();
-
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting, intersectionRatio } of entries) {
-        if (!isIntersecting || intersectionRatio < .2) continue;
-        target.setAttribute('data-revealed', '');
-        observer.unobserve(target);
-      }
-    }, { threshold: .2 });
-    document.querySelectorAll('.section-split, .work-card').forEach(el => observer.observe(el));
-  }
 </script>
 
 <style>
   :global(body:has(#hero)) {
     --closing-footer: clamp(3.5rem, 9svh, 5rem);
-  }
-
-  .skip {
-    position: fixed;
-    top: 1rem;
-    left: 1rem;
-    z-index: 20;
-    padding: .75rem 1rem;
-    background: var(--color-neutral);
-    color: var(--color-background);
-    transform: translateY(-200%);
-  }
-
-  .skip:focus {
-    transform: none;
   }
 
   .works-layout {
