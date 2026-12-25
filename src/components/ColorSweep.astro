@@ -12,20 +12,16 @@ let order = offset;
 
 <style>
   @media (prefers-reduced-motion: no-preference) {
-    :global([data-sweep]) .letter {
-      animation: ember-sweep 600ms linear calc(var(--order) * 30ms) backwards;
+    :global(#hero[data-open]) .letter,
+    :global(h2[data-slide]) .letter {
+      animation: ember-sweep 330ms linear calc(60ms + var(--order) * 20ms) backwards;
     }
-    :global(h2[data-sweep]) .letter { animation-name: heading-sweep; }
   }
-  /* A partially visible heading must stay readable when the sweep starts. */
-  @keyframes heading-sweep {
-    0% { color: var(--text); }
-    48% { color: var(--accent); }
-  }
-  /* The implicit final keyframe inherits each line's original color. */
+  /* The final color comes from the line, including the orange surname. */
   @keyframes ember-sweep {
-    0% { color: #912917; opacity: 0; }
-    20% { color: #c53c20; opacity: 1; }
-    48% { color: var(--accent); }
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    0%, 36% { color: var(--accent); }
+    55%, 82% { color: #ffbf66; }
   }
 </style>

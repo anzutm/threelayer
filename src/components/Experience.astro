@@ -30,7 +30,7 @@ const timeline = [...profile.experience].sort((a, b) => b.end.localeCompare(a.en
 <style>
   .timeline { position: relative; margin-top: clamp(1.5rem, 3vw, 3rem); }
   .guide { position: absolute; inset: 1.5rem auto 0 -4px; z-index: 1; width: 30px; pointer-events: none; }
-  .guide span { display: block; width: 24px; }
+  .guide span { display: block; width: min(24px, 6vw); }
   @media (prefers-reduced-motion: no-preference) {
     .guide span { position: sticky; top: max(32svh, var(--mast)); }
   }

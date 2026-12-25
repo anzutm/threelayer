@@ -30,17 +30,6 @@ media.add(`${motion} and (pointer: fine)`, () => {
   };
 });
 
-// Count real grid neighbours so delays restart after a wrap or breakpoint.
-function columnOf(item: HTMLElement) {
-  let column = 0;
-  let previous = item.previousElementSibling;
-  while (previous instanceof HTMLElement && previous.offsetTop === item.offsetTop) {
-    column++;
-    previous = previous.previousElementSibling;
-  }
-  return column;
-}
-
 // IntersectionObserver also clips against the horizontal poster strip.
 function visibleEnough(entry: IntersectionObserverEntry) {
   const { target, intersectionRatio, boundingClientRect } = entry;
@@ -52,30 +41,38 @@ function visibleEnough(entry: IntersectionObserverEntry) {
   return entry.intersectionRect.height >= Math.min(boundingClientRect.height, innerHeight) * .15;
 }
 
+const textBlocks = [
+  '.chapter header h2', '.chapter header p', '#about .profile > p', '#about dl > div',
+  '#about .profile > a', '.video-heading', '.work-card :is(.work-meta, h4, .description, .role)',
+  '.series .heading > *', '.series .caption', '.category-link', '.archive-link',
+  '.timeline .position', '.timeline .notes > p', '.timeline details', '.tool-groups h3', '.tool-groups li',
+  '#contact-title', '#contact .channels > *', 'footer.multimedia a',
+].join(', ');
+
 const seen = new WeakSet<HTMLElement>();
 media.add(motion, () => {
   if (!('IntersectionObserver' in window)) return;
   const targets = document.querySelectorAll<HTMLElement>(
-    '.chapter header h2, .gallery-link, .timeline .period, #about .process'
+    '.gallery-link, .timeline .period, #about .process, ' + textBlocks
   );
   const pending = new Map<Element, HTMLElement>();
   const listeners = new AbortController();
   const { signal } = listeners;
-  let firstRowStart = 0;
+  // Give the first video row a beat after the heading.
+  let videosReadyAt = 0;
   let navigating = false;
   let timer = 0;
 
   function finish(target: HTMLElement) {
-    for (const attr of ['data-sweep', 'data-enter', 'data-roll', 'data-play']) {
+    for (const attr of ['data-enter', 'data-roll', 'data-play', 'data-slide']) {
       target.removeAttribute(attr);
     }
     target.style.removeProperty('--enter-delay');
   }
 
-  function reveal(target: HTMLElement) {
-    if (target.matches('h2')) {
-      target.setAttribute('data-sweep', '');
-      if (target.id === 'works-title') firstRowStart = performance.now() + 440;
+  function reveal(target: HTMLElement, delay: number) {
+    if (target.matches(textBlocks)) {
+      target.setAttribute('data-slide', '');
     } else if (target.matches('.process')) {
       target.setAttribute('data-play', '');
     } else if (target.matches('.period')) {
@@ -84,14 +81,13 @@ media.add(motion, () => {
       target.setAttribute('data-roll', '');
       digits[digits.length - 1].addEventListener('animationend', () => finish(target), { once: true, signal });
     } else {
-      const item = target.closest<HTMLElement>('.work-card') ?? target;
-      const lead = Math.max(0, firstRowStart - performance.now());
-      const column = item.closest('.strip')?.scrollLeft ? 0 : columnOf(item);
-      target.style.setProperty('--enter-delay', `${lead + column * 80}ms`);
+      target.style.setProperty('--enter-delay', `${delay}ms`);
       target.setAttribute('data-enter', '');
+      // Caption animations bubble through the link independently of the cover.
+      const frame = target.querySelector('.frame-reveal')!;
       const done = () => finish(target);
-      target.addEventListener('animationend', done, { once: true, signal });
-      target.addEventListener('animationcancel', done, { once: true, signal });
+      frame.addEventListener('animationend', done, { once: true, signal });
+      frame.addEventListener('animationcancel', done, { once: true, signal });
     }
   }
 
@@ -101,23 +97,52 @@ media.add(motion, () => {
     seen.add(target);
   }
 
-  const observer = new IntersectionObserver(entries => {
-    if (navigating || signal.aborted) return;
+  // A 16px entrance can move the observed text back outside the viewport.
+  // Reset farther down so the animation cannot cancel and retrigger itself.
+  const resetText = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      const target = pending.get(entry.target);
-      if (!target || !entry.isIntersecting || !visibleEnough(entry)) continue;
-      consume(entry.target, target);
-      if (!target.matches(':target, :focus, :target header h2, :target .period, :target .process')) {
-        reveal(target);
+      if (!entry.isIntersecting && entry.boundingClientRect.top >= innerHeight) {
+        entry.target.removeAttribute('data-slide');
       }
     }
-  }, { threshold: [.05, .1, .15, .2, .35, .5] });
+  }, { rootMargin: '0px 0px 32px' });
+
+  const observer = new IntersectionObserver(entries => {
+    if (navigating || signal.aborted) return;
+    // IntersectionObserver reports in observation order (the gallery's DOM order).
+    // Each new row or later swipe starts at zero, even if previous cards were skipped.
+    const rows = new Map<number, number>();
+    const now = performance.now();
+    for (const entry of entries) {
+      const target = pending.get(entry.target);
+      if (!target) continue;
+      if (target.matches(textBlocks)) {
+        if (!entry.isIntersecting || target.hasAttribute('data-slide')) continue;
+      } else {
+        if (!entry.isIntersecting || !visibleEnough(entry)) continue;
+        consume(entry.target, target);
+      }
+      if (target.closest('.gallery-link:focus, .tool-groups ul:focus') || target.matches(':focus-within, :target, :target .period, :target .process')) continue;
+      if (target.id === 'works-title') videosReadyAt = now + 360;
+
+      let delay = 0;
+      if (target.matches('.gallery-link')) {
+        const row = Math.round(entry.boundingClientRect.top);
+        const column = rows.get(row) ?? 0;
+        rows.set(row, column + 1);
+        delay = [0, 80, 140, 200][column] ?? 0;
+        if (target.closest('.work-card')) delay += Math.max(0, videosReadyAt - now);
+      }
+      reveal(target, delay);
+    }
+  }, { threshold: [0, .05, .1, .15, .2, .35, .5] });
 
   for (const target of targets) {
     if (seen.has(target)) continue;
     const box = target.querySelector('.frame-reveal') ?? target;
     pending.set(box, target);
     observer.observe(box);
+    if (target.matches(textBlocks)) resetText.observe(target);
     if (target.matches('.gallery-link')) {
       target.addEventListener('focus', () => {
         consume(box, target);
@@ -126,7 +151,14 @@ media.add(motion, () => {
     }
   }
 
-  // Pause only one-shot entrances during native anchor scrolling. Reobserve
+  document.addEventListener('focusin', event => {
+    if (!(event.target instanceof HTMLElement)) return;
+    const scope = event.target.closest('.gallery-link, .tool-groups ul') ?? event.target;
+    scope.querySelectorAll('[data-slide]').forEach(el => el.removeAttribute('data-slide'));
+    scope.closest('[data-slide]')?.removeAttribute('data-slide');
+  }, { signal });
+
+  // Pause entrances during native anchor scrolling. Reobserve
   // from the actual landing point, including when the user interrupts the jump.
   function resume() {
     if (!navigating) return;
@@ -154,6 +186,7 @@ media.add(motion, () => {
     listeners.abort();
     clearTimeout(timer);
     observer.disconnect();
+    resetText.disconnect();
     targets.forEach(finish);
   };
 });
@@ -190,20 +223,33 @@ document.querySelectorAll('#pengalaman details').forEach(details =>
   details.addEventListener('toggle', () => ScrollTrigger.refresh())
 );
 
-// Fade the side light into the existing footer artwork as the contact section enters.
+// One background layer, with each transition anchored to its own sections.
 media.add(motion, () => {
+  gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: '[data-series="design"]',
+      start: 'top bottom',
+      endTrigger: '[data-series="photo"]',
+      end: 'top top',
+      scrub: true,
+    },
+  })
+    .to('.ember-light', { '--gallery-glow': 0.85, duration: 0.5 })
+    .to('.ember-light', { '--gallery-glow': 0, duration: 0.5 });
+
   gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: '#pengalaman',
       start: 'top bottom',
-      endTrigger: '#contact',
+      endTrigger: '#karya',
       end: () => `top ${navbar.clientHeight}px`,
       scrub: true,
     },
   })
-    .to('.ember-light', { opacity: 1, duration: 0.35 })
-    .to('.ember-light', { opacity: 0, duration: 0.5 }, 0.5);
+    .to('.ember-light', { '--experience-glow': 1, duration: 0.35 })
+    .to('.ember-light', { '--experience-glow': 0, duration: 0.5 }, 0.5);
 
   gsap.from('#contact .closing-wave', {
     opacity: 0.25,

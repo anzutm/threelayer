@@ -12,13 +12,16 @@ const { t, home, lang } = locale(Astro.url);
 interface Props { study?: string }
 const { study } = Astro.props;
 const split = study === 'b';
+const nameBreak = fullName.lastIndexOf(' ');
+const givenNames = fullName.slice(0, nameBreak);
+const surname = fullName.slice(nameBreak + 1);
 const routes = [
-  { path: 'multimedia/', title: 'Multimedia Designer', description: t.homeMultimedia },
-  { path: 'code/', title: 'Code', description: t.homeCode },
+  { path: 'multimedia/', key: 'media', title: 'Multimedia Designer', description: t.homeMultimedia },
+  { path: 'code/', key: 'code', title: 'Code', description: t.homeCode },
 ];
-const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}` : `ThreeLayer | ${t.portfolio}`;
+const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}` : `${fullName} | ThreeLayer · ${t.portfolio}`;
 ---
-<Layout title={title} description={t.homeDescription} sharePortrait={false}>
+<Layout title={title} description={t.homeDescription}>
   {study ? (
     <main id="main" tabindex="-1" class:list={['study', { split }]}>
       <div class="stage" aria-hidden="true"><StudySheets split={split} interactive={false} /></div>
@@ -50,17 +53,18 @@ const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}
   ) : (
     <main id="main" tabindex="-1" class="multimedia-page gateway">
       <header class="sheet gateway-bar">
-        <NavLogo />
+        <div class="brand"><NavLogo />ThreeLayer</div>
         <LanguageSwitch inline />
       </header>
-      <h1 class="sr-only">{t.choosePortfolio}</h1>
-      <nav class="sheet columns gateway-routes" aria-label={t.choosePortfolio}>
+      <div class="sheet columns identity">
+        <h1>{givenNames}{' '}<span>{surname}</span></h1>
+        <p class="identity-credit">{t.profession}<br /><span>{t.heroLocation}</span></p>
+      </div>
+      <nav class="sheet gateway-routes" aria-label={t.choosePortfolio}>
         {routes.map(route => (
-          <a href={home + route.path}>
-            <div>
-              <strong>{route.title}</strong>
-              <p>{route.description}</p>
-            </div>
+          <a data-route={route.key} href={home + route.path}>
+            <strong>{route.title}</strong>
+            <p>{route.description}</p>
             <span aria-hidden="true"><PixelArrow /></span>
           </a>
         ))}
@@ -142,55 +146,106 @@ const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}
   }
   .gateway {
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
     min-height: 100svh;
+    overflow: clip;
+  }
+  .gateway .gateway-bar, .brand {
+    display: flex;
+    align-items: center;
   }
   .gateway .gateway-bar {
-    position: relative;
-    inset: auto;
-    display: flex;
     justify-content: space-between;
-    align-items: center;
     min-height: var(--mast);
-    padding-block: 0;
-    border: 0;
   }
-  .gateway-bar :global(.nav-logo) { width: 2rem; }
+  .brand {
+    gap: .65rem;
+    font: 500 clamp(1.125rem, 1.6vw, 1.625rem)/1 var(--display);
+    letter-spacing: -.035em;
+  }
+  .brand :global(.nav-logo) { width: 1.75rem; }
   .gateway-bar :global(.languages) { border: 0; padding: 0; }
-  .gateway .gateway-routes {
-    align-self: center;
-    padding-block: clamp(2rem, 8svh, 6rem);
+  .identity {
+    align-content: center;
+    align-items: end;
+    row-gap: 1.25rem;
+    padding-block: clamp(2.5rem, 8svh, 6rem);
   }
-  .gateway-routes > a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: clamp(1.5rem, 5svh, 4rem) 0;
-    min-height: 44px;
-    border-block: 1px solid var(--portfolio-line);
-    grid-column: span 6;
+  .identity h1 {
+    grid-column: 1 / 9;
+    font: 500 clamp(3.125rem, min(10vw, 19svh), 10rem)/.91 var(--display);
+    letter-spacing: -.055em;
+    overflow-wrap: normal;
   }
-  .gateway-routes strong {
+  .identity h1 span {
     display: block;
-    font: 500 clamp(2.125rem, 5.7vw, 6rem)/.98 var(--display);
+    padding-left: 1.15em;
+    color: var(--accent);
+  }
+  .identity-credit {
+    grid-column: 9 / -1;
+    margin-bottom: .35rem;
+    font-size: clamp(1rem, 1.5vw, 1.375rem);
+    line-height: 1.35;
+  }
+  .identity-credit span { color: var(--muted); }
+  .gateway .gateway-routes { padding-bottom: clamp(1.5rem, 7svh, 5rem); }
+  .gateway-routes > a {
+    display: grid;
+    grid-template-columns: var(--columns);
+    column-gap: var(--gap);
+    align-items: baseline;
+    padding-block: clamp(1.125rem, 3.8svh, 2.75rem);
+    border-top: 1px solid var(--portfolio-line);
+  }
+  .gateway-routes > a:last-child { border-bottom: 1px solid var(--portfolio-line); }
+  .gateway-routes strong {
+    grid-column: 1 / 8;
+    font: 500 clamp(1.625rem, 3.6vw, 3.75rem)/1 var(--display);
     letter-spacing: -.045em;
   }
   .gateway-routes p {
-    margin-top: .55rem;
+    grid-column: 9 / 12;
     color: var(--muted);
-    font-size: clamp(.875rem, 1.25vw, 1.125rem);
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
   }
   .gateway-routes a > span {
-    flex: 0 0 auto;
+    grid-column: 12;
+    grid-row: 1;
+    justify-self: end;
     align-self: center;
     color: var(--accent);
-    width: clamp(1rem, 2.2vw, 2rem);
+    width: clamp(1rem, 1.8vw, 1.625rem);
   }
   .gateway-routes a:is(:hover, :focus-visible) strong { color: var(--accent); }
 
-  @media (width < 44rem) {
-    .gateway-routes > a { grid-column: 1 / -1; }
-    .gateway-routes > a + a { border-top: 0; }
+  @media (width < 36rem), (width < 48rem) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+    .identity h1, .identity-credit { grid-column: 1 / -1; }
+    .identity h1 { font-size: clamp(2.75rem, 14vw, 7rem); }
+    .identity h1 span { padding-left: .85em; }
+    .identity-credit { margin: 0; }
+    .gateway-routes > a { row-gap: .4rem; }
+    .gateway-routes :is(strong, p) { grid-column: 1 / 12; }
+    .gateway-routes a > span { grid-row: 1 / 3; }
+  }
+
+  @media (width < 36rem), (width < 48rem) and (orientation: portrait) {
+    .gateway { grid-template-rows: auto auto 1fr; }
+    .identity {
+      row-gap: 1rem;
+      padding-block: clamp(2rem, 9svh, 5rem) clamp(1.5rem, 4svh, 2.25rem);
+    }
+    .gateway .gateway-routes {
+      align-self: start;
+      padding-bottom: 1.5rem;
+    }
+    .gateway-routes > a { padding-block: clamp(1rem, 2.5svh, 1.5rem); }
+  }
+
+  @media (orientation: landscape) and (height < 32rem) {
+    .identity { padding-block: 1rem; }
+    .identity h1 { font-size: clamp(2.75rem, min(10vw, 17svh), 5rem); }
+    .gateway-routes > a { padding-block: .875rem; }
+    .gateway .gateway-routes { padding-bottom: 1rem; }
   }
 </style>

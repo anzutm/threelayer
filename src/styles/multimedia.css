@@ -1,12 +1,12 @@
 @font-face {
   font-family: 'Neue Montreal';
-  src: url('../assets/fonts/neue-montreal/NeueMontreal-Regular.otf') format('opentype');
+  src: url('../assets/fonts/neue-montreal/NeueMontreal-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Neue Montreal';
-  src: url('../assets/fonts/neue-montreal/NeueMontreal-Medium.otf') format('opentype');
+  src: url('../assets/fonts/neue-montreal/NeueMontreal-Medium.woff2') format('woff2');
   font-weight: 500;
   font-display: swap;
 }
@@ -98,12 +98,31 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .multimedia-page :is([data-slide]:not(h2), .process[data-play] .step, .period[data-roll]) {
+    animation: copy-enter 600ms var(--ease-out) var(--stagger, 0ms) backwards;
+  }
+  .multimedia-page :is(.chapter header p, .video-heading, .channels > p) { --stagger: 280ms; }
+  .multimedia-page :is(.process .step, .tool-groups li):nth-child(2) { --stagger: 120ms; }
+  .multimedia-page :is(.process .step, .tool-groups li):nth-child(3) { --stagger: 240ms; }
+  .multimedia-page .tool-groups li:nth-child(4) { --stagger: 360ms; }
+  @media (width >= 40rem) {
+    .work-card:nth-child(even), .series .item:nth-child(even) { --stagger: 80ms; }
+  }
+  @media (width >= 64rem) {
+    .work-card:nth-child(3n+1) { --stagger: 0ms; }
+    .work-card:nth-child(3n+2) { --stagger: 80ms; }
+    .work-card:nth-child(3n), .series .item:nth-child(3) { --stagger: 140ms; }
+    .series .item:nth-child(4) { --stagger: 200ms; }
+  }
   .multimedia-page .gallery-link[data-enter] .frame-reveal {
-    animation: gallery-enter 600ms var(--ease-out) var(--enter-delay) backwards;
+    animation: gallery-enter 360ms var(--ease-out) var(--enter-delay) backwards;
   }
 }
+@keyframes copy-enter {
+  from { transform: translateY(16px); opacity: 0; }
+}
 @keyframes gallery-enter {
-  from { opacity: .7; }
+  from { opacity: .85; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -167,10 +186,11 @@
   word-spacing: .04em;
   text-transform: uppercase;
   color: var(--accent);
-  padding-left: calc((100% + var(--gap)) / 4);
-  text-indent: calc((100% + var(--gap)) / -3);
+
 }
-.multimedia-page #contact-title::first-line { color: var(--text); }
+.multimedia-page #contact-title > span { display: block; }
+.multimedia-page #contact-title > span:first-child { color: var(--text); }
+.multimedia-page #contact-title > span + span { padding-left: calc((100% + var(--gap)) / 4); }
 .multimedia-page #contact .channels {
   grid-column: 1 / -1;
   display: grid;

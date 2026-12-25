@@ -1,4 +1,5 @@
 ---
+import ColorSweep from './ColorSweep.astro';
 import PixelArrow from './PixelArrow.astro';
 import { locale } from '../data/i18n';
 import { contact } from '../data/profile';
@@ -9,7 +10,14 @@ const { t } = locale(Astro.url);
 
 <section id="contact" class:list={[{ multimedia }]} aria-labelledby="contact-title">
   <div class="portfolio-container portfolio-divider contact-layout">
-    <h2 id="contact-title">{t.talk}<br />{t.talkEnd}</h2>
+    {multimedia ? (
+      <h2 id="contact-title" aria-label={t.talk + ' ' + t.talkEnd}>
+        <ColorSweep text={t.talk} />{' '}
+        <ColorSweep text={t.talkEnd} offset={t.talk.replaceAll(' ', '').length} />
+      </h2>
+    ) : (
+      <h2 id="contact-title">{t.talk}<br />{t.talkEnd}</h2>
+    )}
     <div class="channels">
       <p class="text-body text-muted">{t.contactLead}</p>
       <a class="email" href={`mailto:${contact.email}`}>{contact.email}<PixelArrow /></a>

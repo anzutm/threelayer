@@ -17,19 +17,26 @@ export function getStaticPaths() {
 const { lang, t, home } = locale(Astro.url);
 const work = getAllWorks(lang).find(item => item.slug === Astro.params.slug);
 if (!work) throw new Error(`Unknown project: ${Astro.params.slug}`);
+const shareImage = 'cover' in work ? work.cover : 'clips' in work ? work.clips[0].cover : undefined;
+const shareAlt = shareImage ? ('alt' in work && work.alt ? work.alt : work.title) : undefined;
 const portfolio = work.category === 'Code' ? 'code' : 'multimedia';
 const isMultimedia = portfolio === 'multimedia';
 const archive = home + 'multimedia/archive/?category=' + (work.category === 'Video' ? 'video' : 'design');
-const gallery = home + portfolio + '/#' + ('id' in work ? work.id : 'karya');
+const archiveIds = work.category !== 'Video' ? undefined
+  : 'clips' in work ? work.clips.map(clip => clip.id).join(' ') : work.slug;
+const anchor = 'id' in work ? (work.id === 'design' ? 'selected-design' : work.id) : 'karya';
+const gallery = home + portfolio + '/#' + anchor;
 ---
 
-<Layout title={`${work.title} | ${fullName}`} description={work.description}>
+<Layout title={`${work.title} | ${fullName}`} description={work.description} shareImage={shareImage} shareAlt={shareAlt}>
   <Fragment slot="head">{isMultimedia && <WorkTransition />}</Fragment>
   <div class="multimedia-page editorial-detail">
     <header>
       <div class="sheet detail-bar">
         <a href={home} aria-label={t.choosePortfolio}><NavLogo /></a>
-        <a class="back text-label" href={gallery}><PixelArrow direction="back" />{t.backWork}</a>
+        <a class="back text-label" href={gallery} data-archive-ids={archiveIds}>
+          <PixelArrow direction="back" /><span data-archive-label={t.backArchive}>{t.backWork}</span>
+        </a>
         <LanguageSwitch inline />
       </div>
     </header>
@@ -75,6 +82,27 @@ const gallery = home + portfolio + '/#' + ('id' in work ? work.id : 'karya');
   </div>
 </Layout>
 
+<script>
+  const back = document.querySelector<HTMLAnchorElement>('.back[data-archive-ids]');
+  const params = new URLSearchParams(location.search);
+  const entry = params.get('archive');
+  // Only a catalogued card for this project can change the return destination.
+  if (back && entry && back.dataset.archiveIds?.split(' ').includes(entry)) {
+    const archive = document.querySelector<HTMLAnchorElement>('.detail-footer a')!;
+    const label = back.querySelector<HTMLElement>('[data-archive-label]')!;
+    const origin = new URLSearchParams({ archive: entry });
+    const filtered = params.get('category') === 'video';
+    if (filtered) origin.set('category', 'video');
+    archive.search = filtered ? '?category=video' : '';
+    archive.hash = 'video-' + entry;
+    back.href = archive.href;
+    label.textContent = label.dataset.archiveLabel!;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.detail-bar .languages a')) {
+      link.search = origin.toString();
+    }
+  }
+</script>
+
 <style>
   .editorial-detail { min-height: 100svh; }
   .editorial-detail .detail-bar { min-height: var(--mast); }
@@ -110,7 +138,7 @@ const gallery = home + portfolio + '/#' + ('id' in work ? work.id : 'karya');
   .detail-bar { gap: clamp(.5rem, 2vw, 2rem); padding-block:  .75rem; }
   a { min-height: var(--spacing-control); }
   .back { margin-left: auto; gap: .5rem; }
-  span, .back:is(:hover, :focus-visible) { color: var(--color-primary); }
+  .title-block span, .back:is(:hover, :focus-visible) { color: var(--color-primary); }
   .back :global(svg) { color: var(--accent); flex: none; }
   .detail-layout { align-items: start; }
   .visual { min-width: 0; }

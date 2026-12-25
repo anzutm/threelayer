@@ -6,24 +6,26 @@ Dokumen ini mencatat perilaku yang bermula di M1 dan masih digunakan di halaman 
 
 [M5.1](m5-PLAN.md) menjeda pemicu sekali putar selama guliran tautan bagian. Setelah berhenti, termasuk jika dibatalkan, pemicu memeriksa posisi aktual. Uji Lihat karya lalu gulir balik ke Tentang. Pastikan ikon masih dapat bergerak, teks stabil dan poster di luar area geser menunggu giliran.
 
-- [M4.1](m4-PLAN.md) mengganti pembuka logo dengan sapuan warna pada nama dan judul Tentang. Uji Tab saat pembuka berjalan, lalu berhenti menggulir ketika judul masuk layar. Keduanya harus selesai tanpa diputar ulang.
+- [M6](m6-PLAN.md) menggerakkan nama dan judul per huruf. Tab menuntaskan pembuka. Judul bagian dapat masuk lagi saat kembali dari bawah batas layar.
 - Tahap kedua menambahkan Lenis dan GSAP ScrollTrigger pada Multimedia ID dan EN. Uji roda mouse sambil membuka menu, tautan langsung ke `#karya`, dan Escape. Pada desktop, cek posisi panorama di bawah navbar ketika bio masuk serta urutan foto saat menggulir balik. Aktifkan pengurangan gerak saat halaman terbuka untuk memastikan efek berhenti.
 - Tahap pertama animasi Multimedia ID dan EN memakai CSS. Saat menguji, gulir maju dan mundur dari Hero ke Tentang untuk memeriksa paralaks dan kemunculan judul per huruf. Pastikan nama terbaca utuh dan tautan tetap dapat diakses dengan keyboard saat animasi berlangsung.
 
-- Tautan lewati navigasi berasal dari Layout dan menuju `#main` di semua halaman. Logo navbar menuju beranda sesuai bahasa. Di Multimedia, tautan utama menuju `#about`, `#karya`, `#pengalaman`, `#tools` dan `#contact`.
+- Tautan lewati navigasi berasal dari Layout dan menuju `#main` di semua halaman. Logo navbar menuju beranda sesuai bahasa. Di Multimedia, tautan utama menuju `#about`, `#pengalaman`, `#karya`, `#tools` dan `#contact`.
 - [MultimediaNav](../src/components/MultimediaNav.astro) menyediakan dialog layar penuh dan navigasi cadangan tanpa JavaScript. Tautan Arsip karya berada di bawah lima bagian menu. Dari arsip, kelima tautan kembali ke bagian terkait di Multimedia. Pada Code, [Navbar](../src/components/Navbar.astro) mengikuti inset dan warna editorial serta mengukur tinggi aktual untuk offset gulir. Menu berpindah ke baris kedua di bawah 58rem. Pada tinggi layar maksimal 28rem, navbar ikut bergulir.
-- [Multimedia](../src/pages/multimedia.astro) memperbarui `aria-current` pada navbar dan menyorot nomor bagian aktif. [Pemilih bahasa](../src/components/LanguageSwitch.astro) mempertahankan jalur proyek saat berpindah antara rute Inggris dan padanannya di `/id/`. Arsip mempertahankan parameter kategori saat JavaScript aktif. Fragmen bagian tidak diteruskan.
+- [Multimedia](../src/pages/multimedia.astro) memperbarui `aria-current` pada navbar dan menyorot nomor bagian aktif. [Pemilih bahasa](../src/components/LanguageSwitch.astro) mempertahankan jalur proyek saat berpindah antara rute Inggris dan padanannya di `/id/`. Arsip mempertahankan parameter kategori saat JavaScript aktif. Di Multimedia, periksa bahwa bahasa di navbar dan dialog mengarah ke bagian atau baris video yang sedang dibaca, termasuk setelah berpindah dari detail. Uji juga `#selected-design`, `#selected-photo` dan Kontak Code.
 - [Hero](../src/components/Hero.astro) menampilkan label profesi, nama lengkap dan deskripsi di atas potret selebar layar. Potret menautkan Karya. Tindakannya adalah Lihat karya / View work, Unduh CV / Download CV, dan Email.
 - Navbar kedua jalur menampilkan logo, tautan pindah jalur, dan pemilih bahasa. Navbar Code menyediakan tautan kontak.
 - Beranda utama memakai tipografi, warna, dan kisi editorial Multimedia untuk dua pilihan jalur. Studi graphite A/B melalui [StudySheets](../src/components/StudySheets.astro) tersedia di mode pengembangan. Kontak kedua jalur memakai [ember.svg](../src/assets/ember.svg) tanpa animasi. [Catatan M3](m3-PLAN.md) menjelaskan palet dan varian statis. Kanvas berhenti di luar layar dan SVG gelombang tampil saat pengurangan gerak aktif.
 
 ## Profil dan galeri
 
-[M4.2](m4-PLAN.md) memperluas sapuan ke Karya, Pengalaman dan Perangkat. Kartu muncul sekali per baris. Periksa sorotan saat fokus berpindah sebelum animasi selesai. Dari detail Multimedia, tautan kembali menargetkan ID tautan video atau desain di bawah navbar. Tautan menu dan arsip tetap menuju `#karya`.
+[M5.2](m5-PLAN.md) menyelaraskan label Video dengan deskripsi Karya. Bandingkan guliran langsung ke baris pertama dengan guliran yang berhenti sejenak setelah judul terlihat. Gambar yang masuk belakangan harus segera bertambah terang. Uji Tab pada label Video dan kartu pertama selama animasi.
+
+Teks Karya, Pengalaman dan Perangkat naik bertahap. Periksa kemunculan ulang judul setelah keluar lewat bawah layar. Sampul kartu muncul sekali per baris. Periksa sorotan saat fokus berpindah sebelum animasi selesai. Dari detail Multimedia, tautan kembali menargetkan kartu video atau awal Desain di bawah navbar. Dari arsip, uji kedua klip Motion Logo melalui dialog, ganti bahasa di detail lalu kembali ke klip asal. Uji juga Reels dan riwayat Back/Forward setelah mengganti filter. Tautan menu dan arsip tetap menuju `#karya`.
 
 [Tentang](../src/components/About.astro) menampilkan tiga tahap proses kerja di atas potret panorama. Pada desktop, bio dan akses kontak berada di kiri, sedangkan pendidikan dan fokus di kanan. Baris lokasi berada di Hero.
 
-[Galeri pilihan](../src/components/SelectedGallery.astro) membuka gambar WebP saat poster atau foto dipilih. Judul kategori menuju arsip terfilter. Tautan Lihat semua karya membuka seluruh arsip. Tautan di bawah poster menuju detail desain antarmuka.
+[Galeri pilihan](../src/components/SelectedGallery.astro) membuka gambar WebP saat poster atau foto dipilih. Judul kategori menuju arsip terfilter. Tautan Lihat semua karya membuka seluruh arsip. Tautan di bawah video dan poster masing-masing membuka arsip Video dan Desain.
 
 Setiap [kartu video](../src/components/WorkCard.astro) berisi satu tautan yang membungkus visual bila tersedia, kategori, tahun, judul, peran dan software bila tersedia. Panah menandai bahwa kartu dapat dibuka. Fokus keyboard dan sorotan penunjuk memberi umpan balik visual. [WorkTransition](../src/components/WorkTransition.astro) menghubungkan sampul ke detail menggunakan slug yang sama saat browser mendukungnya dan gerak diizinkan.
 

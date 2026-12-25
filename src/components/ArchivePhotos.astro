@@ -13,13 +13,12 @@ const photos = await Promise.all(entries.map(async entry => {
 }));
 ---
 
-<ul class="photo-grid columns" data-archive-group="photo" role="list" aria-label={t.categories.photo}>
-  {photos.map(({ src, alt, href }, index) => (
+<ul class="photo-grid archive-grid" data-archive-group="photo" role="list" aria-label={t.categories.photo}>
+  {photos.map(({ src, alt, href }) => (
     <li data-category="photo">
       <a href={href} data-photo data-caption={alt}>
-        <Image src={src} alt={alt} width={1440} widths={[400, 720, 1080, 1440]}
-          sizes={index % 4 === 0 || index % 4 === 3 ? '(max-width: 639px) 92vw, (min-width: 112rem) 1080px, 61vw'
-            : '(max-width: 639px) 66vw, (min-width: 112rem) 535px, 30vw'} loading="lazy" decoding="async" />
+        <Image src={src} alt={alt} width={1080} widths={[240, 400, 640, 900, 1080]}
+          sizes="(min-width: 112rem) 525px, (min-width: 64rem) 30vw, 46vw" quality={72} loading="lazy" decoding="async" />
       </a>
     </li>
   ))}
@@ -60,21 +59,23 @@ const photos = await Promise.all(entries.map(async entry => {
     let touch: { x: number; y: number } | undefined;
 
     function showPhoto(index: number) {
-      current = (index + links.length) % links.length;
-      const link = links[current];
+      const visible = links.filter(link => link.getClientRects().length > 0);
+      if (!visible.length) return;
+      current = (index + visible.length) % visible.length;
+      const link = visible[current];
       image.src = link.href;
       image.alt = link.dataset.caption ?? '';
       caption.textContent = image.alt;
       fullImage.href = link.href;
-      count.textContent = (current + 1) + ' / ' + links.length;
+      count.textContent = (current + 1) + ' / ' + visible.length;
     }
 
-    links.forEach((link, index) => {
+    links.forEach(link => {
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        showPhoto(index);
+        showPhoto(links.filter(item => item.getClientRects().length > 0).indexOf(link));
         viewer.showModal();
       });
     });
@@ -112,19 +113,9 @@ const photos = await Promise.all(entries.map(async entry => {
 </script>
 
 <style>
-  .photo-grid {
-    align-items: center;
-    row-gap: clamp(1.5rem, 4vw, 4rem);
-    padding-block: clamp(1rem, 3vw, 3rem) clamp(3rem, 7vw, 9rem);
-    border-top: 1px solid var(--portfolio-line);
-  }
-  .photo-grid[hidden] { display: none; }
-  li:nth-child(4n + 1) { grid-column: 1 / 9; }
-  li:nth-child(4n + 2) { grid-column: 10 / -1; }
-  li:nth-child(4n + 3) { grid-column: 2 / 6; }
-  li:nth-child(4n + 4) { grid-column: 6 / -1; }
-  li a { display: block; }
-  li img { width: 100%; height: auto; }
+  .photo-grid { border-top: 1px solid var(--portfolio-line); }
+  li a { display: block; aspect-ratio: 4 / 3; }
+  li img { width: 100%; height: 100%; object-fit: cover; }
   .photo-viewer {
     inset: 0;
     width: 100%;
@@ -161,9 +152,6 @@ const photos = await Promise.all(entries.map(async entry => {
   .viewer-caption { font-size: clamp(.875rem, 1.5vw, 1.125rem); flex-wrap: wrap; padding-top: .5rem; }
   .viewer-caption p { color: var(--muted); }
   @media (width < 40rem) {
-    li:nth-child(n) { grid-column: 1 / -1; }
-    li:nth-child(4n + 2) { grid-column: 5 / -1; }
-    li:nth-child(4n + 3) { grid-column: 1 / 9; }
     .viewer-stage { grid-template-rows: minmax(0, 1fr) auto; }
     .viewer-stage img { grid-area: 1 / 1 / 2 / -1; }
     .previous { grid-area: 2 / 1; }

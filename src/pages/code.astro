@@ -28,6 +28,22 @@ const { t } = locale(Astro.url);
   </div>
 </Layout>
 
+<script>
+  const languages = document.querySelectorAll<HTMLAnchorElement>('#navbar .languages a');
+  const contact = document.getElementById('contact')!;
+  function updateLanguageLinks() {
+    const atContact = contact.getBoundingClientRect().top < innerHeight / 3 ||
+      (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
+    const hash = atContact ? '#contact' : '';
+    for (const link of languages) {
+      if (link.hash !== hash) link.hash = hash;
+    }
+  }
+  addEventListener('scroll', updateLanguageLinks, { passive: true });
+  addEventListener('resize', updateLanguageLinks);
+  updateLanguageLinks();
+</script>
+
 <style>
   .code-page :global(.portfolio-navbar) { background: var(--canvas); }
   .code-page :global(.nav-layout),

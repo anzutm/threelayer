@@ -10,11 +10,11 @@ Astro menghasilkan 24 halaman statis. Inggris adalah bahasa default dan Indonesi
 
 | Bagian | Informasi dan tindakan |
 | --- | --- |
-| Beranda | Pilih jalur Multimedia Designer atau Code. |
+| Beranda | [M6.1](m6-PLAN.md) memperkenalkan Fajar Adillah Darwis dan pilihan Multimedia Designer atau Code. |
 | Hero Multimedia | Kenali bidang kerja Fajar, buka Karya dari tautan atau potret, unduh CV, atau buka email. |
 | 01 Tentang | Ikuti proses kerja dari syuting hingga motion graphics, lalu lihat potret, bio, pendidikan, fokus dan tautan kolaborasi. |
-| 02 Karya pilihan | Lihat enam karya video, tiga poster dan 12 foto. Buka arsip per kategori, seluruh arsip, atau salah satu dari tujuh detail proyek. |
-| 03 Pengalaman | Baca pengalaman di Afila Media Karya dan Sangmata Creative serta buka rincian kontribusi. |
+| 02 Pengalaman | Baca pengalaman di Afila Media Karya dan Sangmata Creative serta buka rincian kontribusi. |
+| 03 Karya pilihan | Lihat enam karya video, empat poster dan 12 foto. Buka arsip per kategori, seluruh arsip, atau salah satu dari enam detail video. |
 | 04 Perangkat kerja | Telusuri perangkat lunak video, motion, desain visual, dan antarmuka. |
 | 05 Kontak | Buka email atau LinkedIn, salin alamat email bila tersedia, lalu akses CV dan tautan kembali ke atas. |
 | Code | Lihat sampul dan peran koordinasi Fajar dalam kisi editorial, lalu buka detail Website HIMATIK PNUP. |
@@ -22,7 +22,7 @@ Astro menghasilkan 24 halaman statis. Inggris adalah bahasa default dan Indonesi
 
 ## Inventaris proyek
 
-Tujuh karya Multimedia dirujuk dari [Multimedia](../src/pages/multimedia.astro). HIMATIK tampil di [Code](../src/pages/code.astro). Kolom kartu menjelaskan media proyek. Detail desain diakses lewat tautan teks di bawah tiga poster. Kolom sumber mencatat rasio proyek di [data karya](../src/data/works.ts).
+Enam video dirujuk dari [Multimedia](../src/pages/multimedia.astro). HIMATIK tampil di [Code](../src/pages/code.astro). Kolom kartu menjelaskan media proyek. Tautan di bawah empat poster membuka arsip Desain. Slug detail desain tetap tersedia untuk tautan lama. Kolom sumber mencatat rasio proyek di [data karya](../src/data/works.ts).
 
 | Karya | Slug | Tahun | Kartu | Sumber |
 | --- | --- | --- | --- | --- |

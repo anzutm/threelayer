@@ -69,13 +69,13 @@ let order = 0;
     letter-spacing: -.04em;
     text-wrap: pretty;
   }
-  .subtitle { margin-top: .7rem; line-height: 1.25; }
+  .subtitle { margin-top: .625rem; line-height: 1.35; text-wrap: balance; }
   .location { font-size: .9375rem; margin-top: .35rem; }
   .notes { grid-column: 9 / -1; color: var(--muted); }
   .subtitle, .notes { font-size: var(--copy-size); }
-  @media (width < 52rem) {
+  @media (width < 64rem) {
     article { row-gap: 1rem; }
-    .period.portfolio-meta { grid-column: 1 / -1; }
+    .period.portfolio-meta { grid-column: 2 / -1; padding-left: 0; }
     .position { grid-column: 2 / 7; }
     .notes { grid-column: 7 / -1; }
   }

@@ -1,6 +1,6 @@
 # M5 · Ritme animasi Multimedia
 
-**Status** — M5.1 diterapkan secara lokal. M5.2 menunggu tinjauan. Kerjakan satu batch per persetujuan.
+**Status** — M5.1 sampai M5.3 diterapkan secara lokal. [Audit M5.4](m5-AUDIT.md) selesai di Chromium lokal. Uji perangkat fisik, pembaca layar dan tinjauan pemilik masih terbuka. Kerjakan satu batch per persetujuan.
 
 **Tujuan** — Pengunjung sempat melihat urutan judul, deskripsi dan karya meski berhenti di tepi layar, menggulir cepat, atau memakai tautan bagian. Teks yang sudah terbaca tetap terlihat. Tautan langsung, fokus keyboard dan gulir sentuh tetap responsif.
 
@@ -43,11 +43,23 @@ Gunakan momen 6,75–8 detik pada rekaman Aren sebagai acuan urutan visual. Mula
 
 **Lulus bila** judul terbaca sebelum label kategori menarik perhatian, gambar pertama tidak tertahan redup, dan susunan satu kolom tidak mewarisi jeda baris desktop. Tinjau rekaman kecepatan normal dan cuplikan per frame.
 
+### Hasil lokal M5.2
+
+- Label Video dan deskripsi mulai bersamaan setelah 280 ms. Video pertama yang masuk bersama judul mulai setelah 360 ms dengan opasitas 85%. Jeda 0, 80 dan 140 ms hanya berlaku bagi gambar yang muncul bersamaan dalam satu baris.
+- Build menghasilkan 24 halaman. Chromium ID dan EN pada lebar 320, 390, 768 dan 1440 px memverifikasi waktu masuk, fokus langsung dan pengurangan gerak. Rekaman perbandingan desktop dan ponsel mencakup guliran biasa dan jeda setelah judul.
+
 ## M5.3 · Peralihan latar galeri
 
 Galeri mengisi sekitar separuh tinggi halaman pada dua ukuran yang diaudit. Bandingkan versi M5.2 dengan satu variasi pendar Ember di belakang konten saat pengunjung beralih dari video, melewati poster, menuju fotografi. Gunakan lapisan yang tersedia. Biarkan warna media tetap asli. Hubungkan perubahan opasitas ke posisi gulir dua arah dan pertahankan gelombang penutup M4.3.
 
 **Lulus bila** posisi yang sama menghasilkan intensitas yang sama ketika gulir dibalik, tulisan tetap kontras dan tidak ada kilatan saat ukuran layar berubah. Bandingkan hasil pada posisi gulir yang sama. Pertahankan latar M5.2 jika variasi baru mengganggu karya.
+
+### Hasil lokal M5.3
+
+- Variasi pendar dipertahankan. Lapisan di belakang konten naik dari 0 hingga 85% lalu memudar mengikuti posisi Desain dan Fotografi. Pendar Pengalaman dan gelombang penutup tetap terpisah dari gerak galeri.
+- Perbandingan 1280 × 720 dan 390 × 844 memakai lintasan gulir dan posisi yang sama. Sampel 184 × 170 px di dalam poster pertama identik sebelum dan sesudah. Cuplikan ini memperlihatkan perbedaan visual tanpa mengukur laju bingkai perangkat.
+- Build menghasilkan 24 halaman. Chromium ID dan EN pada lebar 320, 390, 768, 844 dan 1440 px menunjukkan opasitas yang sama saat arah gulir dibalik, gelombang akhir tampil penuh dan pengurangan gerak menonaktifkan pendar. Saat ukuran desktop berubah antara 1170 dan 1280 px di tengah galeri, lapisan tidak berkedip ke nol.
+- Uji keyboard, menu, tautan gambar dan detail, CV serta rincian pekerjaan lulus. Salin email memakai simulasi clipboard. Pengujian perangkat fisik dan performa tetap dijadwalkan pada M5.4.
 
 ## M5.4 · Pengujian akhir dan performa
 

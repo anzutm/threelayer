@@ -15,31 +15,31 @@ const titleId = 'work-title-' + work.id;
 
 <article class="work-card" aria-labelledby={titleId}>
   <a id={work.id} class="gallery-link" href={home + 'works/' + work.slug + '/'} aria-labelledby={titleId}>
-    <div class="frame-reveal" style={`--cover-name: cover-${work.slug}`}>
-      <ProjectFrame work={work} gallery />
-    </div>
-    <div class="caption">
+    <div>
+      <div class="frame-reveal" style={`--cover-name: cover-${work.slug}`}>
+        <ProjectFrame work={work} gallery />
+      </div>
       <p class="work-meta portfolio-meta">
         {work.category}
         {'year' in work && <span class="year">{work.year}</span>}
       </p>
-      <h4 id={titleId}>{work.title}<PixelArrow /></h4>
-      <div class="notes">
-        <p class="description text-body">{work.description}</p>
-        {'role' in work && (
-          <p class="role text-description">
-            {work.id === 'design' && <span class="portfolio-meta">{t.role}</span>}
-            {work.role}
-          </p>
-        )}
-        {'tools' in work && <p class="text-description">{work.tools}</p>}
-      </div>
+      <h4 id={titleId}><span>{work.title}</span><PixelArrow /></h4>
+    </div>
+    <p class="description text-body">{work.description}</p>
+    <div class="notes">
+      {'role' in work && (
+        <p class="role text-description">
+          <span class="portfolio-meta">{t.role}</span>
+          {work.role}
+        </p>
+      )}
+      {'tools' in work && <p class="text-description">{work.tools}</p>}
     </div>
   </a>
 </article>
 
 <style>
-  article { grid-column: span 6; }
+  article { grid-column: span 4; }
   a { display: block; color: var(--text); }
   .frame-reveal { margin-bottom: 1.25rem; }
   .work-meta { display: flex; gap: .75rem; }
@@ -52,13 +52,25 @@ const titleId = 'work-title-' + work.id;
     margin-top: .625rem;
     font: 500 clamp(1.5rem, 2.35vw, 2.625rem)/1.04 var(--display);
     letter-spacing: -.045em;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   h4 :global(svg) { flex: none; width: .62em; margin-top: .06em; }
-  .notes { max-width: 48ch; margin-top: 1.25rem; font-size: var(--copy-size); }
-  .description { color: var(--muted); }
-  .role { margin-top: 1rem; color: var(--text); }
-  .role .portfolio-meta { margin-right: .6rem; }
+  .notes, .description { max-width: 48ch; }
+  .description { margin-top: 1.25rem; color: var(--muted); }
+  @supports (grid-template-rows: subgrid) {
+    @media (width >= 40rem) {
+      /* Align the heading block, description and credits across each row. */
+      article, a {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+      }
+      article { align-self: stretch; }
+    }
+  }
+  .role { display: flex; align-items: baseline; gap: .6rem; margin-top: 1rem; color: var(--text); }
+  .role .portfolio-meta { flex: none; color: var(--muted); }
   .notes > .text-description { font-size: max(1rem, .92em); }
   a:focus-visible h4 { color: var(--accent); }
   @media (hover: hover) and (pointer: fine) {
@@ -67,7 +79,10 @@ const titleId = 'work-title-' + work.id;
       a:not(:focus-visible) h4 { transition: color var(--motion-standard); }
     }
   }
-  @media (width < 52rem) {
+  @media (width < 64rem) {
+    article { grid-column: span 6; }
+  }
+  @media (width < 40rem) {
     article { grid-column: 1 / -1; }
   }
 </style>
