@@ -4,6 +4,10 @@ Dokumen ini mencatat perilaku yang bermula di M1 dan masih digunakan di halaman 
 
 ## Navigasi dan Hero
 
+- [M4.1](m4-PLAN.md) mengganti pembuka logo dengan sapuan warna pada nama dan judul Tentang. Uji Tab saat pembuka berjalan, lalu berhenti menggulir ketika judul masuk layar. Keduanya harus selesai tanpa diputar ulang.
+- Tahap kedua menambahkan Lenis dan GSAP ScrollTrigger pada Multimedia ID dan EN. Uji roda mouse sambil membuka menu, tautan langsung ke `#karya`, dan Escape. Pada desktop, cek posisi panorama di bawah navbar ketika bio masuk serta urutan foto saat menggulir balik. Aktifkan pengurangan gerak saat halaman terbuka untuk memastikan efek berhenti.
+- Tahap pertama animasi Multimedia ID dan EN memakai CSS. Saat menguji, gulir maju dan mundur dari Hero ke Tentang untuk memeriksa paralaks dan kemunculan judul per huruf. Pastikan nama terbaca utuh dan tautan tetap dapat diakses dengan keyboard saat animasi berlangsung.
+
 - Tautan lewati navigasi berasal dari Layout dan menuju `#main` di semua halaman. Logo navbar menuju beranda sesuai bahasa. Di Multimedia, tautan utama menuju `#about`, `#karya`, `#pengalaman`, `#tools` dan `#contact`.
 - [MultimediaNav](../src/components/MultimediaNav.astro) menyediakan dialog layar penuh dan navigasi cadangan tanpa JavaScript. Tautan Arsip karya berada di bawah lima bagian menu. Dari arsip, kelima tautan kembali ke bagian terkait di Multimedia. Pada Code, [Navbar](../src/components/Navbar.astro) mengikuti inset dan warna editorial serta mengukur tinggi aktual untuk offset gulir. Menu berpindah ke baris kedua di bawah 58rem. Pada tinggi layar maksimal 28rem, navbar ikut bergulir.
 - [Multimedia](../src/pages/multimedia.astro) memperbarui `aria-current` pada navbar dan menyorot nomor bagian aktif. [Pemilih bahasa](../src/components/LanguageSwitch.astro) mempertahankan jalur proyek saat berpindah antara rute Inggris dan padanannya di `/id/`. Arsip mempertahankan parameter kategori saat JavaScript aktif. Fragmen bagian tidak diteruskan.
@@ -12,6 +16,8 @@ Dokumen ini mencatat perilaku yang bermula di M1 dan masih digunakan di halaman 
 - Beranda utama memakai tipografi, warna, dan kisi editorial Multimedia untuk dua pilihan jalur. Studi graphite A/B melalui [StudySheets](../src/components/StudySheets.astro) tersedia di mode pengembangan. Kontak kedua jalur memakai [ember.svg](../src/assets/ember.svg) tanpa animasi. [Catatan M3](m3-PLAN.md) menjelaskan palet dan varian statis. Kanvas berhenti di luar layar dan SVG gelombang tampil saat pengurangan gerak aktif.
 
 ## Profil dan galeri
+
+[M4.2](m4-PLAN.md) memperluas sapuan ke Karya, Pengalaman dan Perangkat. Kartu muncul sekali per baris. Periksa sorotan saat fokus berpindah sebelum animasi selesai. Dari detail Multimedia, tautan kembali menargetkan ID tautan video atau desain di bawah navbar. Tautan menu dan arsip tetap menuju `#karya`.
 
 [Tentang](../src/components/About.astro) menampilkan tiga tahap proses kerja di atas potret panorama. Pada desktop, bio dan akses kontak berada di kiri, sedangkan pendidikan dan fokus di kanan. Baris lokasi berada di Hero.
 
@@ -22,6 +28,8 @@ Setiap [kartu video](../src/components/WorkCard.astro) berisi satu tautan yang m
 [ProjectFrame](../src/components/ProjectFrame.astro) menampilkan poster media sosial Afila sebagai karya terkait dan frame Legaltag di galeri. Detail Legaltag menyediakan pemutar video bawaan. Smartick, profil perusahaan Afila, dan profil TIK PNUP menampilkan poster lokal di detail. Saat poster dipilih, pemutar YouTube dimuat. Tautan langsung tersedia. [MediaPlaceholder](../src/components/MediaPlaceholder.astro) mempertahankan sampul sementara 16:10 di Code. Halaman detail menyediakan deskripsi, tahun, peran, software bila tersedia, pilihan bahasa dan tautan kembali ke bagian karya di jalur asal.
 
 ## Riwayat dan kontak
+
+[M4.3](m4-PLAN.md) menggerakkan salinan digit tahun sekali. Salin periode saat angka bergerak dan bandingkan dengan data profil. Buka rincian pekerjaan, gulir menuju Kontak, lalu kembali ke Pengalaman. Pastikan pendar mengikuti posisi baru, gelombang muncul penuh dan tautan footer tetap dapat diakses.
 
 - [Pengalaman](../src/components/Experience.astro) memakai linimasa dengan robot dekoratif yang mengikuti guliran. Setiap pekerjaan memiliki ringkasan dan elemen `details` untuk kontribusi tambahan.
 - [Tools](../src/components/Tools.astro) mengelompokkan Adobe Premiere Pro, Adobe After Effects dan CapCut untuk video serta motion. Adobe Photoshop dan Figma berada di kelompok desain visual dan antarmuka.

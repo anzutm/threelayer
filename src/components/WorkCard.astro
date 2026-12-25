@@ -13,8 +13,8 @@ const { home, t } = locale(Astro.url);
 const titleId = 'work-title-' + work.id;
 ---
 
-<article id={work.id} class="work-card" aria-labelledby={titleId}>
-  <a href={home + 'works/' + work.slug + '/'} aria-labelledby={titleId}>
+<article class="work-card" aria-labelledby={titleId}>
+  <a id={work.id} class="gallery-link" href={home + 'works/' + work.slug + '/'} aria-labelledby={titleId}>
     <div class="frame-reveal" style={`--cover-name: cover-${work.slug}`}>
       <ProjectFrame work={work} gallery />
     </div>
@@ -61,13 +61,11 @@ const titleId = 'work-title-' + work.id;
   .role .portfolio-meta { margin-right: .6rem; }
   .notes > .text-description { font-size: max(1rem, .92em); }
   a:focus-visible h4 { color: var(--accent); }
-  @media (prefers-reduced-motion: no-preference) {
-    h4, h4 :global(svg) { transition: translate .35s var(--ease-out), color var(--motion-standard); }
-    a:is(:hover, :focus-visible) h4 { translate: .1em 0; }
-    a:is(:hover, :focus-visible) h4 :global(svg) { translate: -.1em -.12em; }
-  }
-  @media (hover:hover) and (pointer:fine) {
+  @media (hover: hover) and (pointer: fine) {
     a:hover h4 { color: var(--accent); }
+    @media (prefers-reduced-motion: no-preference) {
+      a:not(:focus-visible) h4 { transition: color var(--motion-standard); }
+    }
   }
   @media (width < 52rem) {
     article { grid-column: 1 / -1; }

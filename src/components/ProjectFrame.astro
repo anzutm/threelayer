@@ -165,9 +165,9 @@ const clips = 'clips' in work
     .reels-detail { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
   }
   .original :global(canvas) { opacity: .35; }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .original img { transition: transform .65s var(--ease-out); }
-    :global(a:is(:hover, :focus-visible)) .original:not(.reels-pair) img { transform: scale(1.018); }
+    :global(a:hover) .original:not(.reels-pair) img { transform: scale(1.018); }
   }
   .interactive::before, .placeholder .preview::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
   .interactive::before {

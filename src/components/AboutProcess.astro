@@ -34,13 +34,15 @@ const { aboutProcess } = locale(Astro.url).t;
 <script>
   const process = document.querySelector('#about .process');
   if (process && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    const visibilityThreshold = .35;
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      if (!entry.isIntersecting || entry.intersectionRatio < visibilityThreshold) return;
       observer.disconnect();
       if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
         entry.target.setAttribute('data-play', '');
       }
-    }, { threshold: .35 });
+    }, { threshold: visibilityThreshold });
     observer.observe(process);
   }
 </script>
@@ -50,7 +52,7 @@ const { aboutProcess } = locale(Astro.url).t;
     grid-column: 4 / -1;
     display: grid;
     row-gap: .12em;
-    font-size: min(5.15vw, 5.75rem);
+    font-size: min(3vw, 3.375rem);
     line-height: 1.08;
     letter-spacing: -.035em;
   }
@@ -62,24 +64,17 @@ const { aboutProcess } = locale(Astro.url).t;
   .keyframe { transform-origin: 50% 75%; }
 
   @media (width < 52rem) {
-    .process { grid-column: 1 / -1; font-size: 6.45vw; row-gap: .3em; }
+    .process { grid-column: 1 / -1; font-size: clamp(1rem, 4.5vw, 1.625rem); row-gap: .3em; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    [data-play] .step { animation: expose 600ms var(--ease-out) backwards; }
-    [data-play] .step:nth-child(2) { animation-delay: 80ms; }
-    [data-play] .step:nth-child(3) { animation-delay: 140ms; }
     [data-play] .focus { animation: focus 600ms var(--ease-out); }
     [data-play] .record { animation: record 600ms var(--ease-out) 160ms backwards; }
     [data-play] .clips { animation: splice 600ms var(--ease-out) 600ms backwards; }
     [data-play] .playhead { animation: scrub 1s cubic-bezier(.77, 0, .175, 1) 600ms backwards; }
     [data-play] .keyframe { animation: arc 1s cubic-bezier(.77, 0, .175, 1) 1.2s backwards; }
   }
-  @keyframes expose {
-    from { clip-path: inset(0 0 100%); transform: translateY(.18em); }
-    to { clip-path: inset(0); transform: translateY(0); }
-  }
   @keyframes focus { from { transform: scale(1.2); } }
-  @keyframes record { from { transform: scale(.9); opacity: 0; } }
+  @keyframes record { from { transform: scale(.9); } }
   @keyframes splice { from { transform: translateX(-8%); opacity: .35; } }
   @keyframes scrub {
     from { transform: translateX(-38%); }

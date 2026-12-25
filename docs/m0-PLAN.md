@@ -43,7 +43,7 @@ Metadata ID dan EN sudah tersedia. Tetapkan domain publik melalui `SITE_URL` saa
 2. **Navbar dan Hero tersedia.** Pilihan jalur dan navigasi responsif tersedia. Hero Multimedia menyediakan tiga tindakan dan potret yang membuka Karya. Beranda memakai tipografi dan kisi editorial dari Multimedia untuk membuka dua pilihan jalur. Studi A/B tetap tersedia melalui rute pengembangan.
 3. **Tentang, Karya dan Kontak tersedia.** Media yang masih diperlukan meliputi desain antarmuka asli dan tangkapan layar HIMATIK. Periksa izin publikasi, teks alternatif, pemotongan gambar dan status media untuk tiap proyek di kedua bahasa.
 4. **Pengalaman dan Tools tersedia.** Perbarui [data profil](../src/data/profile.ts) saat ada informasi baru yang terkonfirmasi.
-5. **Gerak dasar tersedia.** Divider menandai bagian aktif. Animasi lokal dan pengurangan gerak ditangani oleh CSS dan JavaScript browser.
+5. **Gerak dasar tersedia.** Divider menandai bagian aktif. Animasi lokal dan pengurangan gerak ditangani oleh CSS dan JavaScript browser. [Rencana M4](m4-PLAN.md) mencatat penerapan lokal sapuan warna per huruf dan urutan kemunculan karya untuk Multimedia ID dan EN. [Rencana M5](m5-PLAN.md) memprioritaskan waktu pemicu, navigasi dan ritme galeri berdasarkan audit M4.
 6. **Uji dan terbitkan.** Lanjutkan pengujian perangkat fisik, pembaca layar, pembesaran 200% serta performa. Untuk Cloudflare Pages, gunakan Node.js ≥22.23.4, perintah `npm run build` dan keluaran `dist/`. Publikasi masih menunggu.
 
 ## Memperbarui karya

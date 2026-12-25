@@ -31,7 +31,7 @@ const archive = home + 'multimedia/archive/?category=';
         const { src, alt } = entry.category === 'design' ? entry.images[0] : entry.image;
         const full = await getImage({ src, width: Math.min(1920, src.width), format: 'webp' });
         return (
-          <a class="item" href={full.src}>
+          <a class="item gallery-link" href={full.src}>
             <span class="art frame-reveal" data-art={id}>
               <Image src={src} alt={alt} width={1080} widths={[360, 640, 900, 1080]}
                 sizes={group.id === 'design' ? '(max-width: 639px) 76vw, (min-width: 112rem) 525px, 30vw'

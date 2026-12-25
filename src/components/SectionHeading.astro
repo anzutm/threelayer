@@ -1,4 +1,6 @@
 ---
+import ColorSweep from './ColorSweep.astro';
+
 interface Props {
   id: string;
   title: string;
@@ -7,7 +9,7 @@ interface Props {
 const { id, title, description } = Astro.props;
 ---
 <header class="columns">
-  <h2 id={id}>{title}</h2>
+  <h2 id={id} aria-label={title}><ColorSweep text={title} /></h2>
   {description && <p>{description}</p>}
 </header>
 
@@ -33,6 +35,12 @@ const { id, title, description } = Astro.props;
     letter-spacing: -.035em;
     word-spacing: .055em;
     margin-left: -.045em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    h2[data-sweep] + p { animation: introduce 600ms var(--ease-out) 280ms backwards; }
+  }
+  @keyframes introduce {
+    from { opacity: .25; transform: translateY(14px); }
   }
   p {
     grid-column: 10 / -1;

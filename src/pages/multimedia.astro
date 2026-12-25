@@ -24,10 +24,11 @@ const videos = multimedia.filter(work => work.category === 'Video');
 ---
 
 <Layout title={`${fullName} | ${t.profession}`} description={t.heroSubtitle}>
-  <WorkTransition />
+  <WorkTransition slot="head" />
   <div class="multimedia-page">
     <MultimediaNav />
     <main id="main" tabindex="-1">
+      <div class="ember-light" aria-hidden="true"></div>
       <Hero />
       <About />
       <section id="karya" class="sheet chapter" aria-labelledby="works-title">
@@ -37,8 +38,8 @@ const videos = multimedia.filter(work => work.category === 'Video');
           {videos.map(work => <WorkCard work={work} />)}
         </div>
         <SelectedGallery>
-          <article id="design">
-            <a class="text-link" href={home+'works/'+design.slug+'/'}>{design.title} ↗</a>
+          <article class="design-link">
+            <a id="design" class="text-link" href={home+'works/'+design.slug+'/'}>{design.title} ↗</a>
           </article>
         </SelectedGallery>
         <a class="archive-link" href={home+'multimedia/archive/'}>
@@ -55,6 +56,7 @@ const videos = multimedia.filter(work => work.category === 'Video');
 </Layout>
 
 <script>
+  import '../components/multimediaMotion';
   const navbar = document.getElementById('navbar');
   const links = [...document.querySelectorAll<HTMLAnchorElement>('#directory nav a[href^="#"]')];
   const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
@@ -88,7 +90,19 @@ const videos = multimedia.filter(work => work.category === 'Video');
   :global(html:has(.multimedia-page)) {
     scroll-padding-top: clamp(4rem, 6vw, 6rem);
   }
-  #design { margin-top: 1rem; text-align: right; }
+  main { isolation: isolate; }
+  .ember-light {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    mask-image: linear-gradient(transparent var(--mast), black 40%);
+    background:
+      radial-gradient(ellipse 62% 72% at 0 45%, #ff723c26, transparent),
+      radial-gradient(ellipse 55% 65% at 100% 96%, #ff723c16, transparent);
+  }
+  .design-link { margin-top: 1rem; text-align: right; }
   .video-heading {
     margin-bottom: var(--gap);
     font: 400 clamp(1.65rem, 3.2vw, 3.6rem)/1.1 var(--display);

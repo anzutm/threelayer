@@ -20,11 +20,11 @@ if (!work) throw new Error(`Unknown project: ${Astro.params.slug}`);
 const portfolio = work.category === 'Code' ? 'code' : 'multimedia';
 const isMultimedia = portfolio === 'multimedia';
 const archive = home + 'multimedia/archive/?category=' + (work.category === 'Video' ? 'video' : 'design');
-const gallery = home + portfolio + '/#karya';
+const gallery = home + portfolio + '/#' + ('id' in work ? work.id : 'karya');
 ---
 
 <Layout title={`${work.title} | ${fullName}`} description={work.description}>
-  {isMultimedia && <WorkTransition />}
+  <Fragment slot="head">{isMultimedia && <WorkTransition />}</Fragment>
   <div class="multimedia-page editorial-detail">
     <header>
       <div class="sheet detail-bar">

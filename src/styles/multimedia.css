@@ -79,10 +79,37 @@
 .multimedia-page .text-link svg { width: 1em; height: 1em; }
 .multimedia-page .text-link:is(:hover, :focus-visible) { color: var(--accent); }
 
+.multimedia-page .gallery-link .frame-reveal { position: relative; }
+.multimedia-page .gallery-link .frame-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  opacity: 0;
+}
+.multimedia-page .gallery-link:focus-visible .frame-reveal::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .multimedia-page .gallery-link:hover:not(:focus-visible) .frame-reveal::after { opacity: .75; }
+  @media (prefers-reduced-motion: no-preference) {
+    .multimedia-page .gallery-link:not(:focus-visible) .frame-reveal::after {
+      transition: opacity var(--motion-standard);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .multimedia-page .gallery-link[data-enter] {
+    animation: gallery-enter 600ms var(--ease-out) var(--enter-delay) backwards;
+  }
+}
+@keyframes gallery-enter {
+  from { opacity: .2; transform: translateY(14px); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .multimedia-page :is(.text-link, .folio, h3) { transition: color var(--motion-standard); }
   @supports (animation-timeline: view()) {
-    .multimedia-page :where(.chapter header, .frame-reveal, .contact-layout) {
+    .multimedia-page :where(#about .frame-reveal, .contact-layout) {
       /* Keep the view timeline separate from the animation shorthand in production. */
       animation-name: editorial-rise;
       animation-timing-function: linear;
@@ -90,7 +117,7 @@
       animation-timeline: view();
       animation-range: entry 0% entry 65%;
     }
-    .multimedia-page .frame-reveal {
+    .multimedia-page #about .frame-reveal {
       animation-name: editorial-crop;
       animation-range: entry 0% entry 72%;
     }

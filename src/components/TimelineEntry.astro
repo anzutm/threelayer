@@ -7,9 +7,16 @@ interface Props {
   location?: string;
 }
 const { id, period, title, subtitle, location } = Astro.props;
+let order = 0;
 ---
 <article id={id} class="columns">
-  <p class="period portfolio-meta">{period}</p>
+  <p class="period portfolio-meta">{period.split(/(\b\d{4}\b)/).map((part, index) =>
+    index % 2 === 0 ? part : (
+      <span class="year">{part}<span class="reel" aria-hidden="true">
+        {Array.from(part, digit => <span data-digit={digit} style={`--order:${order++}`}></span>)}
+      </span></span>
+    )
+  )}</p>
   <div class="position">
     <h3>{title}</h3>
     {subtitle && <p class="subtitle">{subtitle}</p>}
@@ -25,7 +32,37 @@ const { id, period, title, subtitle, location } = Astro.props;
     align-items: baseline;
   }
   article:last-child { padding-bottom: 0; }
-  .period { grid-column: 1 / 4; padding-left: 2.25rem; }
+  .period.portfolio-meta { grid-column: 1 / 4; padding-left: 2.25rem; text-transform: none; }
+  .year { white-space: nowrap; position: relative; font-variant-numeric: tabular-nums; }
+  .reel { display: none; }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    /* Only the decorative copy is split. The original year remains a single text run. */
+    .period[data-roll] .year { color: transparent; }
+    .period[data-roll] .reel {
+      display: flex;
+      position: absolute;
+      inset: 50% 0 auto;
+      transform: translateY(-50%);
+      height: 1em;
+      line-height: 1;
+      color: var(--muted);
+      overflow: clip;
+      pointer-events: none;
+      user-select: none;
+    }
+    [data-digit] {
+      animation: roll-year 600ms var(--ease-out) calc(280ms + var(--order) * 30ms) both;
+    }
+    [data-digit]::before, [data-digit]::after {
+      content: attr(data-digit);
+      display: block;
+    }
+  }
+  @keyframes roll-year {
+    from { transform: translateY(0); }
+    45% { color: var(--accent); }
+    to { transform: translateY(-100%); }
+  }
   .position { grid-column: 4 / 8; }
   h3 {
     font: 500 clamp(1.5rem, 2.55vw, 3rem)/1.05 var(--display);
@@ -38,7 +75,7 @@ const { id, period, title, subtitle, location } = Astro.props;
   .subtitle, .notes { font-size: var(--copy-size); }
   @media (width < 52rem) {
     article { row-gap: 1rem; }
-    .period { grid-column: 1 / -1; }
+    .period.portfolio-meta { grid-column: 1 / -1; }
     .position { grid-column: 2 / 7; }
     .notes { grid-column: 7 / -1; }
   }

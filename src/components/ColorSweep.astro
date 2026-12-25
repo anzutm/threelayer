@@ -1,0 +1,25 @@
+---
+interface Props {
+  text: string;
+  offset?: number;
+}
+const { text, offset = 0 } = Astro.props;
+let order = offset;
+---
+<span aria-hidden="true">{Array.from(text, char =>
+  char === ' ' ? ' ' : <span class="letter" style={`--order:${order++}`}>{char}</span>
+)}</span>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-sweep]) .letter {
+      animation: ember-sweep 600ms linear calc(var(--order) * 30ms) backwards;
+    }
+  }
+  /* The implicit final keyframe inherits each line's original color. */
+  @keyframes ember-sweep {
+    0% { color: #912917; opacity: 0; }
+    20% { color: #c53c20; opacity: 1; }
+    48% { color: var(--accent); }
+  }
+</style>
