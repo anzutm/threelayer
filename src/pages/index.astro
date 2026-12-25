@@ -1,6 +1,6 @@
 ---
+import '../styles/multimedia.css';
 import { fullName } from '../data/profile';
-import ParticleSilk from '../components/ParticleSilk.astro';
 import PixelArrow from '../components/PixelArrow.astro';
 import Layout from '../layouts/Layout.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
@@ -12,50 +12,64 @@ const { t, home, lang } = locale(Astro.url);
 interface Props { study?: string }
 const { study } = Astro.props;
 const split = study === 'b';
-const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}` : `${fullName} | ${t.portfolio}`;
+const routes = [
+  { path: 'multimedia/', title: 'Multimedia Designer', description: t.homeMultimedia },
+  { path: 'code/', title: 'Code', description: t.homeCode },
+];
+const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}` : `ThreeLayer | ${t.portfolio}`;
 ---
-<Layout title={title}>
-  <main id="main" tabindex="-1" class:list={{ split, simple: !study }}>
-    {study && <div class="stage" aria-hidden="true"><StudySheets split={split} interactive={false} /></div>}
-    <header>
-      <h1>{!study && <NavLogo />}<span>{fullName}{!study && <span aria-hidden="true">.</span>}</span></h1>
-      {study && <NavLogo />}
-      <LanguageSwitch inline />
-    </header>
-    <nav aria-label={t.choosePortfolio}>
-      <a class="media" href={home+'multimedia/'}>
-        <small aria-hidden="true">01</small>
-        {study ? <strong>Multimedia <em>Designer</em></strong> : (
-          <div class="route-copy">
-            <strong>Multimedia <em>Designer</em></strong>
-            <p>{t.homeMultimedia}</p>
-          </div>
-        )}
-        <span aria-hidden="true">{study ? "↗" : <PixelArrow />}</span>
-      </a>
-      <a class="code" href={home+'code/'}>
-        <small aria-hidden="true">02</small>
-        {study ? <strong>Code</strong> : (
-          <div class="route-copy">
-            <strong>Code</strong>
-            <p>{t.homeCode}</p>
-          </div>
-        )}
-        <span aria-hidden="true">{study ? "↗" : <PixelArrow />}</span>
-      </a>
-    </nav>
-    {!study && <ParticleSilk />}
-    <footer>
-      <b>THREELAYER</b>
-      {study && <div role="group" aria-label={lang==='id' ? 'Studi beranda' : 'Homepage study'}>
-        M2.5
-        {['a','b'].map(s=><a aria-current={study===s?'page':undefined} href={home+'m25/'+s+'/'}>{s.toUpperCase()}</a>)}
-      </div>}
-    </footer>
-  </main>
+<Layout title={title} description={t.homeDescription} sharePortrait={false}>
+  {study ? (
+    <main id="main" tabindex="-1" class:list={['study', { split }]}>
+      <div class="stage" aria-hidden="true"><StudySheets split={split} interactive={false} /></div>
+      <header>
+        <h1>{fullName}</h1>
+        <NavLogo />
+        <LanguageSwitch inline />
+      </header>
+      <nav aria-label={t.choosePortfolio}>
+        <a class="media" href={home + 'multimedia/'}>
+          <small aria-hidden="true">01</small>
+          <strong>Multimedia <em>Designer</em></strong>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="code" href={home + 'code/'}>
+          <small aria-hidden="true">02</small>
+          <strong>Code</strong>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+      <footer>
+        <b>THREELAYER</b>
+        <div role="group" aria-label={lang === 'id' ? 'Studi beranda' : 'Homepage study'}>
+          M2.5
+          {['a', 'b'].map(s => <a aria-current={study === s ? 'page' : undefined} href={home + 'm25/' + s + '/'}>{s.toUpperCase()}</a>)}
+        </div>
+      </footer>
+    </main>
+  ) : (
+    <main id="main" tabindex="-1" class="multimedia-page gateway">
+      <header class="sheet gateway-bar">
+        <NavLogo />
+        <LanguageSwitch inline />
+      </header>
+      <h1 class="sr-only">{t.choosePortfolio}</h1>
+      <nav class="sheet columns gateway-routes" aria-label={t.choosePortfolio}>
+        {routes.map(route => (
+          <a href={home + route.path}>
+            <div>
+              <strong>{route.title}</strong>
+              <p>{route.description}</p>
+            </div>
+            <span aria-hidden="true"><PixelArrow /></span>
+          </a>
+        ))}
+      </nav>
+    </main>
+  )}
 </Layout>
 <style>
-  main {
+  .study {
     --accent:var(--color-primary);
     position:relative;
     isolation:isolate;
@@ -69,47 +83,47 @@ const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}
     width:min(71vw, 112svh); aspect-ratio:5/3;
     z-index:-3;
   }
-  main::before, main::after {
+  .study::before, .study::after {
     content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
   }
-  main::after { background:url('../assets/hero-grain.png'); opacity:.12; mix-blend-mode:overlay; }
-  main::before {
+  .study::after { background:url('../assets/hero-grain.png'); opacity:.12; mix-blend-mode:overlay; }
+  .study::before {
     background:radial-gradient(#fff6 .75px,transparent 1px) 0 0/6px 6px;
     mask-image:linear-gradient(115deg,#0006,transparent 32% 72%,#0005);
   }
   .split::before { background-image:radial-gradient(#5557 .8px,transparent 1px); }
-  header,footer {
+  .study header, .study footer {
     position:absolute; left:5%; right:5%; display:grid; align-items:center;
     grid-template-columns:1fr auto 1fr;
     padding-block:clamp(1rem,3vh,2rem);
   }
-  header { top:0; border-bottom:1px solid #ffffff29; }
-  h1 { font:500 clamp(1.125rem,1.85vw,2rem)/1 var(--font-space);letter-spacing:-.05em; }
-  header :global(.languages) { justify-self:end; }
+  .study header { top:0; border-bottom:1px solid #ffffff29; }
+  .study h1 { font:500 clamp(1.125rem,1.85vw,2rem)/1 var(--font-space);letter-spacing:-.05em; }
+  .study header :global(.languages) { justify-self:end; }
   .split header,.split .media { color:#101114; border-color:#15151533; }
   .split :global(.languages.inline a) { color:#171719; }
   .split :global(.languages.inline a[aria-current]) { text-decoration-thickness:3px; }
-  header :global(img) { position:relative; }
-  nav a {
+  .study header :global(img) { position:relative; }
+  .study nav a {
     display:grid; grid-template-columns:auto auto; align-items:center; gap:0 .32em;
     position:absolute; font:600 min(5.65vw,max(9vh,2.5rem))/.93 var(--font-space);
     letter-spacing:-.065em;
   }
-  strong { font-weight:inherit; }
-  em { display:block; font:italic 400 1.07em/.95 var(--font-editorial); letter-spacing:-.04em; }
+  .study strong { font-weight:inherit; }
+  .study em { display:block; font:italic 400 1.07em/.95 var(--font-editorial); letter-spacing:-.04em; }
   .media { left:7%; bottom:57%; }
   .code { right:7%; top:60%; }
-  small {
+  .study small {
     grid-column:1/-1; display:flex; align-items:center; gap:.7rem;
     font:500 .875rem/1 var(--font-mono); letter-spacing:.05em; margin-bottom:1.1rem;
   }
-  small::before {content:""; width:2.1rem;height:.72rem;transform:skew(-22deg);background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 7px);}
-  nav span {
+  .study small::before {content:""; width:2.1rem;height:.72rem;transform:skew(-22deg);background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 7px);}
+  .study nav span {
     display:grid;place-items:center;align-self:start; margin-top:.16em;
     width:1.22em;height:1.22em; font:500 .57em/1 var(--font-sans);letter-spacing:0;
     background:var(--accent);color:black;clip-path:polygon(0 0,100% 0,100% 77%,77% 100%,0 100%);
   }
-  a:focus-visible {outline-offset:5px;}
+  .study a:focus-visible {outline-offset:5px;}
   .split .media:focus-visible,.split header :global(a:focus-visible) {outline-color:#111;}
   footer a:focus-visible {outline-color:white;outline-offset:2px;}
   footer {bottom:0;display:flex;justify-content:space-between;font:500 .8rem/1 var(--font-mono);color:#cbcbd0;}
@@ -120,62 +134,63 @@ const title = study ? `ThreeLayer · M2.5 /${study.toUpperCase()} · ${fullName}
   footer a[aria-current] {background:var(--accent);color:black;border-color:var(--accent);}
   @media (max-aspect-ratio:1/1), (width < 46rem) {
     .stage {width:min(100vw,max(56svh,20rem));}
-    nav a { font-size:min(10.8vw,max(6vh,2rem)); }
+    .study nav a { font-size:min(10.8vw,max(6vh,2rem)); }
     .media {bottom:calc(50% + min(24vw,14svh));}
     .code {top:calc(50% + min(24vw,14svh));}
     b::before {display:none;}
-    small {margin-bottom:.65rem;}
+    .study small {margin-bottom:.65rem;}
   }
-  .simple {
-    min-height: 100svh; height: auto;
-    display: grid; grid-template-rows: auto 1fr auto;
-    overflow-wrap: anywhere;
-    background:transparent;
+  .gateway {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100svh;
   }
-  .simple::before, .simple::after { content:none; }
-  .simple header,.simple nav { width: calc(100% - 2 * var(--spacing-gutter)); max-width: calc(var(--spacing-content-max) - 2 * var(--spacing-gutter)); margin: auto; }
-  .simple nav { padding-block: clamp(2rem, 6svh, 6rem); }
-  .simple :global(.particle-stage) { height: clamp(10rem, min(26vw, 29svh), 19rem); }
-  .simple header { gap: 1rem; }
-  .simple h1 { min-width: 0; }
-  .simple header { position:static; grid-template-columns:1fr auto; border-color:var(--portfolio-line); }
-  .simple h1 { display:flex; align-items:center; font-size:clamp(1.0625rem,1.5vw,1.375rem); }
-  .simple h1 :global(.nav-logo) { width: 1.5rem; margin-inline-end: .625rem; }
-  .simple h1 span span { color:var(--color-primary); }
-  .simple nav a {
-    position:static; grid-template-columns: auto minmax(0,1fr) auto; gap:clamp(1rem,3vw,3rem);
-    font-size:clamp(2rem,min(5vw,8svh),4.25rem);
-    line-height:1.03; font-weight:600; letter-spacing:-.055em;
-    padding: .32em 0 .36em;
-    border-top:1px solid var(--portfolio-line);
+  .gateway .gateway-bar {
+    position: relative;
+    inset: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: var(--mast);
+    padding-block: 0;
+    border: 0;
   }
-  .simple .route-copy { min-width: 0; }
-  .simple .route-copy strong { display: block; }
-  .simple .route-copy p {
-    margin-top: .5rem;
-    color: var(--color-meta);
-    font: 400 var(--text-label)/var(--text-label--line-height) var(--font-sans);
-    letter-spacing: 0;
-    text-wrap: pretty;
+  .gateway-bar :global(.nav-logo) { width: 2rem; }
+  .gateway-bar :global(.languages) { border: 0; padding: 0; }
+  .gateway .gateway-routes {
+    align-self: center;
+    padding-block: clamp(2rem, 8svh, 6rem);
   }
-  .simple nav a:last-child {border-bottom:1px solid var(--portfolio-line);}
-  .simple small {grid-column:auto; margin:0; color:var(--color-meta); font-size:var(--text-detail);}
-  .simple small::before,.simple footer {display:none;}
-  .simple nav em { display:inline; font: inherit; letter-spacing: inherit; }
-  .simple nav a:is(:hover,:focus-visible) small { color:var(--accent); }
-  .simple nav span {align-self:center; margin:0; background:none; color:var(--accent); clip-path:none; font-weight:400; font-size:.72em;}
+  .gateway-routes > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.5rem, 5svh, 4rem) 0;
+    min-height: 44px;
+    border-block: 1px solid var(--portfolio-line);
+    grid-column: span 6;
+  }
+  .gateway-routes strong {
+    display: block;
+    font: 500 clamp(2.125rem, 5.7vw, 6rem)/.98 var(--display);
+    letter-spacing: -.045em;
+  }
+  .gateway-routes p {
+    margin-top: .55rem;
+    color: var(--muted);
+    font-size: clamp(.875rem, 1.25vw, 1.125rem);
+  }
+  .gateway-routes a > span {
+    flex: 0 0 auto;
+    align-self: center;
+    color: var(--accent);
+    width: clamp(1rem, 2.2vw, 2rem);
+  }
+  .gateway-routes a:is(:hover, :focus-visible) strong { color: var(--accent); }
 
-  @media(prefers-reduced-motion:no-preference) {
-    .simple nav a:is(:hover,:focus-visible) span {transform:translate(.08em,-.08em);}
-    .simple nav a > span {transition:transform var(--motion-standard) var(--ease-out);}
-  }
-  @media(width < 42rem) {
-    .simple nav a {font-size:clamp(1.5rem,8.5vw,3.5rem); gap:.35em; padding:.48em 0;}
-    .simple nav em {display:block;}
-  }
-  @media (width < 20rem) {
-    .simple header { display:flex; flex-wrap:wrap; justify-content:space-between; }
-    .simple nav a { font-size: 9vw; }
-    .simple h1 { font-size: 1rem; }
+  @media (width < 44rem) {
+    .gateway-routes > a { grid-column: 1 / -1; }
+    .gateway-routes > a + a { border-top: 0; }
   }
 </style>

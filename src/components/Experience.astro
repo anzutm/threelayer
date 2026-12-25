@@ -1,24 +1,19 @@
 ---
 import { locale } from '../data/i18n';
 import ScoutMark from './ScoutMark.astro';
-import Activities from './Activities.astro';
 import TimelineEntry from './TimelineEntry.astro';
 import SectionHeading from './SectionHeading.astro';
 import { getProfile } from '../data/profile';
 const { lang, t } = locale(Astro.url);
 const profile = getProfile(lang);
-const timeline = [
-  ...profile.experience,
-  { end: profile.organizationEnd, kind: 'organization' as const },
-  { end: profile.awardYear, kind: 'award' as const },
-].sort((a, b) => b.end.localeCompare(a.end));
+const timeline = [...profile.experience].sort((a, b) => b.end.localeCompare(a.end));
 ---
 
 <section id="pengalaman" class="sheet chapter" aria-labelledby="experience-title">
   <SectionHeading id="experience-title" title={t.experience} description={t.experienceIntro} />
   <div class="timeline">
     <div class="guide" aria-hidden="true"><span><ScoutMark /></span></div>
-    {timeline.map(job => 'kind' in job ? <Activities kind={job.kind} /> : (
+    {timeline.map(job => (
       <TimelineEntry period={job.period} title={job.company} subtitle={job.role} location={job.location}>
         <p class="text-body">{job.highlights[0]}</p>
         <details class="mt-3">

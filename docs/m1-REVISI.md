@@ -5,24 +5,25 @@ Dokumen ini mencatat perilaku yang bermula di M1 dan masih digunakan di halaman 
 ## Navigasi dan Hero
 
 - Tautan lewati navigasi berasal dari Layout dan menuju `#main` di semua halaman. Logo navbar menuju beranda sesuai bahasa. Di Multimedia, tautan utama menuju `#about`, `#karya`, `#pengalaman`, `#tools` dan `#contact`.
-- [MultimediaNav](../src/components/MultimediaNav.astro) menyediakan dialog layar penuh dan navigasi cadangan tanpa JavaScript. Pada Code, [Navbar](../src/components/Navbar.astro) mengukur tinggi aktual untuk offset gulir. Menu berpindah ke baris kedua di bawah 58rem. Pada tinggi layar maksimal 28rem, navbar ikut bergulir.
-- [Multimedia](../src/pages/multimedia.astro) memperbarui `aria-current` pada navbar dan menyorot nomor bagian aktif. [Pemilih bahasa](../src/components/LanguageSwitch.astro) mempertahankan jalur proyek melalui pathname. Fragmen bagian dan parameter kueri tidak diteruskan.
+- [MultimediaNav](../src/components/MultimediaNav.astro) menyediakan dialog layar penuh dan navigasi cadangan tanpa JavaScript. Tautan Arsip karya berada di bawah lima bagian menu. Dari arsip, kelima tautan kembali ke bagian terkait di Multimedia. Pada Code, [Navbar](../src/components/Navbar.astro) mengikuti inset dan warna editorial serta mengukur tinggi aktual untuk offset gulir. Menu berpindah ke baris kedua di bawah 58rem. Pada tinggi layar maksimal 28rem, navbar ikut bergulir.
+- [Multimedia](../src/pages/multimedia.astro) memperbarui `aria-current` pada navbar dan menyorot nomor bagian aktif. [Pemilih bahasa](../src/components/LanguageSwitch.astro) mempertahankan jalur proyek saat berpindah antara rute Inggris dan padanannya di `/id/`. Arsip mempertahankan parameter kategori saat JavaScript aktif. Fragmen bagian tidak diteruskan.
 - [Hero](../src/components/Hero.astro) menampilkan label profesi, nama lengkap dan deskripsi di atas potret selebar layar. Potret menautkan Karya. Tindakannya adalah Lihat karya / View work, Unduh CV / Download CV, dan Email.
 - Navbar kedua jalur menampilkan logo, tautan pindah jalur, dan pemilih bahasa. Navbar Code menyediakan tautan kontak.
-- Ilustrasi tiga lembar graphite tampil pada studi beranda A/B di mode pengembangan melalui [StudySheets](../src/components/StudySheets.astro). [ParticleSilk](../src/components/ParticleSilk.astro) menampilkan gelombang piksel di beranda utama. Kontak kedua jalur memakai [ember.svg](../src/assets/ember.svg) tanpa animasi. [Catatan M3](m3-PLAN.md) menjelaskan palet dan varian statis. Kanvas berhenti di luar layar dan SVG gelombang tampil saat pengurangan gerak aktif.
+- Beranda utama memakai tipografi, warna, dan kisi editorial Multimedia untuk dua pilihan jalur. Studi graphite A/B melalui [StudySheets](../src/components/StudySheets.astro) tersedia di mode pengembangan. Kontak kedua jalur memakai [ember.svg](../src/assets/ember.svg) tanpa animasi. [Catatan M3](m3-PLAN.md) menjelaskan palet dan varian statis. Kanvas berhenti di luar layar dan SVG gelombang tampil saat pengurangan gerak aktif.
 
 ## Profil dan galeri
 
-[Tentang](../src/components/About.astro) menempatkan judul dan potret Fajar di kiri dan bio, pendidikan, fokus serta akses kontak di kanan pada desktop. Baris lokasi berada di Hero.
+[Tentang](../src/components/About.astro) menampilkan tiga tahap proses kerja di atas potret panorama. Pada desktop, bio dan akses kontak berada di kiri, sedangkan pendidikan dan fokus di kanan. Baris lokasi berada di Hero.
 
-Setiap [kartu](../src/components/WorkCard.astro) berisi satu tautan yang membungkus visual bila tersedia, indeks, kategori, tahun, judul, peran dan software bila tersedia. Panah menandai bahwa kartu dapat dibuka. Fokus keyboard dan sorotan penunjuk memberi umpan balik visual. [WorkTransition](../src/components/WorkTransition.astro) menghubungkan sampul ke detail menggunakan slug yang sama saat browser mendukungnya dan gerak diizinkan.
+[Galeri pilihan](../src/components/SelectedGallery.astro) membuka gambar WebP saat poster atau foto dipilih. Judul kategori menuju arsip terfilter. Tautan Lihat semua karya membuka seluruh arsip. Tautan di bawah poster menuju detail desain antarmuka.
 
-[ProjectFrame](../src/components/ProjectFrame.astro) menampilkan poster media sosial Afila sebagai karya terkait dan frame Legaltag di galeri. Detail Legaltag menyediakan pemutar video bawaan. Smartick dan profil perusahaan Afila memakai thumbnail lokal dan pemutar YouTube dengan tautan langsung. [MediaPlaceholder](../src/components/MediaPlaceholder.astro) mempertahankan sampul sementara 16:10 di Code. Halaman detail menyediakan deskripsi, tahun, peran, software bila tersedia, pilihan bahasa dan tautan kembali ke bagian karya di jalur asal.
+Setiap [kartu video](../src/components/WorkCard.astro) berisi satu tautan yang membungkus visual bila tersedia, kategori, tahun, judul, peran dan software bila tersedia. Panah menandai bahwa kartu dapat dibuka. Fokus keyboard dan sorotan penunjuk memberi umpan balik visual. [WorkTransition](../src/components/WorkTransition.astro) menghubungkan sampul ke detail menggunakan slug yang sama saat browser mendukungnya dan gerak diizinkan.
+
+[ProjectFrame](../src/components/ProjectFrame.astro) menampilkan poster media sosial Afila sebagai karya terkait dan frame Legaltag di galeri. Detail Legaltag menyediakan pemutar video bawaan. Smartick, profil perusahaan Afila, dan profil TIK PNUP menampilkan poster lokal di detail. Saat poster dipilih, pemutar YouTube dimuat. Tautan langsung tersedia. [MediaPlaceholder](../src/components/MediaPlaceholder.astro) mempertahankan sampul sementara 16:10 di Code. Halaman detail menyediakan deskripsi, tahun, peran, software bila tersedia, pilihan bahasa dan tautan kembali ke bagian karya di jalur asal.
 
 ## Riwayat dan kontak
 
 - [Pengalaman](../src/components/Experience.astro) memakai linimasa dengan robot dekoratif yang mengikuti guliran. Setiap pekerjaan memiliki ringkasan dan elemen `details` untuk kontribusi tambahan.
-- [Aktivitas](../src/components/Activities.astro) menempatkan organisasi dan penghargaan sebagai entri dalam linimasa yang sama.
 - [Tools](../src/components/Tools.astro) mengelompokkan Adobe Premiere Pro, Adobe After Effects dan CapCut untuk video serta motion. Adobe Photoshop dan Figma berada di kelompok desain visual dan antarmuka.
 - [Kontak](../src/components/Contact.astro) menyediakan email dan LinkedIn. Tombol salin muncul jika Clipboard API tersedia. Pesan berhasil atau gagal diumumkan melalui `role="status"` selama empat detik.
 - Footer Multimedia memuat dua tautan, unduhan CV publik dan kembali ke Hero. Footer Code menampilkan logo, nama, tahun, dan tautan kembali ke atas.
@@ -32,7 +33,7 @@ Setiap [kartu](../src/components/WorkCard.astro) berisi satu tautan yang membung
 1. Pada ID dan EN, tekan Tab lalu Enter untuk melewati navigasi. Uji kedua pilihan jalur dan ganti bahasa di setiap jenis halaman.
 2. Buka menu Multimedia, uji Escape, lalu pilih kelima tujuan. Periksa offset bilah tetap, nomor aktif, akses ke Code dan fallback tanpa JavaScript.
 3. Buka Karya dari potret serta tautan Hero. Unduh CV dari Hero dan footer. Keduanya memakai `publicCv` di [profile.ts](../src/data/profile.ts).
-4. Buka empat detail Multimedia dan satu detail Code. Periksa pemutar lokal, tujuan YouTube, bahasa dan tautan kembali ke galeri asal.
+4. Buka tujuh detail Multimedia dan satu detail Code. Periksa pemutar lokal, tujuan YouTube, bahasa dan tautan kembali ke galeri asal.
 5. Buka rincian pengalaman, fokuskan kelompok software, lalu uji salin email pada kedua jalur. Periksa akses email ketika Clipboard API tidak tersedia.
 6. Ulangi pada layar sempit, tablet, desktop dan mode pengurangan gerak. Periksa pemenggalan judul, gulir horizontal, fokus dan tampilan penutup.
 

@@ -7,26 +7,30 @@ const { lang, home, t } = locale(Astro.url);
 const { code } = getWorks(lang);
 ---
 <article id="code">
-  <a href={home + 'works/' + code.slug + '/'} aria-labelledby="project-title project-action">
+  <a class="columns" href={home + 'works/' + code.slug + '/'} aria-labelledby="project-title project-action">
     <ProjectFrame work={code} gallery />
-    <div>
+    <div class="project-notes">
       <p class="meta portfolio-meta"><span>{code.index}</span> {t.webProjects}<span>{code.year}</span></p>
       <h2 id="project-title">{code.title}</h2>
       <p class="text-body text-description">{code.description}</p>
       <p class="role text-label"><span class="portfolio-meta">{t.role}</span>{code.role}</p>
-      <span id="project-action" class="portfolio-button portfolio-button-primary">{t.viewProject}<PixelArrow /></span>
+      <span id="project-action" class="text-link">{t.viewProject}<PixelArrow /></span>
     </div>
   </a>
 </article>
 <style>
   article { min-width: 0; overflow-wrap: anywhere; }
-  a { display: grid; gap: var(--portfolio-column-gap); align-items: center; color: var(--text); }
-  .meta { display: flex; gap: .75rem; flex-wrap: wrap; }
+  a { row-gap: 1.25rem; align-items: start; color: var(--text); }
+  a > :global(.project-frame) { grid-column: 1 / 8; }
+  .project-notes { grid-column: 9 / -1; min-width: 0; }
+  .meta { display: flex; gap: .75rem; flex-wrap: wrap; color: var(--muted); }
   .meta span:first-child { color: var(--accent); }
   .meta span:last-child { margin-left: auto; }
-  h2 { margin-block: .75rem 1rem; font: 600 var(--text-feature)/1.1 var(--font-space); letter-spacing: -.04em; }
-  .role { margin-block: 1.25rem; }
+  h2 { margin-block: .75rem 1rem; font: 400 clamp(2rem, 3.7vw, 4.75rem)/.98 var(--display); letter-spacing: -.045em; }
+  .role { margin-block: 1.25rem .5rem; }
   .role .portfolio-meta { display: block; margin-bottom: .25rem; }
-  a:is(:hover, :focus-visible) #project-action { background: var(--accent); }
-  @media (width >= 48rem) { a { grid-template-columns: 1.55fr 1fr; } }
+  #project-action :global(svg), a:is(:hover, :focus-visible) #project-action { color: var(--accent); }
+  @media (width < 52rem) {
+    a > :global(.project-frame), .project-notes { grid-column: 1 / -1; }
+  }
 </style>

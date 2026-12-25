@@ -1,3 +1,10 @@
+import monevCover from '../assets/works/video/e-monev-poster.webp';
+import sakipCover from '../assets/works/video/e-sakip-poster.webp';
+import monev from '../assets/works/video/E-Monev logo motion.mp4?url';
+import sakip from '../assets/works/video/E-Sakip Logo Motion.mp4?url';
+import afilaReelsSecond from '../assets/works/video/reels video afila2.jpg';
+import afilaReels from '../assets/works/video/reels video afila.jpg';
+import tikProfile from '../assets/works/video/video profil tik.jpg';
 import afila from '../assets/works/video/afila-company-profile.jpg';
 import smartick from '../assets/works/video/smartick.jpg';
 import maritime from '../assets/works/design/Snapinst.app_456387700_18040311634998815_545609381838470830_n_1080.jpg';
@@ -7,6 +14,10 @@ import type { Language } from './i18n';
 
 const content = {
   id: {
+    logoMotionDescription: 'Animasi logo E-Monev dan E-Sakip.',
+    reelsDescription: 'Kumpulan video pendek Afila Media Karya untuk Instagram.',
+    tikTitle: 'Video Profil Jurusan TIK PNUP',
+    tikDescription: 'Video pengenalan Jurusan Teknik Informatika dan Komputer di Politeknik Negeri Ujung Pandang.',
     design: 'Aset Visual Web & Aplikasi',
     designDescription: 'Merancang aset visual untuk antarmuka web dan aplikasi klien Afila Media Karya agar konsisten dengan panduan merek dan membantu memperjelas navigasi.',
     motionDescription: 'Saya membuat motion graphics untuk video yang memperkenalkan fitur Legaltag dan memperagakan alur penggunaan aplikasinya.',
@@ -24,6 +35,10 @@ const content = {
     frame: 'Video', visual: 'Format desain', screen: 'Tangkapan layar',
   },
   en: {
+    logoMotionDescription: 'Logo animations for E-Monev and E-Sakip.',
+    reelsDescription: 'A collection of short videos for Afila Media Karya’s Instagram.',
+    tikTitle: 'PNUP Informatics and Computer Engineering Department Profile',
+    tikDescription: 'An introduction to the Informatics and Computer Engineering Department at Politeknik Negeri Ujung Pandang.',
     design: 'Web & App Visual Assets',
     designDescription: 'Designed visuals for Afila Media Karya client websites and apps to keep the interfaces consistent with brand guidelines and make navigation clearer.',
     motionDescription: 'I created motion graphics for an explainer video that introduces Legaltag’s features and shows how to use the app.',
@@ -46,7 +61,7 @@ export function getWorks(lang: Language) {
   const t = content[lang];
   const media = { aspectRatio: '16 / 9', mediaLabel: t.frame };
 
-  // Gallery order also determines the order of the Multimedia detail routes.
+  // Keep existing public slugs and project indices stable.
   const multimedia = [
     {
       id: 'design',
@@ -55,6 +70,12 @@ export function getWorks(lang: Language) {
       aspectRatio: '2 / 3', mediaLabel: t.visual,
       cover: maritime, alt: t.designAlt, caption: t.designCaption,
       year: '2024–2025', role: 'Multimedia Designer Intern', tools: 'Figma, Adobe Photoshop',
+    },
+    {
+      id: 'profil-tik-pnup', ...media,
+      slug: 'profil-tik-pnup', index: '05', category: 'Video',
+      title: t.tikTitle, description: t.tikDescription,
+      cover: tikProfile, youtubeId: 'z-MlPbdlwq8', alt: '',
     },
     {
       id: 'video', ...media,
@@ -76,6 +97,19 @@ export function getWorks(lang: Language) {
       title: 'Afila Media Karya Company Profile',
       cover: afila, youtubeId: 'NBtu-0s3R_s', alt: '',
       description: t.companyDescription, year: '2024', role: t.production,
+    },
+    {
+      id: 'afila-reels', slug: 'afila-reels', index: '06', category: 'Video',
+      title: 'Afila Media Karya Reels', description: t.reelsDescription,
+      cover: afilaReels, secondCover: afilaReelsSecond, alt: '', pending: true,
+    },
+    {
+      id: 'motion-logo', slug: 'motion-logo', index: '07', category: 'Video',
+      title: 'Motion Logo', description: t.logoMotionDescription,
+      clips: [
+        { id: 'e-monev', title: 'E-Monev', cover: monevCover, video: monev },
+        { id: 'e-sakip', title: 'E-Sakip', cover: sakipCover, video: sakip },
+      ],
     },
   ] as const;
 

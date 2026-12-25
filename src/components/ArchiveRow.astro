@@ -1,0 +1,82 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ArchiveEntry } from '../data/archive';
+import PixelArrow from './PixelArrow.astro';
+
+interface Props { entry: Extract<ArchiveEntry, { category: 'design' }>; index: number }
+const { entry, index } = Astro.props;
+const { images } = entry;
+const widthsByColumn = ['54vw', '30vw', '30vw', '46vw'];
+const maxWidths = ['950px', '535px', '535px', '810px'];
+const mobileWidth = index % 2 === 0 ? '92vw' : '76vw';
+const sizes = `(max-width: 639px) ${mobileWidth}, (min-width: 112rem) ${maxWidths[index % 4]}, ${widthsByColumn[index % 4]}`;
+const cover = images[0].src;
+const links = await Promise.all(images.map(async ({ src, alt }) => ({
+  src, alt, href: (await getImage({ src, width: Math.min(1920, src.width), format: 'webp' })).src,
+})));
+const href = links[0].href;
+const collection = links.length > 1;
+const Control = collection ? 'summary' : 'a';
+const Wrapper = collection ? 'details' : 'div';
+---
+
+<li data-category="design">
+  <Wrapper>
+    <Control class="row" href={collection ? undefined : href}>
+      <span class="preview">
+          <Image src={cover} width={Math.min(1440, cover.width)}
+            widths={[480, 720, 1080, 1440].filter(width => width <= cover.width)}
+            sizes={sizes}
+            alt={images[0].alt} loading="lazy" decoding="async" />
+      </span>
+      <span class="name">
+        {entry.title}
+        {entry.label && <small>{entry.label}</small>}
+      </span>
+      <span class="action">
+        {collection ? <><span class="folio">{links.length}</span><span class="plus" aria-hidden="true">+</span></> : <PixelArrow />}
+      </span>
+    </Control>
+    {collection && (
+      <div class="collection">
+        {links.map(({ src, href, alt }) => (
+          <a href={href}><Image src={src} width={480} alt={alt} loading="lazy" /></a>
+        ))}
+      </div>
+    )}
+  </Wrapper>
+</li>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .65rem 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .preview { grid-column: 1 / -1; }
+  .preview img { width: 100%; height: auto; max-height: clamp(22rem, 65svh, 55rem); object-fit: contain; }
+  .name {
+    font-size: clamp(1.25rem, 2.4vw, 2.75rem);
+    line-height: 1.03;
+    letter-spacing: -.04em;
+    align-self: center;
+  }
+  small { display: block; margin-top: .6rem; font-size: .9375rem; color: var(--muted); letter-spacing: normal; }
+  .action { display: flex; align-items: center; gap: .4em; color: var(--accent); font-size: 1.5rem; }
+  .plus { font-size: 1.4em; line-height: 1; }
+  details[open] .plus { transform: rotate(45deg); }
+  .row:is(:hover, :focus-visible) { color: var(--accent); }
+  .collection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    margin-top: 1rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .row { transition: color var(--motion-standard); }
+    .plus { transition: transform var(--motion-standard) var(--ease-out); }
+  }
+</style>

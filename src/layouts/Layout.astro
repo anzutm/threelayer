@@ -6,10 +6,16 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  description: string;
+  sharePortrait?: boolean;
 }
 
-const { title = fullName } = Astro.props;
-const { lang, t } = locale(Astro.url);
+const { title = fullName, description, sharePortrait = true } = Astro.props;
+const { lang, t, paths } = locale(Astro.url);
+const site = Astro.site;
+const canonical = site && new URL(Astro.url.pathname, site).href;
+const alternateId = site && new URL(paths.id, site).href;
+const alternateEn = site && new URL(paths.en, site).href;
 ---
 
 <!doctype html>
@@ -18,6 +24,27 @@ const { lang, t } = locale(Astro.url);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ThreeLayer" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'id' ? 'en_US' : 'id_ID'} />
+    {site && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="id" href={alternateId} />
+        <link rel="alternate" hreflang="en" href={alternateEn} />
+        <meta property="og:url" content={canonical} />
+        {sharePortrait && (
+          <>
+            <meta property="og:image" content={new URL('/photos/fajar-adillah-darwis.jpg', site).href} />
+            <meta property="og:image:alt" content={fullName} />
+          </>
+        )}
+      </>
+    )}
   </head>
   <body class="bg-background font-sans text-neutral">
     <div class="page-grain" aria-hidden="true"></div>

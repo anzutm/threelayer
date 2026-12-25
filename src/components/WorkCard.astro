@@ -20,16 +20,18 @@ const titleId = 'work-title-' + work.id;
     </div>
     <div class="caption">
       <p class="work-meta portfolio-meta">
-        <span class="index">{work.index}</span> {work.category}
-        <span class="year">{work.year}</span>
+        {work.category}
+        {'year' in work && <span class="year">{work.year}</span>}
       </p>
-      <h3 id={titleId}>{work.title}<PixelArrow /></h3>
+      <h4 id={titleId}>{work.title}<PixelArrow /></h4>
       <div class="notes">
         <p class="description text-body">{work.description}</p>
-        <p class="role text-description">
-          {work.id === 'design' && <span class="portfolio-meta">{t.role}</span>}
-          {work.role}
-        </p>
+        {'role' in work && (
+          <p class="role text-description">
+            {work.id === 'design' && <span class="portfolio-meta">{t.role}</span>}
+            {work.role}
+          </p>
+        )}
         {'tools' in work && <p class="text-description">{work.tools}</p>}
       </div>
     </div>
@@ -37,46 +39,37 @@ const titleId = 'work-title-' + work.id;
 </article>
 
 <style>
-  article { grid-column: 1 / -1; }
-  #design { grid-column: 2 / 6; }
-  #video { grid-column: 7 / -1; margin-top: clamp(6rem, 16vw, 18rem); }
-  #smartick { grid-column: 1 / 7; }
-  #afila-company-profile { grid-column: 8 / -1; margin-top: clamp(4rem, 10vw, 12rem); }
+  article { grid-column: span 6; }
   a { display: block; color: var(--text); }
   .frame-reveal { margin-bottom: 1.25rem; }
   .work-meta { display: flex; gap: .75rem; }
-  .index, h3 :global(svg) { color: var(--accent); }
+  h4 :global(svg) { color: var(--accent); }
   .year { margin-left: auto; }
-  h3 {
+  h4 {
     display: flex;
     justify-content: space-between;
     gap: .625rem;
     margin-top: .625rem;
-    font: 500 clamp(1.75rem, 3.15vw, 3.5rem)/1.04 var(--display);
+    font: 500 clamp(1.5rem, 2.35vw, 2.625rem)/1.04 var(--display);
     letter-spacing: -.045em;
     text-wrap: pretty;
   }
-  h3 :global(svg) { flex: none; width: .62em; margin-top: .06em; }
+  h4 :global(svg) { flex: none; width: .62em; margin-top: .06em; }
   .notes { max-width: 48ch; margin-top: 1.25rem; font-size: var(--copy-size); }
   .description { color: var(--muted); }
   .role { margin-top: 1rem; color: var(--text); }
   .role .portfolio-meta { margin-right: .6rem; }
   .notes > .text-description { font-size: max(1rem, .92em); }
-  a:focus-visible h3 { color: var(--accent); }
+  a:focus-visible h4 { color: var(--accent); }
   @media (prefers-reduced-motion: no-preference) {
-    h3, h3 :global(svg) { transition: translate .35s var(--ease-out), color var(--motion-standard); }
-    a:is(:hover, :focus-visible) h3 { translate: .1em 0; }
-    a:is(:hover, :focus-visible) h3 :global(svg) { translate: -.1em -.12em; }
+    h4, h4 :global(svg) { transition: translate .35s var(--ease-out), color var(--motion-standard); }
+    a:is(:hover, :focus-visible) h4 { translate: .1em 0; }
+    a:is(:hover, :focus-visible) h4 :global(svg) { translate: -.1em -.12em; }
   }
   @media (hover:hover) and (pointer:fine) {
-    a:hover h3 { color: var(--accent); }
+    a:hover h4 { color: var(--accent); }
   }
   @media (width < 52rem) {
-    #smartick, #design { grid-column: 1 / 10; }
-    #afila-company-profile, #video { grid-column: 2 / -1; margin-top: 0; }
-  }
-  @media (width < 32rem) {
-    #smartick, #design { grid-column: 1 / 12; }
-    #afila-company-profile, #video { grid-column: 1 / -1; }
+    article { grid-column: 1 / -1; }
   }
 </style>

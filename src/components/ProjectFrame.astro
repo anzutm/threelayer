@@ -14,13 +14,60 @@ const { t } = locale(Astro.url);
 const poster = !gallery && 'video' in work
   ? await getImage({ src: work.cover, width: 1200, format: 'webp' })
   : undefined;
+const clips = 'clips' in work
+  ? await Promise.all(work.clips.map(async clip => ({
+    ...clip,
+    poster: gallery ? undefined : (await getImage({ src: clip.cover, width: 1280, format: 'webp' })).src,
+  })))
+  : undefined;
 ---
 
-{!gallery && 'youtubeId' in work ? (
+{clips ? (
+  <div class="project-frame">
+    {gallery ? (
+      <div class="preview original clip-pair">
+        {clips.map(clip => (
+          <Image src={clip.cover} alt={clip.title} width={640} widths={[320, 640, 960]}
+            sizes="(max-width: 831px) 46vw, 23vw" />
+        ))}
+      </div>
+    ) : (
+      <div class="clip-list">
+        {clips.map(clip => (
+          <figure>
+            <figcaption class="clip-title">{clip.title}</figcaption>
+            <video src={clip.video} poster={clip.poster} controls playsinline preload="none"
+              width={clip.cover.width} height={clip.cover.height} aria-label={clip.title}></video>
+          </figure>
+        ))}
+      </div>
+    )}
+  </div>
+) : 'secondCover' in work ? (
+  <div class="project-frame">
+    <div class:list={['preview original reels-pair', { 'reels-detail': !gallery }]}>
+      {[work.cover, work.secondCover].map((cover, index) => (
+        <Image src={cover} alt={t.reelsCover + ' ' + (index + 1)}
+          width={1080} widths={[360, 640, 900, 1080]}
+          sizes={gallery ? '(max-width: 831px) 46vw, 23vw' : '(max-width: 639px) 92vw, 34vw'} />
+      ))}
+    </div>
+  </div>
+) : !gallery && 'youtubeId' in work ? (
   <figure class="project-frame">
-    <iframe src={'https://www.youtube-nocookie.com/embed/' + work.youtubeId}
-      title={work.title} allow="encrypted-media; picture-in-picture; fullscreen"
-      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="youtube-player" data-youtube-player>
+      <a class="youtube-poster" href={'https://youtu.be/' + work.youtubeId} aria-label={t.playVideo + ' · ' + work.title}>
+        <Image src={work.cover} width={1280} widths={[480, 720, 1080, 1280]}
+          sizes="(max-width: 991px) 92vw, (min-width: 112rem) 1200px, 68vw"
+          alt="" loading="eager" fetchpriority="high" />
+        <span class="poster-play" aria-hidden="true">▶</span>
+      </a>
+      <template>
+        <iframe src={'https://www.youtube-nocookie.com/embed/' + work.youtubeId + '?autoplay=1'}
+          title={work.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen tabindex="0"></iframe>
+      </template>
+    </div>
     <figcaption>
       <a href={'https://youtu.be/' + work.youtubeId} target="_blank" rel="noopener noreferrer">
         {t.watchOnYoutube} ↗
@@ -56,7 +103,49 @@ const poster = !gallery && 'video' in work
     </figcaption>
   </figure>
 )}
+<script>
+  for (const player of document.querySelectorAll('[data-youtube-player]')) {
+    const link = player.querySelector<HTMLAnchorElement>('.youtube-poster');
+    const template = player.querySelector('template');
+    if (!link || !template) continue;
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      player.replaceChildren(template.content.cloneNode(true));
+      player.querySelector('iframe')?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
 <style>
+  .clip-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    aspect-ratio: 16 / 9;
+    background: var(--portfolio-line);
+  }
+  .clip-pair img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .clip-list { display: grid; gap: clamp(1.75rem, 4vw, 4rem); }
+  .clip-title { font: 500 clamp(1.25rem, 2.5vw, 2rem)/1.15 var(--display); margin: 0 0 .65rem; }
+  .clip-list video { display: block; aspect-ratio: 16 / 9; background: #fff; }
+
+  .youtube-player { aspect-ratio: 16 / 9; background: var(--canvas); }
+  .youtube-poster { display: grid; position: relative; place-items: center; }
+  .youtube-poster :is(img, .poster-play) { grid-area: 1 / 1; }
+  .youtube-poster img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+  .poster-play {
+    width: clamp(3rem, 6vw, 5rem);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: var(--canvas);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    box-shadow: 0 0 0 1px var(--canvas);
+  }
+  .youtube-poster:is(:hover, :focus-visible) .poster-play { background: var(--text); }
+
   iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
   figcaption a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
   .project-frame { min-width: 0; }
@@ -70,10 +159,15 @@ const poster = !gallery && 'video' in work
   .preview { position: relative; isolation: isolate; }
   .original { overflow: hidden; }
   .original img, video { width: 100%; height: auto; }
+  .reels-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+  .reels-pair img { aspect-ratio: 4 / 5; object-fit: contain; }
+  @media (width < 40rem) {
+    .reels-detail { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+  }
   .original :global(canvas) { opacity: .35; }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .original img { transition: transform .65s var(--ease-out); }
-    :global(a:is(:hover, :focus-visible)) .original img { transform: scale(1.018); }
+    :global(a:is(:hover, :focus-visible)) .original:not(.reels-pair) img { transform: scale(1.018); }
   }
   .interactive::before, .placeholder .preview::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
   .interactive::before {

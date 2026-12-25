@@ -3,13 +3,18 @@ import LanguageSwitch from './LanguageSwitch.astro';
 import NavLogo from './NavLogo.astro';
 import { locale } from '../data/i18n';
 
+interface Props { archive?: boolean }
+const { archive = false } = Astro.props;
 const { lang, t, home } = locale(Astro.url);
+const portfolio = home + 'multimedia/';
+const archivePath = portfolio + 'archive/';
+const sectionPath = (id: string) => (archive ? portfolio : '') + '#' + id;
 const sections = [
   ['about', t.aboutTitle], ['karya', t.featured], ['pengalaman', t.experience],
   ['tools', t.software], ['contact', t.contact],
 ];
 ---
-<header id="navbar" data-at-top>
+<header id="navbar" data-at-top={archive ? undefined : ''} data-archive={archive ? '' : undefined}>
   <div class="sheet bar">
     <a class="brand" href={home} aria-label={t.choosePortfolio}><NavLogo /></a>
     <LanguageSwitch inline />
@@ -28,15 +33,27 @@ const sections = [
       </div>
       <nav aria-label={t.navigation}>
         {sections.map(([id, label], i) => (
-          <a href={'#'+id}><span class="folio" aria-hidden="true">0{i+1}</span>{label}</a>
+          <a href={sectionPath(id)}><span class="folio" aria-hidden="true">0{i+1}</span>{label}</a>
         ))}
       </nav>
-      <a class="text-link" href={home+'code/'}>Code ↗</a>
+      <div class="destinations">
+        <a class="text-link" href={archivePath} aria-current={archive ? 'page' : undefined}>{t.archive} ↗</a>
+        <a class="text-link" href={home+'code/'}>Code ↗</a>
+      </div>
     </div>
   </dialog>
   <noscript>
-    <style is:inline>#navbar .toggle {display:none} #navbar {position:absolute}</style>
-    <nav class="sheet fallback">{sections.map(([id,label]) => <a href={'#'+id}>{label}</a>)}<a href={home+'code/'}>Code ↗</a></nav>
+    <style is:inline>
+      #navbar .toggle { display: none; }
+      #navbar { position: absolute; }
+      #navbar[data-archive] { position: static; }
+      #navbar[data-archive] + main { padding-top: 2vw; }
+    </style>
+    <nav class="sheet fallback">
+      {sections.map(([id, label]) => <a href={sectionPath(id)}>{label}</a>)}
+      <a href={archivePath}>{t.archive} ↗</a>
+      <a href={home+'code/'}>Code ↗</a>
+    </nav>
   </noscript>
 </header>
 
@@ -102,7 +119,8 @@ const sections = [
     min-height: 44px;
   }
   nav .folio { flex-basis: 14%; color: var(--muted); }
-  dialog .text-link { justify-self: end; }
+  .destinations { display: flex; justify-content: space-between; gap: 1rem; }
+  .destinations [aria-current] { color: var(--accent); }
   .fallback { display: flex; flex-wrap: wrap; gap: 1rem; background: var(--canvas); }
   @media (width < 48rem) {
     nav .folio { flex-basis: 6%; }

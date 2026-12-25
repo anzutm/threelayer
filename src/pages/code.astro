@@ -1,49 +1,59 @@
 ---
 import { fullName } from '../data/profile';
+import { locale } from '../data/i18n';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Code from '../components/Code.astro';
 import PageFooter from '../components/PageFooter.astro';
 import Contact from '../components/Contact.astro';
+import '../styles/multimedia.css';
+
+const { t } = locale(Astro.url);
 ---
 
-<Layout title={`${fullName} | Code`}>
-  <Navbar code />
-  <main id="main" tabindex="-1">
-    <section id="karya" class="portfolio-container portfolio-section" aria-labelledby="code-title">
-      <div class="identity">
-        <p>{fullName}</p>
-        <h1 id="code-title">Code</h1>
-      </div>
-      <Code />
-    </section>
-    <Contact />
-  </main>
-  <PageFooter />
+<Layout title={`${fullName} | Code`} description={t.codeDescription}>
+  <div class="multimedia-page code-page">
+    <Navbar code />
+    <main id="main" tabindex="-1">
+      <section id="karya" class="sheet" aria-labelledby="code-title">
+        <div class="identity columns">
+          <h1 id="code-title">Code</h1>
+          <p>{fullName}</p>
+        </div>
+        <Code />
+      </section>
+      <Contact multimedia />
+    </main>
+    <PageFooter />
+  </div>
 </Layout>
 
 <style>
-  #karya {
-    display: grid;
-    gap: clamp(1.5rem, 3vw, 2.5rem);
-    margin-top: 2rem;
-    scroll-margin-top: 2rem;
+  .code-page :global(.portfolio-navbar) { background: var(--canvas); }
+  .code-page :global(.nav-layout),
+  .code-page > :global(footer) {
+    width: min(100%, var(--measure));
+    max-width: none;
+    padding-inline: var(--inset);
   }
+  .code-page :global(.nav-layout) { min-height: var(--mast); }
+  #karya { padding-block: clamp(1.75rem, 5vw, 5rem) var(--breath); }
   .identity {
-    position: relative;
-    overflow-wrap: anywhere;
-    color: var(--color-neutral);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: last baseline;
-    justify-content: space-between;
-    padding-bottom: 1.5rem;
+    align-items: end;
+    row-gap: .75rem;
+    padding-bottom: clamp(1rem, 3vw, 2.75rem);
+    margin-bottom: clamp(1.25rem, 3vw, 3rem);
     border-bottom: 1px solid var(--portfolio-line);
   }
-  p { font-size: clamp(1rem, 1.6vw, 1.125rem); font-weight: 500; }
+  .identity p { grid-column: 9 / -1; color: var(--muted); }
   h1 {
-    order: -1;
-    font: 600 clamp(3rem, 6.5vw, 4.75rem)/1 var(--font-space);
-    letter-spacing: -.07em;
+    grid-column: 1 / 9;
+    margin-left: -.04em;
+    font: 500 clamp(3.25rem, 12vw, 12rem)/.86 var(--display);
+    letter-spacing: -.045em;
+    text-transform: uppercase;
+  }
+  @media (width < 40rem) {
+    .identity :is(h1, p) { grid-column: 1 / -1; }
   }
 </style>

@@ -1,0 +1,89 @@
+---
+import { locale } from '../data/i18n';
+const { aboutProcess } = locale(Astro.url).t;
+---
+
+<p class="process">
+  <span class="step">
+    <svg viewBox="0 0 80 48" aria-hidden="true">
+      <path class="focus" d="M20 5H9v11m51-11h11v11M9 32v11h11m51-11v11H60" />
+      <circle class="record" cx="40" cy="24" r="8" />
+    </svg>
+    {aboutProcess.shoot}
+  </span>
+  <span class="step">
+    <svg viewBox="0 0 80 48" aria-hidden="true">
+      <g class="clips">
+        <path d="M7 9h20v12H7zm24 0h33v12H31z" />
+        <path opacity=".55" d="M17 26h30v12H17zm34 0h22v12H51z" />
+      </g>
+      <path class="playhead" d="M40 3v42" />
+    </svg>
+    {aboutProcess.edit}
+  </span>
+  <span class="step">
+    <svg viewBox="0 0 80 48" aria-hidden="true">
+      <path opacity=".65" d="M10 36a30 30 0 0 1 60 0" />
+      <circle cx="10" cy="36" r="4" />
+      <circle class="keyframe" cx="70" cy="36" r="7" />
+    </svg>
+    {aboutProcess.animate}
+  </span>
+</p>
+
+<script>
+  const process = document.querySelector('#about .process');
+  if (process && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        entry.target.setAttribute('data-play', '');
+      }
+    }, { threshold: .35 });
+    observer.observe(process);
+  }
+</script>
+
+<style>
+  .process {
+    grid-column: 4 / -1;
+    display: grid;
+    row-gap: .12em;
+    font-size: min(5.15vw, 5.75rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+  .step { display: flex; align-items: center; gap: .35em; }
+  svg { flex: none; width: 1.25em; fill: none; stroke: var(--accent); stroke-width: 3; }
+  .record, .clips, .keyframe { fill: var(--accent); stroke: none; }
+  .playhead { stroke: var(--text); }
+  .focus, .record { transform-origin: center; }
+  .keyframe { transform-origin: 50% 75%; }
+
+  @media (width < 52rem) {
+    .process { grid-column: 1 / -1; font-size: 6.45vw; row-gap: .3em; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-play] .step { animation: expose 600ms var(--ease-out) backwards; }
+    [data-play] .step:nth-child(2) { animation-delay: 80ms; }
+    [data-play] .step:nth-child(3) { animation-delay: 140ms; }
+    [data-play] .focus { animation: focus 600ms var(--ease-out); }
+    [data-play] .record { animation: record 600ms var(--ease-out) 160ms backwards; }
+    [data-play] .clips { animation: splice 600ms var(--ease-out) 600ms backwards; }
+    [data-play] .playhead { animation: scrub 1s cubic-bezier(.77, 0, .175, 1) 600ms backwards; }
+    [data-play] .keyframe { animation: arc 1s cubic-bezier(.77, 0, .175, 1) 1.2s backwards; }
+  }
+  @keyframes expose {
+    from { clip-path: inset(0 0 100%); transform: translateY(.18em); }
+    to { clip-path: inset(0); transform: translateY(0); }
+  }
+  @keyframes focus { from { transform: scale(1.2); } }
+  @keyframes record { from { transform: scale(.9); opacity: 0; } }
+  @keyframes splice { from { transform: translateX(-8%); opacity: .35; } }
+  @keyframes scrub {
+    from { transform: translateX(-38%); }
+    65% { transform: translateX(32%); }
+  }
+  @keyframes arc { from { transform: rotate(-180deg); } }
+</style>

@@ -20,13 +20,6 @@ const id = {
   education: 'D4 Teknik Multimedia dan Jaringan',
   school: 'Politeknik Negeri Ujung Pandang',
   studyPeriod: 'Sep 2021 – Jan 2026',
-  organizationRole: 'Koordinator Departemen Media Kreatif',
-  organization: 'Himpunan Mahasiswa Teknik Informatika dan Komputer PNUP',
-  organizationEnd: '2025-01',
-  organizationPeriod: 'Jan 2024 – Jan 2025',
-  organizationSummary: 'Memimpin 17 anggota untuk mengembangkan website HIMATIK, mengelola media sosial, merancang desain struktur organisasi, dan memproduksi buku tahunan.',
-  awardYear: '2024',
-  award: 'Juara 1 Lomba Video Profil Jurusan Teknik Informatika dan Komputer PNUP.',
   experience: [
     {
       end: '2025-02', company: 'Afila Media Karya', location: 'Gowa', role: 'Multimedia Designer Intern', period: 'Agu 2024 – Feb 2025',
@@ -50,13 +43,6 @@ const en: typeof id = {
   education: 'Applied Bachelor’s Degree in Multimedia and Network Engineering',
   school: 'Politeknik Negeri Ujung Pandang',
   studyPeriod: 'Sep 2021 – Jan 2026',
-  organizationRole: 'Creative Media Department Coordinator',
-  organization: 'Informatics and Computer Engineering Student Association, PNUP',
-  organizationEnd: '2025-01',
-  organizationPeriod: 'Jan 2024 – Jan 2025',
-  organizationSummary: 'Led 17 members across four initiatives: developing the HIMATIK website, managing social media, designing an organizational chart, and producing a yearbook.',
-  awardYear: '2024',
-  award: 'First place in the PNUP Informatics and Computer Engineering Department profile video competition.',
   experience: [
     {
       end: '2025-02', company: 'Afila Media Karya', location: 'Gowa', role: 'Multimedia Designer Intern', period: 'Aug 2024 – Feb 2025',

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import portrait from '../../public/photos/PP .jpg';
 import { locale } from '../data/i18n';
 import { getProfile } from '../data/profile';
+import AboutProcess from './AboutProcess.astro';
 import SectionHeading from './SectionHeading.astro';
 import PixelArrow from './PixelArrow.astro';
 const { lang, t } = locale(Astro.url);
@@ -12,7 +13,7 @@ const profile = getProfile(lang);
 <section id="about" class="sheet chapter" aria-labelledby="about-title">
   <SectionHeading id="about-title" title={t.aboutTitle} />
   <div class="columns spread">
-    <p class="intro">{t.aboutIntro}</p>
+    <AboutProcess />
     <div class="photo frame-reveal">
       <Image src={portrait} alt={t.aboutPortraitAlt} width={1920} widths={[400, 720, 1080, 1440, 1920, 2560, portrait.width]}
         sizes="(min-width: 112rem) 1632px, 92vw" />
@@ -44,13 +45,6 @@ const profile = getProfile(lang);
 
 <style>
   .spread { row-gap: clamp(2rem, 5vw, 6rem); }
-  .intro {
-    grid-column: 5 / -1;
-    font-size: clamp(2rem, 5.25vw, 6rem);
-    letter-spacing: -.035em;
-    line-height: 1;
-    text-wrap: pretty;
-  }
   .photo { grid-column: 1 / -1; }
   .photo img { width: 100%; height: auto; }
   .profile {
@@ -70,7 +64,6 @@ const profile = getProfile(lang);
   .focus-list li:not(:last-child)::after { content: " /" / ""; color: var(--accent); }
   a :global(svg) { color: var(--accent); }
   @media (width < 52rem) {
-    .intro { grid-column: 2 / -1; font-size: 7vw; }
     .profile { display: block; grid-column: 3 / -1; }
     dl { margin-block: 2rem .75rem; }
   }
