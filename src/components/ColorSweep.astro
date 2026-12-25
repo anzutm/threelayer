@@ -15,6 +15,12 @@ let order = offset;
     :global([data-sweep]) .letter {
       animation: ember-sweep 600ms linear calc(var(--order) * 30ms) backwards;
     }
+    :global(h2[data-sweep]) .letter { animation-name: heading-sweep; }
+  }
+  /* A partially visible heading must stay readable when the sweep starts. */
+  @keyframes heading-sweep {
+    0% { color: var(--text); }
+    48% { color: var(--accent); }
   }
   /* The implicit final keyframe inherits each line's original color. */
   @keyframes ember-sweep {

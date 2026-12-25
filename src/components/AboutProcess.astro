@@ -31,22 +31,6 @@ const { aboutProcess } = locale(Astro.url).t;
   </span>
 </p>
 
-<script>
-  const process = document.querySelector('#about .process');
-  if (process && 'IntersectionObserver' in window) {
-    const visibilityThreshold = .35;
-    const observer = new IntersectionObserver(entries => {
-      const entry = entries[entries.length - 1];
-      if (!entry.isIntersecting || entry.intersectionRatio < visibilityThreshold) return;
-      observer.disconnect();
-      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-        entry.target.setAttribute('data-play', '');
-      }
-    }, { threshold: visibilityThreshold });
-    observer.observe(process);
-  }
-</script>
-
 <style>
   .process {
     grid-column: 4 / -1;

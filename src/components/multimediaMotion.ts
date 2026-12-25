@@ -41,56 +41,121 @@ function columnOf(item: HTMLElement) {
   return column;
 }
 
+// IntersectionObserver also clips against the horizontal poster strip.
+function visibleEnough(entry: IntersectionObserverEntry) {
+  const { target, intersectionRatio, boundingClientRect } = entry;
+  if (target.matches('.process')) return intersectionRatio >= .35;
+  if (!target.matches('.frame-reveal')) return intersectionRatio >= .5;
+  // A poster peeking in from the side must wait until it is swiped into view.
+  if (entry.intersectionRect.width < boundingClientRect.width * .5) return false;
+  // Base the threshold on the image, capped for tall covers in short windows.
+  return entry.intersectionRect.height >= Math.min(boundingClientRect.height, innerHeight) * .15;
+}
+
 const seen = new WeakSet<HTMLElement>();
 media.add(motion, () => {
-  const targets = document.querySelectorAll<HTMLElement>('.chapter header h2, .gallery-link, .timeline .period');
+  if (!('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll<HTMLElement>(
+    '.chapter header h2, .gallery-link, .timeline .period, #about .process'
+  );
+  const pending = new Map<Element, HTMLElement>();
+  const listeners = new AbortController();
+  const { signal } = listeners;
   let firstRowStart = 0;
+  let navigating = false;
+  let timer = 0;
+
   function finish(target: HTMLElement) {
-    target.removeAttribute('data-sweep');
-    target.removeAttribute('data-enter');
-    target.removeAttribute('data-roll');
+    for (const attr of ['data-sweep', 'data-enter', 'data-roll', 'data-play']) {
+      target.removeAttribute(attr);
+    }
     target.style.removeProperty('--enter-delay');
   }
 
+  function reveal(target: HTMLElement) {
+    if (target.matches('h2')) {
+      target.setAttribute('data-sweep', '');
+      if (target.id === 'works-title') firstRowStart = performance.now() + 440;
+    } else if (target.matches('.process')) {
+      target.setAttribute('data-play', '');
+    } else if (target.matches('.period')) {
+      const digits = target.querySelectorAll('[data-digit]');
+      if (!digits.length || matchMedia('(forced-colors: active)').matches) return;
+      target.setAttribute('data-roll', '');
+      digits[digits.length - 1].addEventListener('animationend', () => finish(target), { once: true, signal });
+    } else {
+      const item = target.closest<HTMLElement>('.work-card') ?? target;
+      const lead = Math.max(0, firstRowStart - performance.now());
+      const column = item.closest('.strip')?.scrollLeft ? 0 : columnOf(item);
+      target.style.setProperty('--enter-delay', `${lead + column * 80}ms`);
+      target.setAttribute('data-enter', '');
+      const done = () => finish(target);
+      target.addEventListener('animationend', done, { once: true, signal });
+      target.addEventListener('animationcancel', done, { once: true, signal });
+    }
+  }
+
+  function consume(box: Element, target: HTMLElement) {
+    observer.unobserve(box);
+    pending.delete(box);
+    seen.add(target);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    if (navigating || signal.aborted) return;
+    for (const entry of entries) {
+      const target = pending.get(entry.target);
+      if (!target || !entry.isIntersecting || !visibleEnough(entry)) continue;
+      consume(entry.target, target);
+      if (!target.matches(':target, :focus, :target header h2, :target .period, :target .process')) {
+        reveal(target);
+      }
+    }
+  }, { threshold: [.05, .1, .15, .2, .35, .5] });
+
   for (const target of targets) {
     if (seen.has(target)) continue;
-    const item = target.closest<HTMLElement>('.work-card') ?? target;
-    ScrollTrigger.create({
-      trigger: item,
-      start: 'top bottom',
-      once: true,
-      onEnter() {
-        seen.add(target);
-        // Skip jumps, restored positions and direct navigation to the section.
-        if (item.getBoundingClientRect().top < innerHeight * .5 ||
-            target.matches(':target, :focus, :target header h2, :target .period')) return;
-        if (target.matches('h2')) {
-          target.setAttribute('data-sweep', '');
-          if (target.id === 'works-title') firstRowStart = performance.now() + 440;
-        } else if (target.matches('.period')) {
-          const digits = target.querySelectorAll('[data-digit]');
-          if (!digits.length || matchMedia('(forced-colors: active)').matches) return;
-          target.setAttribute('data-roll', '');
-          digits[digits.length - 1].addEventListener('animationend', () => finish(target), { once: true });
-        } else {
-          // Leave room for the section introduction during a quick swipe.
-          const lead = Math.max(0, firstRowStart - performance.now());
-          target.style.setProperty('--enter-delay', `${lead + columnOf(item) * 80}ms`);
-          target.setAttribute('data-enter', '');
-          const done = () => {
-            finish(target);
-            target.removeEventListener('focus', done);
-            target.removeEventListener('animationend', done);
-            target.removeEventListener('animationcancel', done);
-          };
-          target.addEventListener('focus', done);
-          target.addEventListener('animationend', done);
-          target.addEventListener('animationcancel', done);
-        }
-      },
-    });
+    const box = target.querySelector('.frame-reveal') ?? target;
+    pending.set(box, target);
+    observer.observe(box);
+    if (target.matches('.gallery-link')) {
+      target.addEventListener('focus', () => {
+        consume(box, target);
+        finish(target);
+      }, { signal });
+    }
   }
-  return () => targets.forEach(finish);
+
+  // Pause only one-shot entrances during native anchor scrolling. Reobserve
+  // from the actual landing point, including when the user interrupts the jump.
+  function resume() {
+    if (!navigating) return;
+    navigating = false;
+    clearTimeout(timer);
+    for (const box of pending.keys()) observer.observe(box);
+  }
+  function scheduleResume() {
+    if (!navigating) return;
+    clearTimeout(timer);
+    timer = window.setTimeout(resume, 160);
+  }
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link || !document.getElementById(link.hash.slice(1))) return;
+    navigating = true;
+    observer.disconnect();
+    scheduleResume();
+  }, { signal });
+  document.addEventListener('scroll', scheduleResume, { passive: true, signal });
+  document.addEventListener('scrollend', resume, { signal });
+
+  return () => {
+    listeners.abort();
+    clearTimeout(timer);
+    observer.disconnect();
+    targets.forEach(finish);
+  };
 });
 
 media.add(motion, () => {

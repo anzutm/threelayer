@@ -98,12 +98,12 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .multimedia-page .gallery-link[data-enter] {
+  .multimedia-page .gallery-link[data-enter] .frame-reveal {
     animation: gallery-enter 600ms var(--ease-out) var(--enter-delay) backwards;
   }
 }
 @keyframes gallery-enter {
-  from { opacity: .2; transform: translateY(14px); }
+  from { opacity: .7; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

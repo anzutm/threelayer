@@ -4,6 +4,8 @@ Dokumen ini mencatat perilaku yang bermula di M1 dan masih digunakan di halaman 
 
 ## Navigasi dan Hero
 
+[M5.1](m5-PLAN.md) menjeda pemicu sekali putar selama guliran tautan bagian. Setelah berhenti, termasuk jika dibatalkan, pemicu memeriksa posisi aktual. Uji Lihat karya lalu gulir balik ke Tentang. Pastikan ikon masih dapat bergerak, teks stabil dan poster di luar area geser menunggu giliran.
+
 - [M4.1](m4-PLAN.md) mengganti pembuka logo dengan sapuan warna pada nama dan judul Tentang. Uji Tab saat pembuka berjalan, lalu berhenti menggulir ketika judul masuk layar. Keduanya harus selesai tanpa diputar ulang.
 - Tahap kedua menambahkan Lenis dan GSAP ScrollTrigger pada Multimedia ID dan EN. Uji roda mouse sambil membuka menu, tautan langsung ke `#karya`, dan Escape. Pada desktop, cek posisi panorama di bawah navbar ketika bio masuk serta urutan foto saat menggulir balik. Aktifkan pengurangan gerak saat halaman terbuka untuk memastikan efek berhenti.
 - Tahap pertama animasi Multimedia ID dan EN memakai CSS. Saat menguji, gulir maju dan mundur dari Hero ke Tentang untuk memeriksa paralaks dan kemunculan judul per huruf. Pastikan nama terbaca utuh dan tautan tetap dapat diakses dengan keyboard saat animasi berlangsung.

@@ -1,6 +1,6 @@
 # M5 · Ritme animasi Multimedia
 
-**Status** — Rencana untuk ditinjau. M5.1 belum dimulai. Kerjakan satu batch per persetujuan.
+**Status** — M5.1 diterapkan secara lokal. M5.2 menunggu tinjauan. Kerjakan satu batch per persetujuan.
 
 **Tujuan** — Pengunjung sempat melihat urutan judul, deskripsi dan karya meski berhenti di tepi layar, menggulir cepat, atau memakai tautan bagian. Teks yang sudah terbaca tetap terlihat. Tautan langsung, fokus keyboard dan gulir sentuh tetap responsif.
 
@@ -25,12 +25,20 @@
 
 **Bahan tinjauan** — Rekaman sebelum dan sesudah untuk gulir biasa, jeda di tepi layar dan klik Lihat karya. Sertakan satu rekaman geser poster di ponsel. Tinjau sebelum M5.2.
 
+### Hasil lokal M5.1
+
+- Audit awal pada 1280 × 720 dan 390 × 844 mengulang masalah pemicu di tepi layar dan animasi Tentang saat menuju Karya. Pembanding memakai commit `7dfb815`.
+- IntersectionObserver mengamati judul pada 50%, ikon proses pada 35%, dan gambar saat separuh lebar serta setidaknya 15% dari tinggi gambar atau layar yang lebih pendek terlihat. Menu dan tautan bagian menunda pengamatan sampai gulir selesai atau terhenti.
+- Agar konten yang mulai terbaca tetap stabil, sapuan judul bagian mempertahankan huruf terlihat. Efek kartu hanya mengubah opasitas gambar dari 70% ke 100%. Jeda awal dan urutan label Video tetap untuk tinjauan M5.2.
+- Build menghasilkan 24 halaman. Chromium ID dan EN lulus pada 320, 390, 768 dan 1440 px untuk jeda tepi, kembali ke Tentang, fokus, gulir balik dan pengurangan gerak. Ambang 34–37% diuji juga pada 640 dan 844 px tanpa pemotongan teks. Simulasi geser mengonfirmasi poster menunggu giliran. Uji menu, gulir yang diinterupsi, tujuan tautan detail, CV, rincian kerja dan salin email dengan clipboard simulasi lulus.
+- Rekaman perbandingan mencakup gulir biasa, jeda, klik Lihat karya dan geser poster. Pengujian perangkat fisik, pembaca layar dan zoom browser 200% tetap dijadwalkan di M5.4.
+
 ## M5.2 · Urutan judul, deskripsi dan galeri
 
 Gunakan momen 6,75–8 detik pada rekaman Aren sebagai acuan urutan visual. Mulai dari satu bagian, Karya, agar perubahannya mudah dibandingkan.
 
 1. Pertahankan sapuan [judul](../src/components/SectionHeading.astro). Selaraskan label Video dengan deskripsi agar perhatian jatuh pada judul lebih dulu.
-2. Tinjau jeda awal 440 ms dan opasitas awal 20% pada [kartu](../src/components/WorkCard.astro) dan [CSS Multimedia](../src/styles/multimedia.css). Kurangi waktu gambar tampak gelap. Hitung jeda dari posisi dalam baris yang terlihat.
+2. Tinjau jeda awal 440 ms dan opasitas awal 70% setelah M5.1 pada [kartu](../src/components/WorkCard.astro) dan [CSS Multimedia](../src/styles/multimedia.css). Kurangi waktu gambar tampak gelap. Hitung jeda dari posisi dalam baris yang terlihat.
 3. Uji urutan saat judul dan kartu memasuki layar bersamaan maupun terpisah. Selesaikan animasi seketika saat kartu menerima fokus. Periksa keselarasan dengan Pengalaman dan Perangkat tanpa mengubah judul dua warna Kontak.
 
 **Lulus bila** judul terbaca sebelum label kategori menarik perhatian, gambar pertama tidak tertahan redup, dan susunan satu kolom tidak mewarisi jeda baris desktop. Tinjau rekaman kecepatan normal dan cuplikan per frame.
